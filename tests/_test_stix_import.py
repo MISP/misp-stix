@@ -12,10 +12,12 @@ from datetime import datetime
 from contextlib import ExitStack
 from functools import lru_cache
 from misp_stix_converter import (
-    ExternalSTIX2Mapping, ExternalSTIX2toMISPParser, InternalSTIX2toMISPParser,
-    MISP_org_uuid, stix_2_to_misp)
+    ExternalSTIX2toMISPParser, InternalSTIX2toMISPParser, MISP_org_uuid,
+    stix_2_to_misp)
 from misp_stix_converter.misp_stix_mapping import Mapping
 from misp_stix_converter.stix2misp import converters
+from misp_stix_converter.stix2misp.converters._galaxy_definitions import (
+    GALAXY_DEFINITIONS)
 from misp_stix_converter.stix2misp.converters.stix2mapping import (
     InternalSTIX2Mapping)
 from misp_stix_converter.tools.misp_object_templates import (
@@ -169,29 +171,34 @@ _GALAXY_SUMMARY_MAPPING = {
     'vulnerability': 'Branded Vulnerability (branded-vulnerability)',
 }
 
-_EXT_GALAXY_SUMMARY_MAPPING_V20 = {
-    'attack-pattern': 'STIX 2.0 Attack Pattern (stix-2.0-attack-pattern)',
-    'campaign': 'STIX 2.0 Campaign (stix-2.0-campaign)',
-    'course-of-action': 'STIX 2.0 Course of Action (stix-2.0-course-of-action)',
+_EXT_GALAXY_SUMMARY_MAPPING = {
+    'attack-pattern': 'STIX Attack Pattern (stix-attack-pattern)',
+    'campaign': 'STIX Campaign (stix-campaign)',
+    'course-of-action': 'STIX Course of Action (stix-course-of-action)',
     'identity': 'Sector (sector)',
-    'intrusion-set': 'STIX 2.0 Intrusion Set (stix-2.0-intrusion-set)',
-    'malware': 'STIX 2.0 Malware (stix-2.0-malware)',
-    'threat-actor': 'STIX 2.0 Threat Actor (stix-2.0-threat-actor)',
-    'tool': 'STIX 2.0 Tool (stix-2.0-tool)',
-    'vulnerability': 'STIX 2.0 Vulnerability (stix-2.0-vulnerability)',
+    'intrusion-set': 'STIX Intrusion Set (stix-intrusion-set)',
+    'location': 'STIX Location (stix-location)',
+    'malware': 'STIX Malware (stix-malware)',
+    'threat-actor': 'STIX Threat Actor (stix-threat-actor)',
+    'tool': 'STIX Tool (stix-tool)',
+    'vulnerability': 'STIX Vulnerability (stix-vulnerability)',
 }
 
-_EXT_GALAXY_SUMMARY_MAPPING_V21 = {
-    'attack-pattern': 'STIX 2.1 Attack Pattern (stix-2.1-attack-pattern)',
-    'campaign': 'STIX 2.1 Campaign (stix-2.1-campaign)',
-    'course-of-action': 'STIX 2.1 Course of Action (stix-2.1-course-of-action)',
-    'identity': 'Sector (sector)',
-    'intrusion-set': 'STIX 2.1 Intrusion Set (stix-2.1-intrusion-set)',
-    'location': 'STIX 2.1 Location (stix-2.1-location)',
-    'malware': 'STIX 2.1 Malware (stix-2.1-malware)',
-    'threat-actor': 'STIX 2.1 Threat Actor (stix-2.1-threat-actor)',
-    'tool': 'STIX 2.1 Tool (stix-2.1-tool)',
-    'vulnerability': 'STIX 2.1 Vulnerability (stix-2.1-vulnerability)',
+# The uuids misp-galaxy gives the galaxies the External import puts the
+# clusters of its SDOs in, copied from its galaxy files: MISP matches a galaxy
+# by uuid alone, so a cluster sent under any other uuid lands in a galaxy the
+# importing organisation owns.
+_SHIPPED_GALAXY_UUIDS = {
+    'sector': 'e1bb134c-ae4d-11e7-8aa9-f78a37325439',
+    'stix-attack-pattern': 'd1be94f4-ab3d-4bf7-872f-80b8a5c5758b',
+    'stix-campaign': 'a0769238-f53e-42e8-a758-8c149a1a7301',
+    'stix-course-of-action': '2f92a865-5360-47c3-86fb-4d6f63c5f4a2',
+    'stix-intrusion-set': 'b5ea1bb1-f53f-4c44-849e-a4f5f596ec38',
+    'stix-location': '33ee9adb-8dda-418e-9d8c-e360d32e0d20',
+    'stix-malware': '1597092b-11e8-40ce-8570-18a2b7a49f52',
+    'stix-threat-actor': '83ed0baa-f215-4447-800c-8623ce144c57',
+    'stix-tool': '36a3b415-1f02-47a3-83d5-a6ca374f605b',
+    'stix-vulnerability': '3d4625a2-7942-4c51-9cf0-3a2a6f3df3d6',
 }
 
 class TestSTIX2Bundles:
@@ -1121,7 +1128,7 @@ class TestSTIX20Import(TestSTIX2Import):
             'MISP': json.loads(galaxy.to_json()),
             'STIX': json.loads(stix_object.serialize())
         }
-        self._ext_galaxies_v20['summary'][stix_type] = _EXT_GALAXY_SUMMARY_MAPPING_V20.get(
+        self._ext_galaxies_v20['summary'][stix_type] = _EXT_GALAXY_SUMMARY_MAPPING.get(
             stix_type, stix_type
         )
 
@@ -1558,7 +1565,7 @@ class TestSTIX21Import(TestSTIX2Import):
             'MISP': json.loads(galaxy.to_json()),
             'STIX': json.loads(stix_object.serialize())
         }
-        self._ext_galaxies_v21['summary'][stix_type] = _EXT_GALAXY_SUMMARY_MAPPING_V21.get(
+        self._ext_galaxies_v21['summary'][stix_type] = _EXT_GALAXY_SUMMARY_MAPPING.get(
             stix_type, stix_type
         )
 
@@ -1623,8 +1630,6 @@ class TestSTIX21Import(TestSTIX2Import):
 
 
 class TestExternalSTIX2Import(TestSTIX2Import):
-    _galaxy_name_mapping = ExternalSTIX2Mapping().galaxy_name_mapping
-
     def setUp(self):
         self.parser = ExternalSTIX2toMISPParser()
 
@@ -1645,24 +1650,19 @@ class TestExternalSTIX2Import(TestSTIX2Import):
                 UUIDv4, f"{stix_object['id'].split('--')[1]} - {MISP_org_uuid}"
             )
         )
-        version = stix_object.get('spec_version', '2.0')
-        self._assert_multiple_equal(
-            galaxy.type, cluster.type, f"stix-{version}-{stix_object['type']}"
-        )
-        self._assert_multiple_equal(
-            galaxy.version, cluster.version, ''.join(version.split('.'))
-        )
-        mapping = self._galaxy_name_mapping(stix_object['type'])
-        self._assert_multiple_equal(
-            galaxy.uuid, cluster.collection_uuid,
-            uuid5(UUIDv4, galaxy.name)
-        )
-        self.assertEqual(galaxy.name, f"STIX {version} {mapping['name']}")
-        self.assertEqual(galaxy.description, mapping['description'])
+        galaxy_type = f"stix-{stix_object['type']}"
+        self._assert_multiple_equal(galaxy.type, cluster.type, galaxy_type)
+        self._check_shipped_galaxy(galaxy, galaxy_type)
+        cluster_fields = cluster.to_dict()
+        self.assertNotIn('version', cluster_fields)
+        self.assertNotIn('collection_uuid', cluster_fields)
         self.assertEqual(cluster.value, stix_object['name'])
         if 'description' in stix_object:
             self.assertEqual(cluster.description, stix_object['description'])
         meta = cluster.meta
+        self.assertEqual(
+            meta['spec_version'], stix_object.get('spec_version', '2.0')
+        )
         for field in ('created', 'modified', 'first_seen', 'last_seen'):
             if field in stix_object:
                 dt_value = stix_object[field]
@@ -1670,6 +1670,16 @@ class TestExternalSTIX2Import(TestSTIX2Import):
                     dt_value = self._dict_form_timestamp(dt_value)
                 self.assertEqual(meta[field], self._datetime_to_str(dt_value))
         return meta
+
+    def _check_shipped_galaxy(self, galaxy, galaxy_type: str):
+        # The galaxy goes exactly as misp-galaxy defines it. With a version,
+        # a galaxy the first import created would stay a custom one after
+        # MISP's galaxy update; with a distribution, the other organisations
+        # could not see it.
+        self.assertEqual(galaxy.uuid, _SHIPPED_GALAXY_UUIDS[galaxy_type])
+        sent = galaxy.to_dict()
+        sent.pop('GalaxyCluster', None)
+        self.assertEqual(sent, GALAXY_DEFINITIONS[galaxy_type])
 
     ############################################################################
     #                    INDICATOR OBJECTS CHECKING METHODS                    #
