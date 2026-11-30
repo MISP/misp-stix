@@ -1,10 +1,10 @@
 # External STIX 2.1 to MISP Galaxies mapping
 
-When importing STIX 2.1 bundles from third-party tools (not produced by MISP), SDOs such as `Attack Pattern`, `Campaign`, `Course of Action`, `Intrusion Set`, `Location`, `Malware`, `Threat Actor`, `Tool` and `Vulnerability` are imported as MISP Galaxy Clusters with a dynamically generated galaxy type of the form `stix-2.1-{{object-type}}`.
+When importing STIX 2.1 bundles from third-party tools (not produced by MISP), SDOs such as `Attack Pattern`, `Campaign`, `Course of Action`, `Intrusion Set`, `Location`, `Malware`, `Threat Actor`, `Tool` and `Vulnerability` are imported as MISP Galaxy Clusters in the STIX galaxy of their type, `stix-{{object-type}}`, one of the galaxies MISP ships from misp-galaxy. The same galaxies hold the clusters imported from STIX 2.0 objects: each cluster keeps the STIX version of its object in its `spec_version` meta field.
 
-Unlike the internal conversion (which maps back to known MISP galaxy types), the external conversion creates new `STIX 2.1 *` galaxies that preserve the original STIX content. The cluster value is the STIX object's `name`, and meta fields are extracted from fields such as `aliases`, `kill_chain_phases`, `external_references`, etc.
+Unlike the internal conversion (which maps back to known MISP galaxy types), the external conversion keeps the original STIX content in these `STIX *` galaxies. The cluster value is the STIX object's `name`, and meta fields are extracted from fields such as `aliases`, `kill_chain_phases`, `external_references`, etc.
 
-As an exception, an `Identity` whose `identity_class` is `class` is mapped to the existing MISP `sector` galaxy rather than a dynamically generated `stix-2.1-*` type.
+As an exception, an `Identity` whose `identity_class` is `class` is mapped to the existing MISP `sector` galaxy rather than a `stix-*` galaxy, and its cluster has no `spec_version` meta field.
 
 {_external_galaxies_from_stix21_mapping_}
 
