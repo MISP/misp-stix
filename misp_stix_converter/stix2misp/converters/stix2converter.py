@@ -557,24 +557,12 @@ class ExternalSTIX2Converter(STIX2Converter, metaclass=ABCMeta):
         )
         cluster_args = {
             'value': value, **self.main_parser.cluster_distribution,
-            'uuid': cluster_uuid,
+            'uuid': cluster_uuid, 'type': galaxy_type,
             'source': (
                 self.main_parser._handle_creator(stix_object['created_by_ref'])
                 if 'created_by_ref' in stix_object else 'misp-stix'
             )
         }
-        if galaxy_type is None:
-            version = stix_object.get('spec_version', '2.0')
-            mapping = self._mapping.galaxy_name_mapping(stix_object['type'])
-            name = f"STIX {version} {mapping['name']}"
-            cluster_args.update(
-                {
-                    'version': ''.join(version.split('.')),
-                    'collection_uuid': self.main_parser._create_v5_uuid(name)
-                }
-            )
-            galaxy_type = f"stix-{version}-{stix_object['type']}"
-        cluster_args['type'] = galaxy_type
         if description is not None:
             cluster_args['description'] = description
             return cluster_args
@@ -583,30 +571,6 @@ class ExternalSTIX2Converter(STIX2Converter, metaclass=ABCMeta):
             return cluster_args
         cluster_args['description'] = value.capitalize()
         return cluster_args
-
-    def _create_galaxy_args(self, stix_object: _GALAXY_OBJECTS_TYPING,
-                            galaxy_type: Optional[str] = None):
-        if galaxy_type is None:
-            galaxy_type = stix_object['type']
-        mapping = self._mapping.galaxy_name_mapping(galaxy_type)
-        name = mapping['name']
-        galaxy_args = {
-            'description': mapping['description'], 'namespace': 'stix',
-            **self.main_parser.cluster_distribution
-        }
-        if galaxy_type not in ('country', 'region', 'sector'):
-            version = stix_object.get('spec_version', '2.0')
-            name = f"STIX {version} {name}"
-            galaxy_args.update(
-                {
-                    'uuid': self.main_parser._create_v5_uuid(name),
-                    'version': ''.join(version.split('.')),
-                    'icon': mapping['icon']
-                }
-            )
-            galaxy_type = f'stix-{version}-{galaxy_type}'
-        galaxy_args.update({'type': galaxy_type, 'name': name})
-        self.main_parser._galaxies[galaxy_type] = galaxy_args
 
     def _handle_datetime_meta_fields(
             self, stix_object: _GALAXY_OBJECTS_TYPING):
@@ -619,8 +583,15 @@ class ExternalSTIX2Converter(STIX2Converter, metaclass=ABCMeta):
                 )
 
     def _handle_meta_fields(self, stix_object: _GALAXY_OBJECTS_TYPING) -> dict:
-        mapping = f"{stix_object['type'].replace('-', '_')}_meta_mapping"
+        object_type = stix_object['type']
+        mapping = f"{object_type.replace('-', '_')}_meta_mapping"
         meta = dict(self._handle_datetime_meta_fields(stix_object))
+        # The STIX Galaxy of a type holds the clusters of every STIX version,
+        # so each one keeps the version of the object it comes from. The type
+        # decides it: the one object sent to another galaxy, an Identity to
+        # MISP's `sector`, is of a type with no STIX Galaxy.
+        if f'stix-{object_type}' in GALAXY_DEFINITIONS:
+            meta['spec_version'] = stix_object.get('spec_version', '2.0')
         if hasattr(self._mapping, mapping):
             for feature, field in getattr(self._mapping, mapping)().items():
                 if feature in stix_object:
@@ -641,11 +612,16 @@ class ExternalSTIX2Converter(STIX2Converter, metaclass=ABCMeta):
 
     def _parse_galaxy_as_container(self, stix_object: _GALAXY_OBJECTS_TYPING,
                                    object_type: Union[str, None]) -> dict:
-        galaxy_type = object_type or stix_object['type']
+        # The galaxy is sent exactly as misp-galaxy defines it, so the cluster
+        # lands in the galaxy MISP ships, not in one the importing
+        # organisation would own.
+        galaxy_type = object_type or f"stix-{stix_object['type']}"
         if galaxy_type not in self.main_parser._galaxies:
-            self._create_galaxy_args(stix_object, galaxy_type)
+            self.main_parser._galaxies[galaxy_type] = (
+                GALAXY_DEFINITIONS[galaxy_type]
+            )
         galaxy_cluster = self._create_cluster(
-            stix_object, galaxy_type=object_type
+            stix_object, galaxy_type=galaxy_type
         )
         if 'object_marking_refs' in stix_object:
             for marking_ref in stix_object['object_marking_refs']:
