@@ -93,10 +93,10 @@ The following examples show one STIX 2.1 object type per entry. Since MISP Galax
                 "description": "Adversaries may modify access tokens to operate under a different user or system security context to perform actions and bypass access controls."
             }
         ],
-        "description": "ATT&CK Tactic",
+        "description": "Techniques, sub-techniques and tactics from MITRE ATT&CK (Enterprise, Mobile, PRE and ICS).",
         "icon": "map",
-        "name": "Attack Pattern",
-        "namespace": "mitre-attack",
+        "name": "MITRE ATT&CK Techniques",
+        "namespace": "mitre",
         "type": "mitre-attack-pattern",
         "uuid": "c4e851fa-775f-11e7-8163-b774922098cd"
     }
@@ -167,10 +167,10 @@ The following examples show one STIX 2.1 object type per entry. Since MISP Galax
                 "description": "Identify unnecessary system utilities, scripts, or potentially malicious software that may be used to transfer data outside of a network"
             }
         ],
-        "description": "ATT&CK Mitigation",
+        "description": "Mitigations from MITRE ATT&CK.",
         "icon": "link",
-        "name": "Course of Action",
-        "namespace": "mitre-attack",
+        "name": "MITRE ATT&CK Mitigations",
+        "namespace": "mitre",
         "type": "mitre-course-of-action",
         "uuid": "6fcb4472-6de4-11e7-b5f7-37771619e14e"
     }
@@ -289,10 +289,10 @@ The following examples show one STIX 2.1 object type per entry. Since MISP Galax
                 "description": "APT16 is a China-based threat group that has launched spearphishing campaigns targeting Japanese and Taiwanese organizations."
             }
         ],
-        "description": "Name of ATT&CK Group",
+        "description": "Adversary groups tracked by MITRE ATT&CK.",
         "icon": "user-secret",
-        "name": "Intrusion Set",
-        "namespace": "mitre-attack",
+        "name": "MITRE ATT&CK Groups",
+        "namespace": "mitre",
         "type": "mitre-intrusion-set",
         "uuid": "1023f364-7831-11e7-8318-43b5531983ab"
     }
@@ -387,10 +387,10 @@ The following examples show one STIX 2.1 object type per entry. Since MISP Galax
                 "description": "BISCUIT is a backdoor that has been used by APT1 since as early as 2007."
             }
         ],
-        "description": "Name of ATT&CK software",
+        "description": "Malicious software tracked by MITRE ATT&CK.",
         "icon": "optin-monster",
-        "name": "Malware",
-        "namespace": "mitre-attack",
+        "name": "MITRE ATT&CK Malware",
+        "namespace": "deprecated",
         "type": "mitre-malware",
         "uuid": "d752161c-78f6-11e7-a0ea-bfa79b407ce4"
     }
@@ -555,10 +555,10 @@ The following examples show one STIX 2.1 object type per entry. Since MISP Galax
                 "description": "cmd is the Windows command-line interpreter that can be used to interact with systems and execute other processes and utilities."
             }
         ],
-        "description": "Name of ATT&CK software",
+        "description": "Legitimate tools abused by adversaries, tracked by MITRE ATT&CK.",
         "icon": "gavel",
-        "name": "mitre-tool",
-        "namespace": "mitre-attack",
+        "name": "MITRE ATT&CK Tools",
+        "namespace": "deprecated",
         "type": "mitre-tool",
         "uuid": "d5cbd1a2-78f6-11e7-a833-7b9bccca9649"
     }
