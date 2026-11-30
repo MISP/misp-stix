@@ -29,9 +29,11 @@ class MISPtoSTIX20Mapping(MISPtoSTIX2Mapping):
         'stix-2.1-acs-marking': '_parse_acs_marking_{}_galaxy',
         **MISPtoSTIX2Mapping.galaxy_types_mapping()
     }
+    # The STIX Galaxies, and the Legacy STIX Galaxies, which keep their
+    # clusters until MISP migrates them
     for galaxy_type in MISPtoSTIX2Mapping.generic_galaxy_types():
-        for version in ('2.0', '2.1'):
-            key = f'stix-{version}-{galaxy_type}'
+        for prefix in ('stix', 'stix-2.0', 'stix-2.1'):
+            key = f'{prefix}-{galaxy_type}'
             __cluster_to_stix_object[key] = galaxy_type
             feature = f"_parse_{galaxy_type.replace('-', '_')}_{{}}_galaxy"
             __galaxy_types_mapping[key] = feature
