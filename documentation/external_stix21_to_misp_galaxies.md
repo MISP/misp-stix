@@ -1,10 +1,10 @@
 # External STIX 2.1 to MISP Galaxies mapping
 
-When importing STIX 2.1 bundles from third-party tools (not produced by MISP), SDOs such as `Attack Pattern`, `Campaign`, `Course of Action`, `Intrusion Set`, `Location`, `Malware`, `Threat Actor`, `Tool` and `Vulnerability` are imported as MISP Galaxy Clusters with a dynamically generated galaxy type of the form `stix-2.1-{object-type}`.
+When importing STIX 2.1 bundles from third-party tools (not produced by MISP), SDOs such as `Attack Pattern`, `Campaign`, `Course of Action`, `Intrusion Set`, `Location`, `Malware`, `Threat Actor`, `Tool` and `Vulnerability` are imported as MISP Galaxy Clusters in the STIX galaxy of their type, `stix-{object-type}`, one of the galaxies MISP ships from misp-galaxy. The same galaxies hold the clusters imported from STIX 2.0 objects: each cluster keeps the STIX version of its object in its `spec_version` meta field.
 
-Unlike the internal conversion (which maps back to known MISP galaxy types), the external conversion creates new `STIX 2.1 *` galaxies that preserve the original STIX content. The cluster value is the STIX object's `name`, and meta fields are extracted from fields such as `aliases`, `kill_chain_phases`, `external_references`, etc.
+Unlike the internal conversion (which maps back to known MISP galaxy types), the external conversion keeps the original STIX content in these `STIX *` galaxies. The cluster value is the STIX object's `name`, and meta fields are extracted from fields such as `aliases`, `kill_chain_phases`, `external_references`, etc.
 
-As an exception, an `Identity` whose `identity_class` is `class` is mapped to the existing MISP `sector` galaxy rather than a dynamically generated `stix-2.1-*` type.
+As an exception, an `Identity` whose `identity_class` is `class` is mapped to the existing MISP `sector` galaxy rather than a `stix-*` galaxy, and its cluster has no `spec_version` meta field.
 
 - attack-pattern
   - STIX
@@ -51,6 +51,10 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                         "value": "2020-10-25T16:22:00Z"
                     },
                     {
+                        "key": "spec_version",
+                        "value": "2.1"
+                    },
+                    {
                         "key": "synonyms",
                         "value": "Spear Phishing"
                     },
@@ -66,6 +70,7 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                 "meta": {
                     "created": "2020-10-25T16:22:00Z",
                     "modified": "2020-10-25T16:22:00Z",
+                    "spec_version": "2.1",
                     "synonyms": [
                         "Spear Phishing"
                     ],
@@ -78,21 +83,17 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                 "distribution": "0",
                 "uuid": "ef6eb51e-e601-5d4f-8aad-124c4f5507b0",
                 "value": "Spear Phishing Attack Pattern used by admin@338",
+                "type": "stix-attack-pattern",
                 "source": "MISP-Project",
-                "version": "21",
-                "collection_uuid": "9be38d88-6e00-570b-b6c9-0076006ffb61",
-                "type": "stix-2.1-attack-pattern",
                 "description": "The preferred attack vector used by admin@338 is spear-phishing emails. Using content that is relevant to the target, these emails are designed to entice the target to open an attachment that contains the malicious PIVY server code."
             }
         ],
-        "description": "Attack Patterns are a type of TTP that describe ways that adversaries attempt to compromise targets. Attack Patterns are used to help categorize attacks, generalize specific attacks to the patterns that they follow, and provide detailed information about how attacks are performed.",
-        "namespace": "stix",
-        "distribution": "0",
-        "uuid": "9be38d88-6e00-570b-b6c9-0076006ffb61",
-        "version": "21",
+        "description": "Attack Patterns are a type of TTP that describe ways that adversaries attempt to compromise targets. Attack Patterns are used to help categorize attacks, generalize specific attacks to the patterns that they follow, and provide detailed information about how attacks are performed. Clusters imported from STIX Attack Pattern objects. Each cluster keeps the STIX version of the object it comes from (2.0, 2.1, ...) in its `spec_version` meta field.",
         "icon": "map",
-        "type": "stix-2.1-attack-pattern",
-        "name": "STIX 2.1 Attack Pattern"
+        "name": "STIX Attack Pattern",
+        "namespace": "stix",
+        "type": "stix-attack-pattern",
+        "uuid": "d1be94f4-ab3d-4bf7-872f-80b8a5c5758b"
     }
     ```
 
@@ -134,6 +135,10 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                         "value": "2020-10-25T16:22:00Z"
                     },
                     {
+                        "key": "spec_version",
+                        "value": "2.1"
+                    },
+                    {
                         "key": "synonyms",
                         "value": "Doppelganger"
                     },
@@ -146,6 +151,7 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                     "created": "2020-10-25T16:22:00Z",
                     "modified": "2020-10-25T16:22:00Z",
                     "first_seen": "2020-10-25T16:22:00Z",
+                    "spec_version": "2.1",
                     "synonyms": [
                         "Doppelganger"
                     ],
@@ -155,21 +161,17 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                 "distribution": "0",
                 "uuid": "0dd0896b-8834-5025-a4d4-c0f4bbf7d403",
                 "value": "RRN",
+                "type": "stix-campaign",
                 "source": "MISP-Project",
-                "version": "21",
-                "collection_uuid": "3d29c2ad-cb5a-5173-8ef6-1afd3bd2ed34",
-                "type": "stix-2.1-campaign",
                 "description": "Active since 2008, this campaign mostly targets the financial services industry, though we have also seen activity in the telecom, government, and defense sectors."
             }
         ],
-        "description": "A Campaign is a grouping of adversarial behaviors that describes a set of malicious activities or attacks (sometimes called waves) that occur over a period of time against a specific set of targets. Campaigns usually have well defined objectives and may be part of an Intrusion Set.",
-        "namespace": "stix",
-        "distribution": "0",
-        "uuid": "3d29c2ad-cb5a-5173-8ef6-1afd3bd2ed34",
-        "version": "21",
+        "description": "A Campaign is a grouping of adversarial behaviors that describes a set of malicious activities or attacks (sometimes called waves) that occur over a period of time against a specific set of targets. Campaigns usually have well defined objectives and may be part of an Intrusion Set. Clusters imported from STIX Campaign objects. Each cluster keeps the STIX version of the object it comes from (2.0, 2.1, ...) in its `spec_version` meta field.",
         "icon": "user-secret",
-        "type": "stix-2.1-campaign",
-        "name": "STIX 2.1 Campaign"
+        "name": "STIX Campaign",
+        "namespace": "stix",
+        "type": "stix-campaign",
+        "uuid": "a0769238-f53e-42e8-a758-8c149a1a7301"
     }
     ```
 
@@ -214,6 +216,10 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                         "value": "2020-10-25T16:22:00Z"
                     },
                     {
+                        "key": "spec_version",
+                        "value": "2.1"
+                    },
+                    {
                         "key": "refs",
                         "value": "https://github.com/fireeye/chopshop"
                     },
@@ -225,6 +231,7 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                 "meta": {
                     "created": "2020-10-25T16:22:00Z",
                     "modified": "2020-10-25T16:22:00Z",
+                    "spec_version": "2.1",
                     "refs": [
                         "https://github.com/fireeye/chopshop",
                         "https://github.com/fireeye/pycommands"
@@ -234,21 +241,17 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                 "distribution": "0",
                 "uuid": "47b461bd-0d5a-5cbc-96de-31515356f087",
                 "value": "Analyze with FireEye Calamine Toolset",
+                "type": "stix-course-of-action",
                 "source": "MISP-Project",
-                "version": "21",
-                "collection_uuid": "e0b51d22-4971-5444-879c-317f5bfa959e",
-                "type": "stix-2.1-course-of-action",
                 "description": "Calamine is a set of free tools to help organizations detect and examine Poison Ivy infections on their systems. The package includes these components: PIVY callback-decoding tool (ChopShop Module) and PIVY memory-decoding tool (PIVY PyCommand Script)."
             }
         ],
-        "description": "A Course of Action is an action taken either to prevent an attack or to respond to an attack that is in progress. It may describe technical, automatable responses (applying patches, reconfiguring firewalls) but can also describe higher level actions like employee training or policy changes.",
-        "namespace": "stix",
-        "distribution": "0",
-        "uuid": "e0b51d22-4971-5444-879c-317f5bfa959e",
-        "version": "21",
+        "description": "A Course of Action is an action taken either to prevent an attack or to respond to an attack that is in progress. It may describe technical, automatable responses (applying patches, reconfiguring firewalls) but can also describe higher level actions like employee training or policy changes. Clusters imported from STIX Course of Action objects. Each cluster keeps the STIX version of the object it comes from (2.0, 2.1, ...) in its `spec_version` meta field.",
         "icon": "link",
-        "type": "stix-2.1-course-of-action",
-        "name": "STIX 2.1 Course of Action"
+        "name": "STIX Course of Action",
+        "namespace": "stix",
+        "type": "stix-course-of-action",
+        "uuid": "2f92a865-5360-47c3-86fb-4d6f63c5f4a2"
     }
     ```
 
@@ -293,16 +296,17 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                 "distribution": "0",
                 "uuid": "d2ea1531-3ba0-5d28-9d7f-e0332cbf4abb",
                 "value": "Financial Services",
-                "source": "MISP-Project",
                 "type": "sector",
+                "source": "MISP-Project",
                 "description": "Activities of the financial services sector"
             }
         ],
         "description": "Activity sectors",
-        "namespace": "stix",
-        "distribution": "0",
+        "icon": "industry",
+        "name": "Sector",
+        "namespace": "misp",
         "type": "sector",
-        "name": "Sector"
+        "uuid": "e1bb134c-ae4d-11e7-8aa9-f78a37325439"
     }
     ```
 
@@ -350,6 +354,10 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                         "value": "2020-10-25T16:22:00Z"
                     },
                     {
+                        "key": "spec_version",
+                        "value": "2.1"
+                    },
+                    {
                         "key": "synonyms",
                         "value": "Comment Crew"
                     },
@@ -378,6 +386,7 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                     "created": "2020-10-25T16:22:00Z",
                     "modified": "2020-10-25T16:22:00Z",
                     "first_seen": "2020-10-25T16:22:00Z",
+                    "spec_version": "2.1",
                     "synonyms": [
                         "Comment Crew",
                         "Comment Group",
@@ -393,21 +402,17 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                 "distribution": "0",
                 "uuid": "86ddf25a-5c34-52c8-a9c3-07a06f3cc5d3",
                 "value": "APT1",
+                "type": "stix-intrusion-set",
                 "source": "MISP-Project",
-                "version": "21",
-                "collection_uuid": "7205e3fa-e1eb-5215-a68f-35ab2b4eb87d",
-                "type": "stix-2.1-intrusion-set",
                 "description": "APT1 is a single organization of operators that has conducted a cyber espionage campaign against a broad range of victims since at least 2006."
             }
         ],
-        "description": "An Intrusion Set is a grouped set of adversarial behaviors and resources with common properties that is believed to be orchestrated by a single organization. An Intrusion Set may capture multiple Campaigns or other activities that are all tied together by shared attributes indicating a commonly known or unknown Threat Actor.",
-        "namespace": "stix",
-        "distribution": "0",
-        "uuid": "7205e3fa-e1eb-5215-a68f-35ab2b4eb87d",
-        "version": "21",
+        "description": "An Intrusion Set is a grouped set of adversarial behaviors and resources with common properties that is believed to be orchestrated by a single organization. An Intrusion Set may capture multiple Campaigns or other activities that are all tied together by shared attributes indicating a commonly known or unknown Threat Actor. Clusters imported from STIX Intrusion Set objects. Each cluster keeps the STIX version of the object it comes from (2.0, 2.1, ...) in its `spec_version` meta field.",
         "icon": "user-secret",
-        "type": "stix-2.1-intrusion-set",
-        "name": "STIX 2.1 Intrusion Set"
+        "name": "STIX Intrusion Set",
+        "namespace": "stix",
+        "type": "stix-intrusion-set",
+        "uuid": "b5ea1bb1-f53f-4c44-849e-a4f5f596ec38"
     }
     ```
 
@@ -441,6 +446,10 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                         "value": "2020-10-25T16:22:00Z"
                     },
                     {
+                        "key": "spec_version",
+                        "value": "2.1"
+                    },
+                    {
                         "key": "country",
                         "value": "SE"
                     },
@@ -452,6 +461,7 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                 "meta": {
                     "created": "2020-10-25T16:22:00Z",
                     "modified": "2020-10-25T16:22:00Z",
+                    "spec_version": "2.1",
                     "country": "SE",
                     "region": "northern-europe"
                 },
@@ -459,21 +469,17 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                 "distribution": "0",
                 "uuid": "39dbb684-98cd-579b-9683-c7a2c311de14",
                 "value": "sweden",
+                "type": "stix-location",
                 "source": "misp-stix",
-                "version": "21",
-                "collection_uuid": "4f858bdf-8213-5d43-999b-d22c2074983d",
-                "type": "stix-2.1-location",
                 "description": "Sweden"
             }
         ],
-        "description": "A Location represents a geographic location. The location may be described as any, some or all of the following: region (e.g., North America), civic address (e.g. New York, US), latitude and longitude.",
-        "namespace": "stix",
-        "distribution": "0",
-        "uuid": "4f858bdf-8213-5d43-999b-d22c2074983d",
-        "version": "21",
+        "description": "A Location represents a geographic location. The location may be described as any, some or all of the following: region (e.g., North America), civic address (e.g. New York, US), latitude and longitude. Clusters imported from STIX Location objects. Each cluster keeps the STIX version of the object it comes from (2.0, 2.1, ...) in its `spec_version` meta field.",
         "icon": "globe",
-        "type": "stix-2.1-location",
-        "name": "STIX 2.1 Location"
+        "name": "STIX Location",
+        "namespace": "stix",
+        "type": "stix-location",
+        "uuid": "33ee9adb-8dda-418e-9d8c-e360d32e0d20"
     }
     ```
 
@@ -530,6 +536,10 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                         "value": "2020-10-25T16:22:00Z"
                     },
                     {
+                        "key": "spec_version",
+                        "value": "2.1"
+                    },
+                    {
                         "key": "synonyms",
                         "value": "ManItsMe"
                     },
@@ -570,6 +580,7 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                     "created": "2020-10-25T16:22:00Z",
                     "modified": "2020-10-25T16:22:00Z",
                     "first_seen": "2020-10-25T16:22:00Z",
+                    "spec_version": "2.1",
                     "synonyms": [
                         "ManItsMe"
                     ],
@@ -594,21 +605,17 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                 "distribution": "0",
                 "uuid": "d7ec91c0-e001-5992-9258-b0147fc71014",
                 "value": "MANITSME",
+                "type": "stix-malware",
                 "source": "MISP-Project",
-                "version": "21",
-                "collection_uuid": "5de9a83d-06f0-532b-bcf6-54eaf4db61c8",
-                "type": "stix-2.1-malware",
                 "description": "This malware will beacon out at random intervals to the remote attacker. The attacker can run programs, execute arbitrary commands, and easily upload and download files."
             }
         ],
-        "description": "Malware is a type of TTP that represents malicious code. It generally refers to a program that is inserted into a system, usually covertly. The intent is to compromise the confidentiality, integrity, or availability of the victim's data, applications, or operating system (OS) or otherwise annoy or disrupt the victim.",
-        "namespace": "stix",
-        "distribution": "0",
-        "uuid": "5de9a83d-06f0-532b-bcf6-54eaf4db61c8",
-        "version": "21",
+        "description": "Malware is a type of TTP that represents malicious code. It generally refers to a program that is inserted into a system, usually covertly. The intent is to compromise the confidentiality, integrity, or availability of the victim's data, applications, or operating system (OS) or otherwise annoy or disrupt the victim. Clusters imported from STIX Malware objects. Each cluster keeps the STIX version of the object it comes from (2.0, 2.1, ...) in its `spec_version` meta field.",
         "icon": "optin-monster",
-        "type": "stix-2.1-malware",
-        "name": "STIX 2.1 Malware"
+        "name": "STIX Malware",
+        "namespace": "stix",
+        "type": "stix-malware",
+        "uuid": "1597092b-11e8-40ce-8570-18a2b7a49f52"
     }
     ```
 
@@ -656,6 +663,10 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                         "value": "2020-10-25T16:22:00Z"
                     },
                     {
+                        "key": "spec_version",
+                        "value": "2.1"
+                    },
+                    {
                         "key": "synonyms",
                         "value": "Greenfield"
                     },
@@ -699,6 +710,7 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                 "meta": {
                     "created": "2020-10-25T16:22:00Z",
                     "modified": "2020-10-25T16:22:00Z",
+                    "spec_version": "2.1",
                     "synonyms": [
                         "Greenfield",
                         "JackWang",
@@ -720,21 +732,17 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                 "distribution": "0",
                 "uuid": "68f82328-1545-54eb-9f75-bfc6967c172c",
                 "value": "Ugly Gorilla",
+                "type": "stix-threat-actor",
                 "source": "MISP-Project",
-                "version": "21",
-                "collection_uuid": "69073dcd-d569-5589-81a0-e1a36ec7c3f0",
-                "type": "stix-2.1-threat-actor",
                 "description": "Ugly gorilla"
             }
         ],
-        "description": "Threat Actors are actual individuals, groups, or organizations believed to be operating with malicious intent. A Threat Actor is not an Intrusion Set but may support or be affiliated with various Intrusion Sets, groups, or organizations over time.",
-        "namespace": "stix",
-        "distribution": "0",
-        "uuid": "69073dcd-d569-5589-81a0-e1a36ec7c3f0",
-        "version": "21",
+        "description": "Threat Actors are actual individuals, groups, or organizations believed to be operating with malicious intent. A Threat Actor is not an Intrusion Set but may support or be affiliated with various Intrusion Sets, groups, or organizations over time. Clusters imported from STIX Threat Actor objects. Each cluster keeps the STIX version of the object it comes from (2.0, 2.1, ...) in its `spec_version` meta field.",
         "icon": "user-secret",
-        "type": "stix-2.1-threat-actor",
-        "name": "STIX 2.1 Threat Actor"
+        "name": "STIX Threat Actor",
+        "namespace": "stix",
+        "type": "stix-threat-actor",
+        "uuid": "83ed0baa-f215-4447-800c-8623ce144c57"
     }
     ```
 
@@ -776,6 +784,10 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                         "value": "2020-10-25T16:22:00Z"
                     },
                     {
+                        "key": "spec_version",
+                        "value": "2.1"
+                    },
+                    {
                         "key": "tool_types",
                         "value": "credential-exploitation"
                     },
@@ -787,6 +799,7 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                 "meta": {
                     "created": "2020-10-25T16:22:00Z",
                     "modified": "2020-10-25T16:22:00Z",
+                    "spec_version": "2.1",
                     "tool_types": [
                         "credential-exploitation"
                     ],
@@ -798,21 +811,17 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                 "distribution": "0",
                 "uuid": "217ddd14-44cd-5366-a5db-3682cec9feb6",
                 "value": "cachedump",
+                "type": "stix-tool",
                 "source": "MISP-Project",
-                "version": "21",
-                "collection_uuid": "77e81218-13f5-537a-acfa-caf14fbe1810",
-                "type": "stix-2.1-tool",
                 "description": "This program extracts cached password hashes from a system\u2019s registry."
             }
         ],
-        "description": "Tools are legitimate software that can be used by threat actors to perform attacks. Knowing how and when threat actors use such tools can be important for understanding how campaigns are executed. Unlike malware, these tools or software packages are often found on a system and have legitimate purposes for power users, system administrators, network administrators, or even normal users.",
-        "namespace": "stix",
-        "distribution": "0",
-        "uuid": "77e81218-13f5-537a-acfa-caf14fbe1810",
-        "version": "21",
+        "description": "Tools are legitimate software that can be used by threat actors to perform attacks. Knowing how and when threat actors use such tools can be important for understanding how campaigns are executed. Unlike malware, these tools or software packages are often found on a system and have legitimate purposes for power users, system administrators, network administrators, or even normal users. Clusters imported from STIX Tool objects. Each cluster keeps the STIX version of the object it comes from (2.0, 2.1, ...) in its `spec_version` meta field.",
         "icon": "gavel",
-        "type": "stix-2.1-tool",
-        "name": "STIX 2.1 Tool"
+        "name": "STIX Tool",
+        "namespace": "stix",
+        "type": "stix-tool",
+        "uuid": "36a3b415-1f02-47a3-83d5-a6ca374f605b"
     }
     ```
 
@@ -851,6 +860,10 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                         "value": "2020-10-25T16:22:00Z"
                     },
                     {
+                        "key": "spec_version",
+                        "value": "2.1"
+                    },
+                    {
                         "key": "external_id",
                         "value": "CVE-2012-0158"
                     }
@@ -858,27 +871,24 @@ As an exception, an `Identity` whose `identity_class` is `class` is mapped to th
                 "meta": {
                     "created": "2020-10-25T16:22:00Z",
                     "modified": "2020-10-25T16:22:00Z",
+                    "spec_version": "2.1",
                     "external_id": "CVE-2012-0158"
                 },
                 "default": false,
                 "distribution": "0",
                 "uuid": "bb3e1fa5-7ccd-5b9e-b5da-b1981d0b39ac",
                 "value": "CVE-2012-0158",
+                "type": "stix-vulnerability",
                 "source": "MISP-Project",
-                "version": "21",
-                "collection_uuid": "90ec1934-1ab3-5f62-a526-53a5f7f61b90",
-                "type": "stix-2.1-vulnerability",
                 "description": "Weaponized Microsoft Word document used by admin@338"
             }
         ],
-        "description": "A Vulnerability is a weakness or defect in the requirements, designs, or implementations of the computational logic (e.g., code) found in software and some hardware components (e.g., firmware) that can be directly exploited to negatively impact the confidentiality, integrity, or availability of that system.",
-        "namespace": "stix",
-        "distribution": "0",
-        "uuid": "90ec1934-1ab3-5f62-a526-53a5f7f61b90",
-        "version": "21",
+        "description": "A Vulnerability is a weakness or defect in the requirements, designs, or implementations of the computational logic (e.g., code) found in software and some hardware components (e.g., firmware) that can be directly exploited to negatively impact the confidentiality, integrity, or availability of that system. Clusters imported from STIX Vulnerability objects. Each cluster keeps the STIX version of the object it comes from (2.0, 2.1, ...) in its `spec_version` meta field.",
         "icon": "bug",
-        "type": "stix-2.1-vulnerability",
-        "name": "STIX 2.1 Vulnerability"
+        "name": "STIX Vulnerability",
+        "namespace": "stix",
+        "type": "stix-vulnerability",
+        "uuid": "3d4625a2-7942-4c51-9cf0-3a2a6f3df3d6"
     }
     ```
 
