@@ -1142,6 +1142,7 @@ class InternalSTIX2Mapping(STIX2Mapping):
     )
 
     __attributes_mapping = {
+        'campaign-name': '_parse_campaign_attribute',
         'vulnerability': '_parse_vulnerability_attribute'
     }
     # Legacy only, frozen: the galaxy cluster meta keys whose `-` the import
