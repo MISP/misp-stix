@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
+import json
 from collections import defaultdict
 from datetime import datetime
 from misp_stix_converter import (
@@ -6445,6 +6446,31 @@ class TestSTIX20GalaxiesExport(TestSTIX20GenericExport):
         )
         self.assertNotIn('definition', marking)
 
+    def _test_event_with_stix_galaxy(self, legacy_event, event):
+        # The cluster in the STIX Galaxy goes out as the same cluster in the
+        # Legacy STIX Galaxy does: only its labels differ, naming its own
+        # galaxy and carrying its tag, and its STIX version is a MISP value.
+        # The tests give it a cluster of the other STIX version: a 2.0 object
+        # has no `spec_version`, so the meta reaching it would show.
+        event = event['Event']
+        legacy_parser = MISPtoSTIX20Parser()
+        legacy_parser.parse_misp_event(legacy_event['Event'])
+        expected = json.loads(legacy_parser.stix_objects[-1].serialize())
+        galaxy = event['Galaxy'][0]
+        cluster = galaxy['GalaxyCluster'][0]
+        timestamp = self._datetime_from_timestamp(event['timestamp'])
+        stix_object = self._run_galaxy_tests(event, timestamp)
+        content = json.loads(stix_object.serialize())
+        self.assertEqual(
+            content.pop('x_misp_spec_version'), cluster['meta']['spec_version']
+        )
+        expected['labels'][:2] = [
+            f'misp:galaxy-name="{galaxy["name"]}"',
+            f'misp:galaxy-type="{galaxy["type"]}"',
+            cluster['tag_name']
+        ]
+        self.assertEqual(content, expected)
+
     def _test_event_with_threat_actor_galaxy(self, event):
         galaxy = event['Galaxy'][0]
         timestamp = event['timestamp']
@@ -6858,6 +6884,86 @@ class TestSTIX20JSONGalaxiesExport(TestSTIX20GalaxiesExport):
     def test_attributes_collection_with_meta_less_acs_marking(self):
         self._test_attributes_collection_with_meta_less_acs_marking(
             get_attributes_collection_with_meta_less_acs_marking()
+        )
+
+    def test_event_with_stix_attack_pattern_galaxy(self):
+        self._test_event_with_stix_galaxy(
+            get_event_with_custom_attack_pattern_galaxy('2.1'),
+            get_event_with_stix_attack_pattern_galaxy('2.1')
+        )
+        self._populate_documentation(
+            galaxy=self.parser._misp_event.galaxies[0],
+            stix=self.parser.stix_objects[-1]
+        )
+
+    def test_event_with_stix_campaign_galaxy(self):
+        self._test_event_with_stix_galaxy(
+            get_event_with_custom_campaign_galaxy('2.1'),
+            get_event_with_stix_campaign_galaxy('2.1')
+        )
+        self._populate_documentation(
+            galaxy=self.parser._misp_event.galaxies[0],
+            stix=self.parser.stix_objects[-1]
+        )
+
+    def test_event_with_stix_course_of_action_galaxy(self):
+        self._test_event_with_stix_galaxy(
+            get_event_with_custom_course_of_action_galaxy('2.1'),
+            get_event_with_stix_course_of_action_galaxy('2.1')
+        )
+        self._populate_documentation(
+            galaxy=self.parser._misp_event.galaxies[0],
+            stix=self.parser.stix_objects[-1]
+        )
+
+    def test_event_with_stix_intrusion_set_galaxy(self):
+        self._test_event_with_stix_galaxy(
+            get_event_with_custom_intrusion_set_galaxy('2.1'),
+            get_event_with_stix_intrusion_set_galaxy('2.1')
+        )
+        self._populate_documentation(
+            galaxy=self.parser._misp_event.galaxies[0],
+            stix=self.parser.stix_objects[-1]
+        )
+
+    def test_event_with_stix_malware_galaxy(self):
+        self._test_event_with_stix_galaxy(
+            get_event_with_custom_malware_galaxy('2.1'),
+            get_event_with_stix_malware_galaxy('2.1')
+        )
+        self._populate_documentation(
+            galaxy=self.parser._misp_event.galaxies[0],
+            stix=self.parser.stix_objects[-1]
+        )
+
+    def test_event_with_stix_threat_actor_galaxy(self):
+        self._test_event_with_stix_galaxy(
+            get_event_with_custom_threat_actor_galaxy('2.1'),
+            get_event_with_stix_threat_actor_galaxy('2.1')
+        )
+        self._populate_documentation(
+            galaxy=self.parser._misp_event.galaxies[0],
+            stix=self.parser.stix_objects[-1]
+        )
+
+    def test_event_with_stix_tool_galaxy(self):
+        self._test_event_with_stix_galaxy(
+            get_event_with_custom_tool_galaxy('2.1'),
+            get_event_with_stix_tool_galaxy('2.1')
+        )
+        self._populate_documentation(
+            galaxy=self.parser._misp_event.galaxies[0],
+            stix=self.parser.stix_objects[-1]
+        )
+
+    def test_event_with_stix_vulnerability_galaxy(self):
+        self._test_event_with_stix_galaxy(
+            get_event_with_custom_vulnerability_galaxy('2.1'),
+            get_event_with_stix_vulnerability_galaxy('2.1')
+        )
+        self._populate_documentation(
+            galaxy=self.parser._misp_event.galaxies[0],
+            stix=self.parser.stix_objects[-1]
         )
 
     def test_event_with_threat_actor_galaxy(self):

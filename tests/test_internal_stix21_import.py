@@ -4421,6 +4421,16 @@ class TestInternalSTIX21Import(TestInternalSTIX2Import, TestSTIX21, TestSTIX21Im
             TestInternalSTIX21Bundles.get_extension_syntax_bundle_with_stix_galaxy()
         )
 
+    def test_stix21_stix_galaxies_round_trip(self):
+        from misp_stix_converter import MISPtoSTIX21Parser
+        from .test_events import get_event_with_stix_location_galaxy
+        # Clusters of STIX 2.0 objects, through the STIX 2.1 export, and a
+        # Location, which only STIX 2.1 has
+        self._check_stix_galaxies_round_trip(
+            MISPtoSTIX21Parser, *self._stix_galaxy_events('2.0'),
+            get_event_with_stix_location_galaxy()
+        )
+
     def _check_bundle_with_galaxy_embedded_in_attribute(self, bundle):
         self.parser.load_stix_bundle(bundle)
         self.parser.parse_stix_bundle()

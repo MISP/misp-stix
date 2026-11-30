@@ -34,6 +34,7 @@ from uuid import UUID, uuid5
 from ._test_stix import (
     MISP_PROJECT_IDENTITY_ID, MISP_PROPERTY_EXTENSION_ID, PLANTED_TEMPLATE,
     TestSTIX, append_further_values, spell_non_pattern_value)
+from .test_events import _SHIPPED_GALAXY_UUIDS
 from .update_documentation import (
     AttributesDocumentationUpdater, GalaxiesDocumentationUpdater,
     ObjectsDocumentationUpdater)
@@ -182,23 +183,6 @@ _EXT_GALAXY_SUMMARY_MAPPING = {
     'threat-actor': 'STIX Threat Actor (stix-threat-actor)',
     'tool': 'STIX Tool (stix-tool)',
     'vulnerability': 'STIX Vulnerability (stix-vulnerability)',
-}
-
-# The uuids misp-galaxy gives the galaxies the External import puts the
-# clusters of its SDOs in, copied from its galaxy files: MISP matches a galaxy
-# by uuid alone, so a cluster sent under any other uuid lands in a galaxy the
-# importing organisation owns.
-_SHIPPED_GALAXY_UUIDS = {
-    'sector': 'e1bb134c-ae4d-11e7-8aa9-f78a37325439',
-    'stix-attack-pattern': 'd1be94f4-ab3d-4bf7-872f-80b8a5c5758b',
-    'stix-campaign': 'a0769238-f53e-42e8-a758-8c149a1a7301',
-    'stix-course-of-action': '2f92a865-5360-47c3-86fb-4d6f63c5f4a2',
-    'stix-intrusion-set': 'b5ea1bb1-f53f-4c44-849e-a4f5f596ec38',
-    'stix-location': '33ee9adb-8dda-418e-9d8c-e360d32e0d20',
-    'stix-malware': '1597092b-11e8-40ce-8570-18a2b7a49f52',
-    'stix-threat-actor': '83ed0baa-f215-4447-800c-8623ce144c57',
-    'stix-tool': '36a3b415-1f02-47a3-83d5-a6ca374f605b',
-    'stix-vulnerability': '3d4625a2-7942-4c51-9cf0-3a2a6f3df3d6',
 }
 
 class TestSTIX2Bundles:
@@ -610,6 +594,16 @@ class TestSTIX2Import(TestSTIX):
         self.assertEqual(len(tag_warnings), 1)
         for reported in (value, sanitised):
             self.assertIn(reported, tag_warnings[0])
+
+    def _check_shipped_galaxy(self, galaxy, galaxy_type: str):
+        # The galaxy goes exactly as misp-galaxy defines it. With a version,
+        # a galaxy the first import created would stay a custom one after
+        # MISP's galaxy update; with a distribution, the other organisations
+        # could not see it.
+        self.assertEqual(galaxy.uuid, _SHIPPED_GALAXY_UUIDS[galaxy_type])
+        sent = galaxy.to_dict()
+        sent.pop('GalaxyCluster', None)
+        self.assertEqual(sent, GALAXY_DEFINITIONS[galaxy_type])
 
     def _check_unusable_tag_warning(self, value, warnings):
         """Text a taxonomy tag has nothing left to carry from writes no tag."""
@@ -1670,16 +1664,6 @@ class TestExternalSTIX2Import(TestSTIX2Import):
                     dt_value = self._dict_form_timestamp(dt_value)
                 self.assertEqual(meta[field], self._datetime_to_str(dt_value))
         return meta
-
-    def _check_shipped_galaxy(self, galaxy, galaxy_type: str):
-        # The galaxy goes exactly as misp-galaxy defines it. With a version,
-        # a galaxy the first import created would stay a custom one after
-        # MISP's galaxy update; with a distribution, the other organisations
-        # could not see it.
-        self.assertEqual(galaxy.uuid, _SHIPPED_GALAXY_UUIDS[galaxy_type])
-        sent = galaxy.to_dict()
-        sent.pop('GalaxyCluster', None)
-        self.assertEqual(sent, GALAXY_DEFINITIONS[galaxy_type])
 
     ############################################################################
     #                    INDICATOR OBJECTS CHECKING METHODS                    #
@@ -5132,6 +5116,68 @@ class TestInternalSTIX2Import(TestSTIX2Import):
         self.assertEqual(galaxy.name, 'Sector')
         self.assertEqual(galaxy.description, identity.description)
         self.assertEqual(cluster.value, identity.name)
+
+    @staticmethod
+    def _stix_galaxy_events(version: str) -> list:
+        # One event per generic STIX type, its cluster in the STIX Galaxy,
+        # made from a STIX object of the version
+        from .test_events import (
+            get_event_with_stix_attack_pattern_galaxy,
+            get_event_with_stix_campaign_galaxy,
+            get_event_with_stix_course_of_action_galaxy,
+            get_event_with_stix_intrusion_set_galaxy,
+            get_event_with_stix_malware_galaxy,
+            get_event_with_stix_threat_actor_galaxy,
+            get_event_with_stix_tool_galaxy,
+            get_event_with_stix_vulnerability_galaxy)
+        return [
+            get_event(version) for get_event in (
+                get_event_with_stix_attack_pattern_galaxy,
+                get_event_with_stix_campaign_galaxy,
+                get_event_with_stix_course_of_action_galaxy,
+                get_event_with_stix_intrusion_set_galaxy,
+                get_event_with_stix_malware_galaxy,
+                get_event_with_stix_threat_actor_galaxy,
+                get_event_with_stix_tool_galaxy,
+                get_event_with_stix_vulnerability_galaxy
+            )
+        ]
+
+    def _check_stix_galaxies_round_trip(self, export_class, *events):
+        """Each cluster of a STIX Galaxy travels as the STIX object its type
+        names and comes back as the export took it: its type, its STIX
+        version and its tag, under the galaxy misp-galaxy defines."""
+        for content in events:
+            event = MISPEvent()
+            event.from_dict(**content)
+            [cluster] = event.galaxies[0].clusters
+            with self.subTest(cluster.type):
+                export_parser = export_class()
+                export_parser.parse_misp_event(event)
+                exported_ids = [
+                    stix_object.id
+                    for stix_object in export_parser.bundle.objects
+                ]
+                self.assertIn(
+                    f"{cluster.type.removeprefix('stix-')}--{cluster.uuid}",
+                    exported_ids
+                )
+                self.parser = InternalSTIX2toMISPParser()
+                self.parser.load_stix_bundle(export_parser.bundle)
+                self.parser.parse_stix_bundle()
+                [galaxy] = self.parser.misp_event.galaxies
+                [imported_cluster] = galaxy.clusters
+                self._check_shipped_galaxy(galaxy, cluster.type)
+                self.assertEqual(imported_cluster.uuid, cluster.uuid)
+                self.assertEqual(imported_cluster.type, cluster.type)
+                self.assertEqual(
+                    imported_cluster.meta['spec_version'],
+                    cluster.meta['spec_version']
+                )
+                self.assertEqual(
+                    imported_cluster.get('tag_name'), cluster.tag_name
+                )
+                self.assertEqual(dict(self.parser.errors), {})
 
     def _check_threat_actor_galaxy(self, galaxy, threat_actor):
         meta = self._check_galaxy_fields(
