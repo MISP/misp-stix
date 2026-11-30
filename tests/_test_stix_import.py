@@ -4986,7 +4986,8 @@ class TestInternalSTIX2Import(TestSTIX2Import):
 
     def _check_attack_pattern_galaxy(self, galaxy, attack_pattern):
         meta = self._check_galaxy_fields_with_external_id(
-            galaxy, attack_pattern, 'mitre-attack-pattern', 'Attack Pattern'
+            galaxy, attack_pattern, 'mitre-attack-pattern',
+            'MITRE ATT&CK Techniques'
         )
         external_id, url = attack_pattern.external_references
         self.assertEqual(meta['external_id'], external_id.external_id)
@@ -5003,7 +5004,7 @@ class TestInternalSTIX2Import(TestSTIX2Import):
     def _check_course_of_action_galaxy(self, galaxy, course_of_action):
         meta = self._check_galaxy_fields_with_external_id(
             galaxy, course_of_action, 'mitre-course-of-action',
-            'Course of Action'
+            'MITRE ATT&CK Mitigations'
         )
         external_id, *urls = course_of_action.external_references
         self.assertEqual(meta['external_id'], external_id.external_id)
@@ -5071,7 +5072,7 @@ class TestInternalSTIX2Import(TestSTIX2Import):
 
     def _check_generic_malware_galaxy(self, galaxy, malware):
         meta = self._check_galaxy_fields_with_external_id(
-            galaxy, malware, 'mitre-malware', 'Malware'
+            galaxy, malware, 'mitre-malware', 'MITRE ATT&CK Malware'
         )
         if hasattr(malware, 'aliases'):
             self.assertEqual(meta['synonyms'], malware.aliases)
@@ -5080,7 +5081,8 @@ class TestInternalSTIX2Import(TestSTIX2Import):
 
     def _check_intrusion_set_galaxy(self, galaxy, intrusion_set):
         meta = self._check_galaxy_fields_with_external_id(
-            galaxy, intrusion_set, 'mitre-intrusion-set', 'Intrusion Set'
+            galaxy, intrusion_set, 'mitre-intrusion-set',
+            'MITRE ATT&CK Groups'
         )
         external_id, *urls = intrusion_set.external_references
         self.assertEqual(meta['external_id'], external_id.external_id)
@@ -5093,7 +5095,7 @@ class TestInternalSTIX2Import(TestSTIX2Import):
 
     def _check_malware_galaxy(self, galaxy, malware):
         meta = self._check_galaxy_fields_with_external_id(
-            galaxy, malware, 'mitre-malware', 'Malware'
+            galaxy, malware, 'mitre-malware', 'MITRE ATT&CK Malware'
         )
         external_id, *urls = malware.external_references
         self.assertEqual(meta['external_id'], external_id.external_id)
@@ -5133,7 +5135,7 @@ class TestInternalSTIX2Import(TestSTIX2Import):
 
     def _check_tool_galaxy(self, galaxy, tool):
         meta = self._check_galaxy_fields_with_external_id(
-            galaxy, tool, 'mitre-tool', 'mitre-tool'
+            galaxy, tool, 'mitre-tool', 'MITRE ATT&CK Tools'
         )
         if hasattr(tool, 'aliases'):
             self.assertEqual(meta['synonyms'], tool.aliases)

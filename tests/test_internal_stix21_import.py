@@ -4432,7 +4432,7 @@ class TestInternalSTIX21Import(TestInternalSTIX2Import, TestSTIX21, TestSTIX21Im
             if galaxy['type'] == 'mitre-attack-pattern':
                 self._check_galaxy_fields_with_external_id(
                     galaxy, attack_pattern, 'mitre-attack-pattern',
-                    'Attack Pattern'
+                    'MITRE ATT&CK Techniques'
                 )
                 self.assertEqual(
                     galaxy.clusters[0].meta['external_id'],
@@ -4441,7 +4441,7 @@ class TestInternalSTIX21Import(TestInternalSTIX2Import, TestSTIX21, TestSTIX21Im
             elif galaxy['type'] == 'mitre-course-of-action':
                 self._check_galaxy_fields(
                     galaxy, course_of_action, 'mitre-course-of-action',
-                    'Course of Action'
+                    'MITRE ATT&CK Mitigations'
                 )
             else:
                 self.fail(f"Wrong MISP Galaxy type: {galaxy['type']}")
@@ -4453,7 +4453,9 @@ class TestInternalSTIX21Import(TestInternalSTIX2Import, TestSTIX21, TestSTIX21Im
             )
         self.assertEqual(len(event.galaxies), 1)
         galaxy = event.galaxies[0]
-        self._check_galaxy_fields(galaxy, malware, 'mitre-malware', 'Malware')
+        self._check_galaxy_fields(
+            galaxy, malware, 'mitre-malware', 'MITRE ATT&CK Malware'
+        )
         cluster = galaxy.clusters[0]
         self.assertEqual(cluster.meta['is_family'], malware.is_family)
         event_tag_names = {tag.name for tag in event.tags}
