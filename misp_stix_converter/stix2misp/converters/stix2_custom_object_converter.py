@@ -223,7 +223,7 @@ class STIX2CustomObjectConverter(InternalSTIX2Converter):
         }
         if galaxy_type not in self.main_parser._galaxies:
             self._create_galaxy_args(
-                galaxy_type, galaxy_name, galaxy_description
+                custom_galaxy, galaxy_type, galaxy_name, galaxy_description
             )
 
     def _parse_custom_object(self, custom_object: _CUSTOM_OBJECT_TYPING):
