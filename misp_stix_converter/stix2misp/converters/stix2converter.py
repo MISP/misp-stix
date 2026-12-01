@@ -799,13 +799,21 @@ class InternalSTIX2Converter(STIX2Converter, metaclass=ABCMeta):
     def _create_galaxy_args(self, galaxy_type: str, galaxy_name: str,
                             galaxy_description: Optional[str] = None):
         # A galaxy MISP ships is read from its definition, any other from
-        # what the bundle says of it
+        # what the bundle says of it, which carries no galaxy uuid
         if galaxy_type in GALAXY_DEFINITIONS:
             galaxy_args = GALAXY_DEFINITIONS[galaxy_type]
         else:
             galaxy_args = {'type': galaxy_type, 'name': galaxy_name}
             if galaxy_description is not None:
                 galaxy_args['description'] = galaxy_description
+            # MISP refuses a galaxy with no uuid, and drops its cluster. A
+            # Legacy STIX Galaxy goes with the uuid the instance holds it by,
+            # so the cluster lands back in it.
+            legacy_name = self._mapping.legacy_galaxy_names(galaxy_type)
+            if legacy_name is not None:
+                galaxy_args['uuid'] = str(
+                    self.main_parser._create_v5_uuid(legacy_name)
+                )
         self.main_parser._galaxies[galaxy_type] = galaxy_args
 
     def _extract_custom_fields(self, stix_object: _GALAXY_OBJECTS_TYPING):
