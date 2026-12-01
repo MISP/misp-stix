@@ -6496,9 +6496,10 @@ class TestSTIX20GalaxiesExport(TestSTIX20GenericExport):
         self.assertEqual(
             content.pop('x_misp_spec_version'), cluster['meta']['spec_version']
         )
-        expected['labels'][:2] = [
+        expected['labels'][:3] = [
             f'misp:galaxy-name="{galaxy["name"]}"',
             f'misp:galaxy-type="{galaxy["type"]}"',
+            f'misp:galaxy-uuid="{galaxy["uuid"]}"',
             cluster['tag_name']
         ]
         self.assertEqual(content, expected)

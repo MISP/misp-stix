@@ -9232,6 +9232,7 @@ class TestSTIX21GalaxiesExport(TestSTIX21GenericExport):
         )
         self.assertEqual(location1.labels[0], f'misp:galaxy-name="{country["name"]}"')
         self.assertEqual(location1.labels[1], f'misp:galaxy-type="{country["type"]}"')
+        self.assertEqual(location1.labels[2], f'misp:galaxy-uuid="{country["uuid"]}"')
         # The country cluster's meta keys are CamelCase (`Capital`, `ISO3`),
         # which the extension property name rule folds to lowercase.
         # `country` maps to an SDO in 2.1 only, so this is the one galaxy
@@ -9258,6 +9259,7 @@ class TestSTIX21GalaxiesExport(TestSTIX21GenericExport):
         )
         self.assertEqual(location2.labels[0], f'misp:galaxy-name="{region["name"]}"')
         self.assertEqual(location2.labels[1], f'misp:galaxy-type="{region["type"]}"')
+        self.assertEqual(location2.labels[2], f'misp:galaxy-uuid="{region["uuid"]}"')
         extension = self._misp_extension(location2)
         for key, values in cluster['meta'].items():
             self.assertEqual(extension[key], values)
@@ -9407,9 +9409,10 @@ class TestSTIX21GalaxiesExport(TestSTIX21GenericExport):
             del extensions[MISP_PROPERTY_EXTENSION_ID]
             if not extensions:
                 del content['extensions']
-        expected['labels'][:2] = [
+        expected['labels'][:3] = [
             f'misp:galaxy-name="{galaxy["name"]}"',
             f'misp:galaxy-type="{galaxy["type"]}"',
+            f'misp:galaxy-uuid="{galaxy["uuid"]}"',
             cluster['tag_name']
         ]
         self.assertEqual(content, expected)
