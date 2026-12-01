@@ -15,6 +15,10 @@ from .update_documentation import (
 from ._test_stix import TestSTIX20
 from ._test_stix_export import TestCollectionSTIX2Export, TestSTIX2Export, TestSTIX20Export
 
+_ACS_DEFINITION_TYPE = (
+    'acs-extension-definition--3a65884d-005a-4290-8335-cb2d778a83ce'
+)
+
 
 class TestSTIX20GenericExport(TestSTIX20Export, TestSTIX20):
     def setUp(self):
@@ -6446,6 +6450,34 @@ class TestSTIX20GalaxiesExport(TestSTIX20GenericExport):
         )
         self.assertNotIn('definition', marking)
 
+    def _test_event_with_stix_acs_marking_galaxy(self, legacy_event, event):
+        # The cluster in the STIX Galaxy goes out as the same cluster in the
+        # Legacy STIX Galaxy does. The ACS extension is named by its own id,
+        # whichever galaxy holds the cluster. The STIX version, the only meta
+        # of the cluster, stays out, which leaves no definition.
+        [cluster] = event['Event']['Galaxy'][0]['GalaxyCluster']
+        marking_id = f"x-misp-marking-definition--{cluster['uuid']}"
+        legacy_parser = MISPtoSTIX20Parser()
+        legacy_parser.parse_misp_event(legacy_event['Event'])
+        expected = next(
+            stix_object for stix_object in legacy_parser.stix_objects
+            if stix_object.id == marking_id
+        )
+        self.parser.parse_misp_event(event['Event'])
+        marking = next(
+            stix_object for stix_object in self.parser.stix_objects
+            if stix_object.id == marking_id
+        )
+        self.assertEqual(marking.definition_type, _ACS_DEFINITION_TYPE)
+        self.assertNotIn('definition', marking)
+        # A cluster with no meta gives its marking the time of the export
+        content = json.loads(marking.serialize())
+        expected = json.loads(expected.serialize())
+        for marking_content in (content, expected):
+            for field in ('created', 'modified'):
+                marking_content.pop(field, None)
+        self.assertEqual(content, expected)
+
     def _test_event_with_stix_galaxy(self, legacy_event, event):
         # The cluster in the STIX Galaxy goes out as the same cluster in the
         # Legacy STIX Galaxy does: only its labels differ, naming its own
@@ -6884,6 +6916,12 @@ class TestSTIX20JSONGalaxiesExport(TestSTIX20GalaxiesExport):
     def test_attributes_collection_with_meta_less_acs_marking(self):
         self._test_attributes_collection_with_meta_less_acs_marking(
             get_attributes_collection_with_meta_less_acs_marking()
+        )
+
+    def test_event_with_stix_acs_marking_galaxy(self):
+        self._test_event_with_stix_acs_marking_galaxy(
+            get_event_with_acs_marking_galaxy(),
+            get_event_with_stix_acs_marking_galaxy()
         )
 
     def test_event_with_stix_attack_pattern_galaxy(self):

@@ -896,6 +896,7 @@ _TEST_EVENT_WITH_ANALYST_DATA = {
 # importing organisation owns.
 _SHIPPED_GALAXY_UUIDS = {
     'sector': 'e1bb134c-ae4d-11e7-8aa9-f78a37325439',
+    'stix-acs-marking': '33226f2b-ecb1-4ac3-a662-d93b18bdaa52',
     'stix-attack-pattern': 'd1be94f4-ab3d-4bf7-872f-80b8a5c5758b',
     'stix-campaign': 'a0769238-f53e-42e8-a758-8c149a1a7301',
     'stix-course-of-action': '2f92a865-5360-47c3-86fb-4d6f63c5f4a2',
@@ -5231,6 +5232,12 @@ def get_attributes_collection_with_meta_less_acs_marking():
     }
 
 
+def get_event_with_acs_marking_galaxy():
+    event = deepcopy(_BASE_EVENT)
+    event['Event']['Galaxy'] = [deepcopy(_TEST_ACS_MARKING_GALAXY)]
+    return event
+
+
 def _in_stix_galaxy(legacy_event: dict) -> dict:
     # The clusters of a Legacy STIX Galaxy event in the STIX Galaxy of the
     # same type, as the STIX 2 import makes them: the galaxy as misp-galaxy
@@ -5252,6 +5259,10 @@ def _in_stix_galaxy(legacy_event: dict) -> dict:
         cluster.setdefault('meta', {})['spec_version'] = spec_version
         cluster['tag_name'] = f'misp-galaxy:{galaxy_type}="{cluster["uuid"]}"'
     return event
+
+
+def get_event_with_stix_acs_marking_galaxy():
+    return _in_stix_galaxy(get_event_with_acs_marking_galaxy())
 
 
 def get_event_with_stix_attack_pattern_galaxy(version: str):
