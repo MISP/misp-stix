@@ -5,6 +5,7 @@ from .exceptions import InvalidHashValueError, _UnbuildableRecordError
 from .misp_to_stix2 import (
     MISPtoSTIX2Parser, _PatternLocation, _misp_time_fields)
 from .stix21_mapping import MISPtoSTIX21Mapping
+from ..misp_stix_mapping import _ACS_EXTENSION_ID
 from ..tools.misp_object_templates import (
     _MISP_ATTRIBUTE_EXTENSION_ID, _MISP_GALAXY_CLUSTER_EXTENSION_ID,
     _MISP_OBJECT_EXTENSION_ID, _MISP_PROPERTY_EXTENSION_ID,
@@ -1853,12 +1854,12 @@ class MISPtoSTIX21Parser(MISPtoSTIX2Parser):
     ############################################################################
 
     def _create_acs_marking_definition(
-            self, marking_id: str, galaxy_uuid: str, marking_definition: dict,
+            self, marking_id: str, marking_definition: dict,
             extension_definition: dict) -> MarkingDefinition:
         return MarkingDefinition(
             id=marking_id, interoperability=True, **marking_definition,
             extensions={
-                f"extension-definition--{galaxy_uuid}": {
+                _ACS_EXTENSION_ID: {
                     'extension_type': 'property-extension',
                     **extension_definition
                 }

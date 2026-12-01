@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-from ..misp_stix_mapping import Mapping, TLP2MarkingDefinitions
+from ..misp_stix_mapping import (
+    _ACS_EXTENSION_ID, Mapping, TLP2MarkingDefinitions)
 from abc import ABCMeta
 from stix2.v21.common import MarkingDefinition
 from typing import Union
@@ -23,11 +24,7 @@ class STIX2toMISPMapping(metaclass=ABCMeta):
             'MISPObject': '_handle_object_marking_clusters'
         }
     )
-    __marking_extension_mapping = Mapping(
-        **{
-            'extension-definition--3a65884d-005a-4290-8335-cb2d778a83ce': 'acs'
-        }
-    )
+    __marking_extension_mapping = Mapping(**{_ACS_EXTENSION_ID: 'acs'})
     __marking_vocabularies_fields = (
         'caveat', 'classification', 'entity', 'formal_determination',
         'sensitivity', 'shareability'

@@ -4,6 +4,7 @@
 from .exceptions import InvalidHashValueError
 from .misp_to_stix2 import MISPtoSTIX2Parser, _PatternLocation
 from .stix20_mapping import MISPtoSTIX20Mapping
+from ..misp_stix_mapping import _ACS_EXTENSION_ID
 from ..tools.misp_object_templates import (
     _CUSTOM_PROPERTY_PREFIX, _ORIGINAL_NAMES_PROPERTY)
 from base64 import b64encode
@@ -1475,7 +1476,7 @@ class MISPtoSTIX20Parser(MISPtoSTIX2Parser):
     ############################################################################
 
     def _create_acs_marking_definition(
-            self, marking_id: str, galaxy_uuid: str, marking_definition: dict,
+            self, marking_id: str, marking_definition: dict,
             extension_definition: dict) -> CustomMarkingDefinition:
         if marking_definition.get('created') is not None:
             if marking_definition.get('modified') is None:
@@ -1487,7 +1488,7 @@ class MISPtoSTIX20Parser(MISPtoSTIX2Parser):
             marking_definition['definition'] = extension_definition
         return CustomMarkingDefinition(
             id=f'x-misp-{marking_id}',
-            definition_type=f'acs-extension-definition--{galaxy_uuid}',
+            definition_type=f'acs-{_ACS_EXTENSION_ID}',
             interoperability=True, **marking_definition
         )
 

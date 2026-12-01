@@ -3986,7 +3986,12 @@ class MISPtoSTIX2Parser(MISPtoSTIXParser, metaclass=ABCMeta):
             if self._is_galaxy_parsed(object_refs, cluster):
                 continue
             marking_id = f"marking-definition--{cluster['uuid']}"
-            meta = cluster.get('meta', {})
+            # The STIX version is no ACS field: the marking goes out in
+            # the version of the export
+            meta = {
+                key: value for key, value in cluster.get('meta', {}).items()
+                if key != 'spec_version'
+            }
             marking_definition = {
                 feature: values[0] if isinstance(values, list) else values
                 for feature in ('created', 'modified')
@@ -4002,7 +4007,7 @@ class MISPtoSTIX2Parser(MISPtoSTIXParser, metaclass=ABCMeta):
                 self._parse_acs_definition_with_single_access_privilege
             )
             marking_definition = self._create_acs_marking_definition(
-                marking_id, galaxy['uuid'], marking_definition, feature(meta)
+                marking_id, marking_definition, feature(meta)
             )
             self._append_SDO_without_refs(marking_definition)
             object_refs.append(marking_id)

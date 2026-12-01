@@ -22,11 +22,13 @@ class MISPtoSTIX20Mapping(MISPtoSTIX2Mapping):
     __cluster_to_stix_object = {
         'stix-2.0-acs-marking': 'marking-definition',
         'stix-2.1-acs-marking': 'marking-definition',
+        'stix-acs-marking': 'marking-definition',
         **MISPtoSTIX2Mapping.cluster_to_stix_object()
     }
     __galaxy_types_mapping = {
         'stix-2.0-acs-marking': '_parse_acs_marking_{}_galaxy',
         'stix-2.1-acs-marking': '_parse_acs_marking_{}_galaxy',
+        'stix-acs-marking': '_parse_acs_marking_{}_galaxy',
         **MISPtoSTIX2Mapping.galaxy_types_mapping()
     }
     # The STIX Galaxies, and the Legacy STIX Galaxies, which keep their

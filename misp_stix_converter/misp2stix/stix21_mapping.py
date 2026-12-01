@@ -42,6 +42,7 @@ class MISPtoSTIX21Mapping(MISPtoSTIX2Mapping):
         'region': 'location',
         'stix-2.0-acs-marking': 'marking-definition',
         'stix-2.1-acs-marking': 'marking-definition',
+        'stix-acs-marking': 'marking-definition',
         'stix-2.1-location': 'location',
         'stix-location': 'location',
         **MISPtoSTIX2Mapping.cluster_to_stix_object()
@@ -51,6 +52,7 @@ class MISPtoSTIX21Mapping(MISPtoSTIX2Mapping):
         'region': '_parse_location_{}_galaxy',
         'stix-2.0-acs-marking': '_parse_acs_marking_{}_galaxy',
         'stix-2.1-acs-marking': '_parse_acs_marking_{}_galaxy',
+        'stix-acs-marking': '_parse_acs_marking_{}_galaxy',
         'stix-2.1-location': '_parse_location_{}_galaxy',
         'stix-location': '_parse_location_{}_galaxy',
         **MISPtoSTIX2Mapping.galaxy_types_mapping()
