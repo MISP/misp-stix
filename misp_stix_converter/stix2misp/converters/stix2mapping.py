@@ -1144,6 +1144,16 @@ class InternalSTIX2Mapping(STIX2Mapping):
             'stix-2.1-vulnerability': 'STIX 2.1 Vulnerability'
         }
     )
+    # Legacy only, frozen: the Legacy STIX Galaxies the import made of ACS
+    # marking definitions, one per STIX version, and the version each names.
+    # The export wrote their clusters as custom galaxy clusters until it made
+    # marking definitions of them.
+    __legacy_acs_marking_versions = Mapping(
+        **{
+            'stix-2.0-acs-marking': '2.0',
+            'stix-2.1-acs-marking': '2.1'
+        }
+    )
 
     # OBJECT ATTRIBUTES
     __account_id_attribute = {'type': 'text', 'object_relation': 'account-id'}
@@ -1855,6 +1865,10 @@ class InternalSTIX2Mapping(STIX2Mapping):
     @classmethod
     def last_seen_attribute(cls) -> dict:
         return cls.__last_seen_attribute
+
+    @classmethod
+    def legacy_acs_marking_versions(cls, field: str) -> Union[str, None]:
+        return cls.__legacy_acs_marking_versions.get(field)
 
     @classmethod
     def legacy_galaxy_names(cls, field: str) -> Union[str, None]:
