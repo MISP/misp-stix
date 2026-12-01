@@ -25,7 +25,7 @@ from misp_stix_converter.tools.misp_object_templates import (
     _extension_property_name, _ORIGINAL_NAMES_PROPERTY,
     _template_custom_properties)
 from pathlib import Path
-from pymisp import AbstractMISP, MISPAttribute, MISPEvent
+from pymisp import AbstractMISP, MISPAttribute, MISPEvent, MISPGalaxy
 from stix2.parsing import dict_to_stix2
 from tempfile import TemporaryDirectory
 from typing import Optional
@@ -137,6 +137,10 @@ _LEGACY_GALAXY_UUIDS = {
     'stix-2.1-tool': '77e81218-13f5-537a-acfa-caf14fbe1810',
     'stix-2.1-vulnerability': '90ec1934-1ab3-5f62-a526-53a5f7f61b90'
 }
+
+# The uuid an instance holds a galaxy by when misp-galaxy defines none for its
+# type, as its clusters carry it
+_CARRIED_GALAXY_UUID = '5f3c1a9e-7b2d-4e8f-9a6c-0d1e2f3a4b5c'
 
 
 @lru_cache(maxsize=1)
@@ -5204,8 +5208,10 @@ class TestInternalSTIX2Import(TestSTIX2Import):
 
     def _check_legacy_galaxies_round_trip(self, export_class):
         """Each cluster of a Legacy STIX Galaxy comes back under its legacy
-        type, and its galaxy goes with the uuid the instance holds it by:
-        MISP refuses a galaxy without one, and drops its cluster."""
+        type, and its galaxy goes with the uuid it carries. A bundle exported
+        before clusters carried it sends the uuid the instance holds the
+        galaxy by: MISP refuses a galaxy without one, and drops its
+        cluster."""
         from .test_events import (
             get_event_with_custom_attack_pattern_galaxy,
             get_event_with_custom_campaign_galaxy,
@@ -5234,22 +5240,115 @@ class TestInternalSTIX2Import(TestSTIX2Import):
             event = MISPEvent()
             event.from_dict(**content)
             [cluster] = event.galaxies[0].clusters
-            with self.subTest(cluster.type):
-                export_parser = export_class()
-                export_parser.parse_misp_event(event)
-                self.parser = InternalSTIX2toMISPParser()
-                self.parser.load_stix_bundle(export_parser.bundle)
-                self.parser.parse_stix_bundle()
-                [galaxy] = self.parser.misp_event.galaxies
-                [imported_cluster] = galaxy.clusters
+            event.galaxies[0].uuid = _CARRIED_GALAXY_UUID
+            cases = (
+                (True, _CARRIED_GALAXY_UUID),
+                (False, _LEGACY_GALAXY_UUIDS[cluster.type])
+            )
+            for galaxy_uuid_label, galaxy_uuid in cases:
+                with self.subTest(
+                        cluster.type, galaxy_uuid_label=galaxy_uuid_label):
+                    galaxy = self._import_exported_galaxy(
+                        export_class, event,
+                        galaxy_uuid_label=galaxy_uuid_label
+                    )
+                    [imported_cluster] = galaxy.clusters
+                    self._assert_multiple_equal(
+                        galaxy.type, imported_cluster.type, cluster.type
+                    )
+                    self.assertEqual(galaxy.uuid, galaxy_uuid)
+                    self.assertEqual(imported_cluster.uuid, cluster.uuid)
+
+    def _check_carried_galaxy_uuid_round_trip(self, export_class):
+        """A Custom Galaxy goes with the uuid its clusters carry: nothing else
+        names it to another instance, since galaxy types are not unique in
+        MISP. A galaxy misp-galaxy defines goes as defined, whatever uuid
+        its clusters carry."""
+        # The uuid each galaxy is sent with: the second is the one
+        # misp-galaxy defines for `tea-matrix`
+        expected_uuids = {
+            'coffee-matrix': _CARRIED_GALAXY_UUID,
+            'tea-matrix': 'c5f2dfb4-21a1-42d8-a452-1d3c36a204ff'
+        }
+        for galaxy_type, galaxy_uuid in expected_uuids.items():
+            with self.subTest(galaxy_type):
+                galaxy = self._import_exported_galaxy(
+                    export_class, self._custom_galaxy_event(
+                        galaxy_type, _CARRIED_GALAXY_UUID
+                    )
+                )
+                [cluster] = galaxy.clusters
                 self._assert_multiple_equal(
-                    galaxy.type, imported_cluster.type, cluster.type
+                    galaxy.type, cluster.type, galaxy_type
                 )
+                self.assertEqual(galaxy.uuid, galaxy_uuid)
+                self.assertEqual(dict(self.parser.warnings), {})
+
+    def _check_ignored_galaxy_uuid(self, export_class):
+        """A carried galaxy uuid that is malformed, or that misp-galaxy gives
+        a galaxy of another type, is not sent: MISP hands an existing galaxy
+        back by uuid alone, and the cluster would sit in it under a type it
+        does not have. One Warning says so. A Legacy STIX Galaxy still goes
+        with the uuid the instance holds it by."""
+        # The second carried uuid is the one of the `360net` galaxy
+        cases = (
+            ('coffee-matrix', 'not-a-uuid', None),
+            ('coffee-matrix', '20de4abf-f000-48ec-a929-3cdc5c2f3c23', None),
+            (
+                'stix-2.1-malware', 'not-a-uuid',
+                _LEGACY_GALAXY_UUIDS['stix-2.1-malware']
+            )
+        )
+        for galaxy_type, carried_uuid, galaxy_uuid in cases:
+            with self.subTest(galaxy_type, carried_uuid=carried_uuid):
+                galaxy = self._import_exported_galaxy(
+                    export_class,
+                    self._custom_galaxy_event(galaxy_type, carried_uuid)
+                )
+                self.assertEqual(galaxy.type, galaxy_type)
+                self.assertEqual(galaxy.get('uuid'), galaxy_uuid)
                 self.assertEqual(
-                    galaxy.uuid, _LEGACY_GALAXY_UUIDS[cluster.type]
+                    len(self._reports_matching(
+                        self.parser.warnings, carried_uuid
+                    )), 1
                 )
-                self.assertEqual(imported_cluster.uuid, cluster.uuid)
-                self.assertEqual(dict(self.parser.errors), {})
+
+    @staticmethod
+    def _custom_galaxy_event(galaxy_type: str, galaxy_uuid: str) -> MISPEvent:
+        from .test_events import get_event_with_custom_galaxy
+        content = get_event_with_custom_galaxy()
+        galaxy = content['Event']['Galaxy'][0]
+        galaxy.update({'type': galaxy_type, 'uuid': galaxy_uuid})
+        for cluster in galaxy['GalaxyCluster']:
+            cluster['type'] = galaxy_type
+        event = MISPEvent()
+        event.from_dict(**content)
+        return event
+
+    def _import_exported_galaxy(
+            self, export_class, event: MISPEvent,
+            galaxy_uuid_label: bool = True) -> MISPGalaxy:
+        from misp_stix_converter.tools import load_stix2_content
+        export_parser = export_class()
+        export_parser.parse_misp_event(event)
+        bundle = export_parser.bundle
+        if not galaxy_uuid_label:
+            # The bundle as the export wrote it before clusters carried their
+            # galaxy uuid
+            content = json.loads(bundle.serialize())
+            for stix_object in content['objects']:
+                if 'labels' in stix_object:
+                    stix_object['labels'] = [
+                        label for label in stix_object['labels']
+                        if not label.startswith('misp:galaxy-uuid=')
+                    ]
+            bundle = load_stix2_content(content)
+        self.parser = InternalSTIX2toMISPParser()
+        self.parser.load_stix_bundle(bundle)
+        self.parser.parse_stix_bundle()
+        self.assertEqual(dict(self.parser.errors), {})
+        [galaxy] = self.parser.misp_event.galaxies
+        return galaxy
 
     def _check_threat_actor_galaxy(self, galaxy, threat_actor):
         meta = self._check_galaxy_fields(

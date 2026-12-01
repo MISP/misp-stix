@@ -2954,6 +2954,14 @@ class TestInternalSTIX20Import(TestInternalSTIX2Import, TestSTIX20, TestSTIX20Im
         from misp_stix_converter import MISPtoSTIX20Parser
         self._check_legacy_galaxies_round_trip(MISPtoSTIX20Parser)
 
+    def test_stix20_carried_galaxy_uuid_round_trip(self):
+        from misp_stix_converter import MISPtoSTIX20Parser
+        self._check_carried_galaxy_uuid_round_trip(MISPtoSTIX20Parser)
+
+    def test_stix20_ignored_galaxy_uuid(self):
+        from misp_stix_converter import MISPtoSTIX20Parser
+        self._check_ignored_galaxy_uuid(MISPtoSTIX20Parser)
+
     def test_stix20_bundle_with_galaxy_embedded_in_attribute(self):
         bundle = TestInternalSTIX20Bundles.get_bundle_with_galaxy_embedded_in_attribute()
         self.parser.load_stix_bundle(bundle)

@@ -4436,6 +4436,14 @@ class TestInternalSTIX21Import(TestInternalSTIX2Import, TestSTIX21, TestSTIX21Im
         from misp_stix_converter import MISPtoSTIX21Parser
         self._check_legacy_galaxies_round_trip(MISPtoSTIX21Parser)
 
+    def test_stix21_carried_galaxy_uuid_round_trip(self):
+        from misp_stix_converter import MISPtoSTIX21Parser
+        self._check_carried_galaxy_uuid_round_trip(MISPtoSTIX21Parser)
+
+    def test_stix21_ignored_galaxy_uuid(self):
+        from misp_stix_converter import MISPtoSTIX21Parser
+        self._check_ignored_galaxy_uuid(MISPtoSTIX21Parser)
+
     def test_stix21_acs_marking_round_trip(self):
         from misp_stix_converter import (
             InternalSTIX2toMISPParser, MISPtoSTIX21Parser)
