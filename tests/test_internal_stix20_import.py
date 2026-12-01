@@ -2943,6 +2943,11 @@ class TestInternalSTIX20Import(TestInternalSTIX2Import, TestSTIX20, TestSTIX20Im
         self.assertIn(f'misp-galaxy:{cluster.type}="{cluster.uuid}"', tag_names)
         self.assertNotIn(f'misp-galaxy:{cluster.type}="{cluster.value}"', tag_names)
 
+    def test_stix20_bundle_with_legacy_acs_marking_galaxies(self):
+        self._check_bundle_with_legacy_acs_marking_galaxies(
+            TestInternalSTIX20Bundles.get_bundle_with_legacy_acs_marking_galaxies()
+        )
+
     def test_stix20_stix_galaxies_round_trip(self):
         from misp_stix_converter import MISPtoSTIX20Parser
         # Clusters of STIX 2.1 objects, through the STIX 2.0 export

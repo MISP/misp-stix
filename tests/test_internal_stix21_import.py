@@ -4422,6 +4422,11 @@ class TestInternalSTIX21Import(TestInternalSTIX2Import, TestSTIX21, TestSTIX21Im
             TestInternalSTIX21Bundles.get_extension_syntax_bundle_with_stix_galaxy()
         )
 
+    def test_stix21_bundle_with_legacy_acs_marking_galaxies(self):
+        self._check_bundle_with_legacy_acs_marking_galaxies(
+            TestInternalSTIX21Bundles.get_bundle_with_legacy_acs_marking_galaxies()
+        )
+
     def test_stix21_stix_galaxies_round_trip(self):
         from misp_stix_converter import MISPtoSTIX21Parser
         from .test_events import get_event_with_stix_location_galaxy

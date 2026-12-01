@@ -5206,6 +5206,49 @@ class TestInternalSTIX2Import(TestSTIX2Import):
                 )
                 self.assertEqual(dict(self.parser.errors), {})
 
+    def _check_bundle_with_legacy_acs_marking_galaxies(self, bundle):
+        """Before ACS markings went out as marking definitions, the export
+        wrote their clusters as custom galaxy clusters, in a Legacy STIX
+        Galaxy per STIX version. They come back in the STIX Galaxy, which
+        holds the ACS markings of every version, each with the version its
+        legacy type names, whatever the bundle's. The Cluster Tag each carried
+        names its legacy type, which it no longer has: MISP names the cluster
+        by its uuid instead."""
+        self.parser.load_stix_bundle(bundle)
+        self.parser.parse_stix_bundle()
+        self.assertEqual(dict(self.parser.errors), {})
+        event = self.parser.misp_event
+        _, _, *custom_galaxies = bundle.objects
+        [galaxy] = event.galaxies
+        self._check_shipped_galaxy(galaxy, 'stix-acs-marking')
+        spec_versions = {
+            'stix-2.0-acs-marking': '2.0', 'stix-2.1-acs-marking': '2.1'
+        }
+        clusters = {cluster.uuid: cluster for cluster in galaxy.clusters}
+        self.assertEqual(len(clusters), len(custom_galaxies))
+        tag_names = {tag.name for tag in event.tags}
+        for custom_galaxy in custom_galaxies:
+            legacy_type = custom_galaxy['x_misp_type']
+            spec_version = spec_versions[legacy_type]
+            with self.subTest(legacy_type):
+                cluster = clusters[custom_galaxy['id'].split('--')[1]]
+                self.assertEqual(cluster.type, 'stix-acs-marking')
+                self.assertEqual(cluster.value, custom_galaxy['x_misp_value'])
+                self.assertEqual(
+                    cluster.meta, {
+                        **custom_galaxy.get('x_misp_meta', {}),
+                        'spec_version': spec_version
+                    }
+                )
+                self.assertIsNone(cluster.get('tag_name'))
+        self.assertEqual(
+            {tag_name for tag_name in tag_names if 'acs-marking' in tag_name},
+            {
+                f'misp-galaxy:stix-acs-marking="{cluster_uuid}"'
+                for cluster_uuid in clusters
+            }
+        )
+
     def _check_legacy_galaxies_round_trip(self, export_class):
         """Each cluster of a Legacy STIX Galaxy comes back under its legacy
         type, and its galaxy goes with the uuid it carries. A bundle exported
