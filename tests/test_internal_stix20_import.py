@@ -2937,6 +2937,7 @@ class TestInternalSTIX20Import(TestInternalSTIX2Import, TestSTIX20, TestSTIX20Im
         galaxy = event.galaxies[0]
         cluster = galaxy.clusters[0]
         self._assert_multiple_equal(galaxy.type, cluster.type, 'stix-2.0-malware')
+        self.assertEqual(galaxy.uuid, '17676fb9-d799-5a6e-9acb-e7c27b00c2a4')
         self.assertEqual(cluster.value, stix_galaxy.x_misp_value)
         tag_names = {tag.name for tag in event.tags}
         self.assertIn(f'misp-galaxy:{cluster.type}="{cluster.uuid}"', tag_names)
@@ -2948,6 +2949,10 @@ class TestInternalSTIX20Import(TestInternalSTIX2Import, TestSTIX20, TestSTIX20Im
         self._check_stix_galaxies_round_trip(
             MISPtoSTIX20Parser, *self._stix_galaxy_events('2.1')
         )
+
+    def test_stix20_legacy_galaxies_round_trip(self):
+        from misp_stix_converter import MISPtoSTIX20Parser
+        self._check_legacy_galaxies_round_trip(MISPtoSTIX20Parser)
 
     def test_stix20_bundle_with_galaxy_embedded_in_attribute(self):
         bundle = TestInternalSTIX20Bundles.get_bundle_with_galaxy_embedded_in_attribute()

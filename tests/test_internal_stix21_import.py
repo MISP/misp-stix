@@ -4404,6 +4404,7 @@ class TestInternalSTIX21Import(TestInternalSTIX2Import, TestSTIX21, TestSTIX21Im
         galaxy = event.galaxies[0]
         cluster = galaxy.clusters[0]
         self._assert_multiple_equal(galaxy.type, cluster.type, 'stix-2.1-malware')
+        self.assertEqual(galaxy.uuid, '5de9a83d-06f0-532b-bcf6-54eaf4db61c8')
         self.assertEqual(
             cluster.value, self._misp_type_value(stix_galaxy, 'x_misp_value')
         )
@@ -4430,6 +4431,10 @@ class TestInternalSTIX21Import(TestInternalSTIX2Import, TestSTIX21, TestSTIX21Im
             MISPtoSTIX21Parser, *self._stix_galaxy_events('2.0'),
             get_event_with_stix_location_galaxy()
         )
+
+    def test_stix21_legacy_galaxies_round_trip(self):
+        from misp_stix_converter import MISPtoSTIX21Parser
+        self._check_legacy_galaxies_round_trip(MISPtoSTIX21Parser)
 
     def test_stix21_acs_marking_round_trip(self):
         from misp_stix_converter import (
