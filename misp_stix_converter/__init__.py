@@ -1,4 +1,4 @@
-__version__ = '2026.11.27'
+__version__ = '2026.12.7'
 
 import argparse
 from .misp2stix import InvalidMISPInputError  # noqa
