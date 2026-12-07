@@ -1269,9 +1269,17 @@ class TestExternalSTIX21Import(TestExternalSTIX2Import, TestSTIX21, TestSTIX21Im
         self._check_misp_event_features_from_grouping(event, grouping)
         self.assertEqual(len(event.galaxies), 1)
         event_galaxy = event.galaxies[0]
-        self.assertEqual(event_galaxy.name, 'STIX 2.1 ACS Marking')
+        self._check_shipped_galaxy(event_galaxy, 'stix-acs-marking')
         self.assertEqual(len(event_galaxy.clusters), 2)
         cluster1, cluster2 = event_galaxy.clusters
+        # One galaxy holds the ACS markings of every STIX version, so each
+        # cluster keeps the version of its marking definition
+        for cluster in event_galaxy.clusters:
+            self.assertEqual(cluster.type, 'stix-acs-marking')
+            self.assertEqual(cluster.meta['spec_version'], '2.1')
+            cluster_fields = cluster.to_dict()
+            self.assertNotIn('version', cluster_fields)
+            self.assertNotIn('collection_uuid', cluster_fields)
         definition1 = marking1.extensions[_ACS_EXTENSION_ID]
         self.assertEqual(cluster1.value, definition1['name'])
         self._check_acs_marking_features(cluster1.meta, definition1)
@@ -1629,9 +1637,9 @@ class TestExternalSTIX21Import(TestExternalSTIX2Import, TestSTIX21, TestSTIX21Im
         self.assertEqual(attribute1.value, indicator2.pattern.split(' = ')[1].strip("']"))
         self.assertEqual(len(attribute1.galaxies), 2)
         extension_definition = marking1.extensions[_ACS_EXTENSION_ID]
-        names = ('ACS Marking', 'Malware')
+        names = ('STIX ACS Marking', 'STIX Malware')
         for galaxy, name, stix_object in zip(attribute1.galaxies, names, (extension_definition, malware2)):
-            self.assertEqual(galaxy.name, f'STIX 2.1 {name}')
+            self.assertEqual(galaxy.name, name)
             self.assertEqual(galaxy.clusters[0].value, stix_object['name'])
         self.assertEqual(len(attribute1.tags), 5)
         attribute_tags = tuple(tag.name for tag in attribute1.tags)
@@ -1656,7 +1664,7 @@ class TestExternalSTIX21Import(TestExternalSTIX2Import, TestSTIX21, TestSTIX21Im
             self.assertEqual(attribute.value, observable.value)
         extension_definition = marking2.extensions[_ACS_EXTENSION_ID]
         for galaxy, name, stix_object in zip(event.galaxies, names, (extension_definition, malware1)):
-            self.assertEqual(galaxy.name, f'STIX 2.1 {name}')
+            self.assertEqual(galaxy.name, name)
             self.assertEqual(galaxy.clusters[0].value, stix_object['name'])
         event_tags = tuple(
             tag.name for tag in event.tags
@@ -3616,13 +3624,16 @@ class TestExternalSTIX21Import(TestExternalSTIX2Import, TestSTIX21, TestSTIX21Im
         self.assertEqual(len(event.galaxies), 1)
         galaxy = event.galaxies[0]
         self.assertEqual(galaxy.type, 'sector')
+        self._check_shipped_galaxy(galaxy, 'sector')
         self.assertEqual(len(galaxy.clusters), 1)
         cluster = galaxy.clusters[0]
+        self.assertEqual(cluster.type, 'sector')
         self.assertEqual(cluster.value, identity.name)
         self.assertEqual(
             cluster.uuid,
             uuid5(UUIDv4, f"{identity.id.split('--')[1]} - {MISP_org_uuid}")
         )
+        self.assertNotIn('spec_version', cluster.meta)
         self._populate_external_galaxy_documentation(
             galaxy=galaxy, identity=identity
         )

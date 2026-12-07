@@ -215,6 +215,18 @@ class STIX2CustomObjectConverter(InternalSTIX2Converter):
             self, custom_galaxy: _CUSTOM_OBJECT_TYPING | _MISP_OBJECT_TYPING,
             cluster_args: dict, galaxy_name: str,
             galaxy_description: Optional[str] = None):
+        # An ACS marking cluster of a Legacy STIX Galaxy goes in the STIX
+        # Galaxy, which holds the ACS markings of every STIX version, as a
+        # marking definition's does, and keeps the version its legacy type
+        # names. Only a Cluster Tag of the cluster's own type is kept, so the
+        # one it carried, naming the legacy type, is not: MISP names the
+        # cluster by its uuid.
+        spec_version = self._mapping.legacy_acs_marking_versions(
+            cluster_args['type']
+        )
+        if spec_version is not None:
+            cluster_args['type'] = 'stix-acs-marking'
+            cluster_args.setdefault('meta', {})['spec_version'] = spec_version
         galaxy_type = cluster_args['type']
         cluster = self.main_parser._create_misp_galaxy_cluster(**cluster_args)
         self._keep_carried_cluster_tag(cluster, custom_galaxy, galaxy_type)
@@ -223,7 +235,7 @@ class STIX2CustomObjectConverter(InternalSTIX2Converter):
         }
         if galaxy_type not in self.main_parser._galaxies:
             self._create_galaxy_args(
-                galaxy_type, galaxy_name, galaxy_description
+                custom_galaxy, galaxy_type, galaxy_name, galaxy_description
             )
 
     def _parse_custom_object(self, custom_object: _CUSTOM_OBJECT_TYPING):

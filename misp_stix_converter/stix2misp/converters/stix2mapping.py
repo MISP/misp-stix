@@ -941,61 +941,6 @@ class STIX2Mapping:
 
 
 class ExternalSTIX2Mapping(STIX2Mapping):
-    # GALAXIES MAPPING
-    __galaxy_name_mapping = Mapping(
-        **{
-            "attack-pattern": {
-                "name": "Attack Pattern",
-                "description": "Attack Patterns are a type of TTP that describe ways that adversaries attempt to compromise targets. Attack Patterns are used to help categorize attacks, generalize specific attacks to the patterns that they follow, and provide detailed information about how attacks are performed.",
-                "icon": "map"
-            },
-            "campaign": {
-                "name": "Campaign",
-                "description": "A Campaign is a grouping of adversarial behaviors that describes a set of malicious activities or attacks (sometimes called waves) that occur over a period of time against a specific set of targets. Campaigns usually have well defined objectives and may be part of an Intrusion Set.",
-                "icon": "user-secret"
-            },
-            "course-of-action": {
-                "name": "Course of Action",
-                "description": "A Course of Action is an action taken either to prevent an attack or to respond to an attack that is in progress. It may describe technical, automatable responses (applying patches, reconfiguring firewalls) but can also describe higher level actions like employee training or policy changes.",
-                "icon": "link"
-            },
-            "intrusion-set": {
-                "name": "Intrusion Set",
-                "description": "An Intrusion Set is a grouped set of adversarial behaviors and resources with common properties that is believed to be orchestrated by a single organization. An Intrusion Set may capture multiple Campaigns or other activities that are all tied together by shared attributes indicating a commonly known or unknown Threat Actor.",
-                "icon": "user-secret"
-            },
-            "location": {
-                "name": "Location",
-                "description": "A Location represents a geographic location. The location may be described as any, some or all of the following: region (e.g., North America), civic address (e.g. New York, US), latitude and longitude.",
-                "icon": "globe"
-            },
-            "malware": {
-                "name": "Malware",
-                "description": "Malware is a type of TTP that represents malicious code. It generally refers to a program that is inserted into a system, usually covertly. The intent is to compromise the confidentiality, integrity, or availability of the victim's data, applications, or operating system (OS) or otherwise annoy or disrupt the victim.",
-                "icon": "optin-monster"
-            },
-            "sector": {
-                "name": "Sector",
-                "description": "Activity sectors"
-            },
-            "threat-actor": {
-                "name": "Threat Actor",
-                "description": "Threat Actors are actual individuals, groups, or organizations believed to be operating with malicious intent. A Threat Actor is not an Intrusion Set but may support or be affiliated with various Intrusion Sets, groups, or organizations over time.",
-                "icon": "user-secret"
-            },
-            "tool": {
-                "name": "Tool",
-                "description": "Tools are legitimate software that can be used by threat actors to perform attacks. Knowing how and when threat actors use such tools can be important for understanding how campaigns are executed. Unlike malware, these tools or software packages are often found on a system and have legitimate purposes for power users, system administrators, network administrators, or even normal users.",
-                "icon": "gavel"
-            },
-            "vulnerability": {
-                "name": "Vulnerability",
-                "description": "A Vulnerability is a weakness or defect in the requirements, designs, or implementations of the computational logic (e.g., code) found in software and some hardware components (e.g., firmware) that can be directly exploited to negatively impact the confidentiality, integrity, or availability of that system.",
-                "icon": "bug"
-            }
-        }
-    )
-
     # MISP OBJECTS MAPPING
     __process_object_mapping = Mapping(
         command_line=STIX2Mapping.command_line_attribute(),
@@ -1019,10 +964,6 @@ class ExternalSTIX2Mapping(STIX2Mapping):
         return cls.file_hashes().get(
             field, cls.file_hashes().get(field.upper())
         )
-
-    @classmethod
-    def galaxy_name_mapping(cls, field) -> Union[dict, None]:
-        return cls.__galaxy_name_mapping.get(field)
 
     @classmethod
     def process_object_mapping(cls) -> dict:
@@ -1142,6 +1083,7 @@ class InternalSTIX2Mapping(STIX2Mapping):
     )
 
     __attributes_mapping = {
+        'campaign-name': '_parse_campaign_attribute',
         'vulnerability': '_parse_vulnerability_attribute'
     }
     # Legacy only, frozen: the galaxy cluster meta keys whose `-` the import
@@ -1176,6 +1118,41 @@ class InternalSTIX2Mapping(STIX2Mapping):
         'x_misp_target_category',
         'x_misp_targeted_sector',
         'x_misp_threat_actor_classification'
+    )
+    # Legacy only, frozen: the galaxies the External import made, one per
+    # STIX version and object type, before it put its clusters in the
+    # galaxies MISP ships. An instance holds them under the v5 uuid of their
+    # name, which the bundle does not carry. STIX 2.0 has no Location.
+    __legacy_galaxy_names = Mapping(
+        **{
+            'stix-2.0-attack-pattern': 'STIX 2.0 Attack Pattern',
+            'stix-2.0-campaign': 'STIX 2.0 Campaign',
+            'stix-2.0-course-of-action': 'STIX 2.0 Course of Action',
+            'stix-2.0-intrusion-set': 'STIX 2.0 Intrusion Set',
+            'stix-2.0-malware': 'STIX 2.0 Malware',
+            'stix-2.0-threat-actor': 'STIX 2.0 Threat Actor',
+            'stix-2.0-tool': 'STIX 2.0 Tool',
+            'stix-2.0-vulnerability': 'STIX 2.0 Vulnerability',
+            'stix-2.1-attack-pattern': 'STIX 2.1 Attack Pattern',
+            'stix-2.1-campaign': 'STIX 2.1 Campaign',
+            'stix-2.1-course-of-action': 'STIX 2.1 Course of Action',
+            'stix-2.1-intrusion-set': 'STIX 2.1 Intrusion Set',
+            'stix-2.1-location': 'STIX 2.1 Location',
+            'stix-2.1-malware': 'STIX 2.1 Malware',
+            'stix-2.1-threat-actor': 'STIX 2.1 Threat Actor',
+            'stix-2.1-tool': 'STIX 2.1 Tool',
+            'stix-2.1-vulnerability': 'STIX 2.1 Vulnerability'
+        }
+    )
+    # Legacy only, frozen: the Legacy STIX Galaxies the import made of ACS
+    # marking definitions, one per STIX version, and the version each names.
+    # The export wrote their clusters as custom galaxy clusters until it made
+    # marking definitions of them.
+    __legacy_acs_marking_versions = Mapping(
+        **{
+            'stix-2.0-acs-marking': '2.0',
+            'stix-2.1-acs-marking': '2.1'
+        }
     )
 
     # OBJECT ATTRIBUTES
@@ -1888,6 +1865,14 @@ class InternalSTIX2Mapping(STIX2Mapping):
     @classmethod
     def last_seen_attribute(cls) -> dict:
         return cls.__last_seen_attribute
+
+    @classmethod
+    def legacy_acs_marking_versions(cls, field: str) -> Union[str, None]:
+        return cls.__legacy_acs_marking_versions.get(field)
+
+    @classmethod
+    def legacy_galaxy_names(cls, field: str) -> Union[str, None]:
+        return cls.__legacy_galaxy_names.get(field)
 
     @classmethod
     def lnk_object_mapping(cls) -> dict:

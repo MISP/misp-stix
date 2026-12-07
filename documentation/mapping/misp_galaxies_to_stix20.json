@@ -48,7 +48,8 @@
             ],
             "labels": [
                 "misp:galaxy-name=\"Attack Pattern\"",
-                "misp:galaxy-type=\"mitre-attack-pattern\""
+                "misp:galaxy-type=\"mitre-attack-pattern\"",
+                "misp:galaxy-uuid=\"c4e851fa-775f-11e7-8163-b774922098cd\""
             ],
             "external_references": [
                 {
@@ -96,7 +97,8 @@
             "description": "The GHOST vulnerability is a serious weakness in the Linux glibc library.",
             "labels": [
                 "misp:galaxy-name=\"Branded Vulnerability\"",
-                "misp:galaxy-type=\"branded-vulnerability\""
+                "misp:galaxy-type=\"branded-vulnerability\"",
+                "misp:galaxy-uuid=\"fda8c7c2-f45a-11e7-9713-e75dac0492df\""
             ],
             "external_references": [
                 {
@@ -143,7 +145,8 @@
             "description": "Identify unnecessary system utilities, scripts, or potentially malicious software that may be used to transfer data outside of a network",
             "labels": [
                 "misp:galaxy-name=\"Course of Action\"",
-                "misp:galaxy-type=\"mitre-course-of-action\""
+                "misp:galaxy-type=\"mitre-course-of-action\"",
+                "misp:galaxy-uuid=\"6fcb4472-6de4-11e7-b5f7-37771619e14e\""
             ],
             "external_references": [
                 {
@@ -213,7 +216,8 @@
             "description": "APT16 is a China-based threat group that has launched spearphishing campaigns targeting Japanese and Taiwanese organizations.",
             "labels": [
                 "misp:galaxy-name=\"Intrusion Set\"",
-                "misp:galaxy-type=\"mitre-intrusion-set\""
+                "misp:galaxy-type=\"mitre-intrusion-set\"",
+                "misp:galaxy-uuid=\"1023f364-7831-11e7-8318-43b5531983ab\""
             ],
             "external_references": [
                 {
@@ -271,7 +275,8 @@
             "description": "BISCUIT is a backdoor that has been used by APT1 since as early as 2007.",
             "labels": [
                 "misp:galaxy-name=\"Malware\"",
-                "misp:galaxy-type=\"mitre-malware\""
+                "misp:galaxy-type=\"mitre-malware\"",
+                "misp:galaxy-uuid=\"d752161c-78f6-11e7-a0ea-bfa79b407ce4\""
             ],
             "external_references": [
                 {
@@ -337,7 +342,8 @@
             ],
             "labels": [
                 "misp:galaxy-name=\"STIX 2.0 Attack Pattern\"",
-                "misp:galaxy-type=\"stix-2.0-attack-pattern\""
+                "misp:galaxy-type=\"stix-2.0-attack-pattern\"",
+                "misp:galaxy-uuid=\"2d018cbb-4236-53c8-aeba-0aa1b51e636e\""
             ],
             "external_references": [
                 {
@@ -388,7 +394,8 @@
             "objective": "manipulation",
             "labels": [
                 "misp:galaxy-name=\"STIX 2.0 Campaign\"",
-                "misp:galaxy-type=\"stix-2.0-campaign\""
+                "misp:galaxy-type=\"stix-2.0-campaign\"",
+                "misp:galaxy-uuid=\"3d29c2ad-cb5a-5173-8ef6-1afd3bd2ed34\""
             ]
         }
     },
@@ -424,7 +431,8 @@
             "description": "Browser sandboxes can be used to mitigate some of the impact of exploitation, but sandbox escapes may still exist",
             "labels": [
                 "misp:galaxy-name=\"STIX 2.0 Course of Action\"",
-                "misp:galaxy-type=\"stix-2.0-course-of-action\""
+                "misp:galaxy-type=\"stix-2.0-course-of-action\"",
+                "misp:galaxy-uuid=\"e0b51d22-4971-5444-879c-317f5bfa959e\""
             ],
             "external_references": [
                 {
@@ -486,7 +494,8 @@
             "primary_motivation": "organizational-gain",
             "labels": [
                 "misp:galaxy-name=\"STIX 2.0 Intrusion Set\"",
-                "misp:galaxy-type=\"stix-2.0-intrusion-set\""
+                "misp:galaxy-type=\"stix-2.0-intrusion-set\"",
+                "misp:galaxy-uuid=\"7205e3fa-e1eb-5215-a68f-35ab2b4eb87d\""
             ]
         }
     },
@@ -524,6 +533,7 @@
             "labels": [
                 "misp:galaxy-name=\"STIX 2.0 Malware\"",
                 "misp:galaxy-type=\"stix-2.0-malware\"",
+                "misp:galaxy-uuid=\"5de9a83d-06f0-532b-bcf6-54eaf4db61c8\"",
                 "backdoor",
                 "dropper",
                 "remote-access-trojan"
@@ -587,6 +597,7 @@
             "labels": [
                 "misp:galaxy-name=\"STIX 2.0 Threat Actor\"",
                 "misp:galaxy-type=\"stix-2.0-threat-actor\"",
+                "misp:galaxy-uuid=\"69073dcd-d569-5589-81a0-e1a36ec7c3f0\"",
                 "nation-state",
                 "spy"
             ]
@@ -638,6 +649,7 @@
             "labels": [
                 "misp:galaxy-name=\"STIX 2.0 Tool\"",
                 "misp:galaxy-type=\"stix-2.0-tool\"",
+                "misp:galaxy-uuid=\"77e81218-13f5-537a-acfa-caf14fbe1810\"",
                 "credential-exploitation"
             ],
             "external_references": [
@@ -677,7 +689,8 @@
             "description": "Adobe acrobat PDF's used by admin@338",
             "labels": [
                 "misp:galaxy-name=\"STIX 2.0 Vulnerability\"",
-                "misp:galaxy-type=\"stix-2.0-vulnerability\""
+                "misp:galaxy-type=\"stix-2.0-vulnerability\"",
+                "misp:galaxy-uuid=\"90ec1934-1ab3-5f62-a526-53a5f7f61b90\""
             ],
             "external_references": [
                 {
@@ -728,7 +741,8 @@
             ],
             "labels": [
                 "misp:galaxy-name=\"STIX 2.1 Attack Pattern\"",
-                "misp:galaxy-type=\"stix-2.1-attack-pattern\""
+                "misp:galaxy-type=\"stix-2.1-attack-pattern\"",
+                "misp:galaxy-uuid=\"2d018cbb-4236-53c8-aeba-0aa1b51e636e\""
             ],
             "external_references": [
                 {
@@ -779,7 +793,8 @@
             "objective": "manipulation",
             "labels": [
                 "misp:galaxy-name=\"STIX 2.1 Campaign\"",
-                "misp:galaxy-type=\"stix-2.1-campaign\""
+                "misp:galaxy-type=\"stix-2.1-campaign\"",
+                "misp:galaxy-uuid=\"3d29c2ad-cb5a-5173-8ef6-1afd3bd2ed34\""
             ]
         }
     },
@@ -815,7 +830,8 @@
             "description": "Browser sandboxes can be used to mitigate some of the impact of exploitation, but sandbox escapes may still exist",
             "labels": [
                 "misp:galaxy-name=\"STIX 2.1 Course of Action\"",
-                "misp:galaxy-type=\"stix-2.1-course-of-action\""
+                "misp:galaxy-type=\"stix-2.1-course-of-action\"",
+                "misp:galaxy-uuid=\"e0b51d22-4971-5444-879c-317f5bfa959e\""
             ],
             "external_references": [
                 {
@@ -877,7 +893,8 @@
             "primary_motivation": "organizational-gain",
             "labels": [
                 "misp:galaxy-name=\"STIX 2.1 Intrusion Set\"",
-                "misp:galaxy-type=\"stix-2.1-intrusion-set\""
+                "misp:galaxy-type=\"stix-2.1-intrusion-set\"",
+                "misp:galaxy-uuid=\"7205e3fa-e1eb-5215-a68f-35ab2b4eb87d\""
             ]
         }
     },
@@ -930,6 +947,7 @@
             "labels": [
                 "misp:galaxy-name=\"STIX 2.1 Malware\"",
                 "misp:galaxy-type=\"stix-2.1-malware\"",
+                "misp:galaxy-uuid=\"5de9a83d-06f0-532b-bcf6-54eaf4db61c8\"",
                 "backdoor",
                 "dropper",
                 "remote-access-trojan"
@@ -1008,6 +1026,7 @@
             "labels": [
                 "misp:galaxy-name=\"STIX 2.1 Threat Actor\"",
                 "misp:galaxy-type=\"stix-2.1-threat-actor\"",
+                "misp:galaxy-uuid=\"69073dcd-d569-5589-81a0-e1a36ec7c3f0\"",
                 "nation-state",
                 "spy"
             ]
@@ -1059,6 +1078,7 @@
             "labels": [
                 "misp:galaxy-name=\"STIX 2.1 Tool\"",
                 "misp:galaxy-type=\"stix-2.1-tool\"",
+                "misp:galaxy-uuid=\"77e81218-13f5-537a-acfa-caf14fbe1810\"",
                 "credential-exploitation"
             ],
             "external_references": [
@@ -1098,7 +1118,8 @@
             "description": "Adobe acrobat PDF's used by admin@338",
             "labels": [
                 "misp:galaxy-name=\"STIX 2.1 Vulnerability\"",
-                "misp:galaxy-type=\"stix-2.1-vulnerability\""
+                "misp:galaxy-type=\"stix-2.1-vulnerability\"",
+                "misp:galaxy-uuid=\"90ec1934-1ab3-5f62-a526-53a5f7f61b90\""
             ],
             "external_references": [
                 {
@@ -1106,6 +1127,467 @@
                     "external_id": "CVE-2009-4324"
                 }
             ]
+        }
+    },
+    "STIX Attack Pattern": {
+        "MISP": {
+            "GalaxyCluster": [
+                {
+                    "meta": {
+                        "external_id": "CAPEC-163",
+                        "kill_chain": [
+                            "mandiant-attack-lifecycle-model:initial-compromise"
+                        ],
+                        "synonyms": [
+                            "Spear Phishing"
+                        ],
+                        "spec_version": "2.1"
+                    },
+                    "default": false,
+                    "distribution": "0",
+                    "uuid": "ef6eb51e-e601-5d4f-8aad-124c4f5507b0",
+                    "value": "Spear Phishing Attack Pattern used by admin@338",
+                    "description": "The preferred attack vector used by admin@338 is spear-phishing emails. Using content that is relevant to the target, these emails are designed to entice the target to open an attachment that contains the malicious PIVY server code.",
+                    "type": "stix-attack-pattern",
+                    "tag_name": "misp-galaxy:stix-attack-pattern=\"ef6eb51e-e601-5d4f-8aad-124c4f5507b0\""
+                }
+            ],
+            "description": "Attack Patterns are a type of TTP that describe ways that adversaries attempt to compromise targets. Attack Patterns are used to help categorize attacks, generalize specific attacks to the patterns that they follow, and provide detailed information about how attacks are performed.",
+            "uuid": "d1be94f4-ab3d-4bf7-872f-80b8a5c5758b",
+            "type": "stix-attack-pattern",
+            "name": "STIX Attack Pattern"
+        },
+        "STIX": {
+            "type": "attack-pattern",
+            "id": "attack-pattern--ef6eb51e-e601-5d4f-8aad-124c4f5507b0",
+            "created": "2020-10-25T16:22:00.000Z",
+            "modified": "2020-10-25T16:22:00.000Z",
+            "name": "Spear Phishing Attack Pattern used by admin@338",
+            "description": "The preferred attack vector used by admin@338 is spear-phishing emails. Using content that is relevant to the target, these emails are designed to entice the target to open an attachment that contains the malicious PIVY server code.",
+            "kill_chain_phases": [
+                {
+                    "kill_chain_name": "mandiant-attack-lifecycle-model",
+                    "phase_name": "initial-compromise"
+                }
+            ],
+            "labels": [
+                "misp:galaxy-name=\"STIX Attack Pattern\"",
+                "misp:galaxy-type=\"stix-attack-pattern\"",
+                "misp:galaxy-uuid=\"d1be94f4-ab3d-4bf7-872f-80b8a5c5758b\"",
+                "misp-galaxy:stix-attack-pattern=\"ef6eb51e-e601-5d4f-8aad-124c4f5507b0\""
+            ],
+            "external_references": [
+                {
+                    "source_name": "capec",
+                    "external_id": "CAPEC-163"
+                }
+            ],
+            "x_misp_spec_version": "2.1",
+            "x_misp_synonyms": [
+                "Spear Phishing"
+            ]
+        }
+    },
+    "STIX Campaign": {
+        "MISP": {
+            "GalaxyCluster": [
+                {
+                    "meta": {
+                        "synonyms": [
+                            "Doppelganger"
+                        ],
+                        "last_seen": "2020-10-25T16:22:00Z",
+                        "objective": "manipulation",
+                        "spec_version": "2.1"
+                    },
+                    "default": false,
+                    "distribution": "0",
+                    "uuid": "0dd0896b-8834-5025-a4d4-c0f4bbf7d403",
+                    "value": "RRN",
+                    "description": "Active since 2008, this campaign mostly targets the financial services industry, though we have also seen activity in the telecom, government, and defense sectors.",
+                    "type": "stix-campaign",
+                    "tag_name": "misp-galaxy:stix-campaign=\"0dd0896b-8834-5025-a4d4-c0f4bbf7d403\""
+                }
+            ],
+            "description": "A Campaign is a grouping of adversarial behaviors that describes a set of malicious activities or attacks (sometimes called waves) that occur over a period of time against a specific set of targets. Campaigns usually have well defined objectives and may be part of an Intrusion Set.",
+            "uuid": "a0769238-f53e-42e8-a758-8c149a1a7301",
+            "type": "stix-campaign",
+            "name": "STIX Campaign"
+        },
+        "STIX": {
+            "type": "campaign",
+            "id": "campaign--0dd0896b-8834-5025-a4d4-c0f4bbf7d403",
+            "created": "2020-10-25T16:22:00.000Z",
+            "modified": "2020-10-25T16:22:00.000Z",
+            "name": "RRN",
+            "description": "Active since 2008, this campaign mostly targets the financial services industry, though we have also seen activity in the telecom, government, and defense sectors.",
+            "aliases": [
+                "Doppelganger"
+            ],
+            "last_seen": "2020-10-25T16:22:00Z",
+            "objective": "manipulation",
+            "labels": [
+                "misp:galaxy-name=\"STIX Campaign\"",
+                "misp:galaxy-type=\"stix-campaign\"",
+                "misp:galaxy-uuid=\"a0769238-f53e-42e8-a758-8c149a1a7301\"",
+                "misp-galaxy:stix-campaign=\"0dd0896b-8834-5025-a4d4-c0f4bbf7d403\""
+            ],
+            "x_misp_spec_version": "2.1"
+        }
+    },
+    "STIX Course of Action": {
+        "MISP": {
+            "GalaxyCluster": [
+                {
+                    "meta": {
+                        "external_id": "T1203",
+                        "refs": [
+                            "https://attack.mitre.org/mitigations/T1203"
+                        ],
+                        "spec_version": "2.1"
+                    },
+                    "default": false,
+                    "distribution": "0",
+                    "uuid": "58334ddd-728f-575a-a0df-b211ef74f679",
+                    "value": "Exploitation for Client Execution Mitigation",
+                    "description": "Browser sandboxes can be used to mitigate some of the impact of exploitation, but sandbox escapes may still exist",
+                    "type": "stix-course-of-action",
+                    "tag_name": "misp-galaxy:stix-course-of-action=\"58334ddd-728f-575a-a0df-b211ef74f679\""
+                }
+            ],
+            "description": "A Course of Action is an action taken either to prevent an attack or to respond to an attack that is in progress. It may describe technical, automatable responses (applying patches, reconfiguring firewalls) but can also describe higher level actions like employee training or policy changes.",
+            "uuid": "2f92a865-5360-47c3-86fb-4d6f63c5f4a2",
+            "type": "stix-course-of-action",
+            "name": "STIX Course of Action"
+        },
+        "STIX": {
+            "type": "course-of-action",
+            "id": "course-of-action--58334ddd-728f-575a-a0df-b211ef74f679",
+            "created": "2020-10-25T16:22:00.000Z",
+            "modified": "2020-10-25T16:22:00.000Z",
+            "name": "Exploitation for Client Execution Mitigation",
+            "description": "Browser sandboxes can be used to mitigate some of the impact of exploitation, but sandbox escapes may still exist",
+            "labels": [
+                "misp:galaxy-name=\"STIX Course of Action\"",
+                "misp:galaxy-type=\"stix-course-of-action\"",
+                "misp:galaxy-uuid=\"2f92a865-5360-47c3-86fb-4d6f63c5f4a2\"",
+                "misp-galaxy:stix-course-of-action=\"58334ddd-728f-575a-a0df-b211ef74f679\""
+            ],
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "external_id": "T1203"
+                },
+                {
+                    "source_name": "url",
+                    "url": "https://attack.mitre.org/mitigations/T1203"
+                }
+            ],
+            "x_misp_spec_version": "2.1"
+        }
+    },
+    "STIX Intrusion Set": {
+        "MISP": {
+            "GalaxyCluster": [
+                {
+                    "meta": {
+                        "synonyms": [
+                            "Comment Crew",
+                            "Comment Group",
+                            "Shady Rat"
+                        ],
+                        "goals": [
+                            "Gather information on victims"
+                        ],
+                        "primary_motivation": "organizational-gain",
+                        "resource_level": "government",
+                        "spec_version": "2.1"
+                    },
+                    "default": false,
+                    "distribution": "0",
+                    "uuid": "86ddf25a-5c34-52c8-a9c3-07a06f3cc5d3",
+                    "value": "APT1",
+                    "description": "APT1 is a single organization of operators that has conducted a cyber espionage campaign against a broad range of victims since at least 2006.",
+                    "type": "stix-intrusion-set",
+                    "tag_name": "misp-galaxy:stix-intrusion-set=\"86ddf25a-5c34-52c8-a9c3-07a06f3cc5d3\""
+                }
+            ],
+            "description": "An Intrusion Set is a grouped set of adversarial behaviors and resources with common properties that is believed to be orchestrated by a single organization. An Intrusion Set may capture multiple Campaigns or other activities that are all tied together by shared attributes indicating a commonly known or unknown Threat Actor.",
+            "uuid": "b5ea1bb1-f53f-4c44-849e-a4f5f596ec38",
+            "type": "stix-intrusion-set",
+            "name": "STIX Intrusion Set"
+        },
+        "STIX": {
+            "type": "intrusion-set",
+            "id": "intrusion-set--86ddf25a-5c34-52c8-a9c3-07a06f3cc5d3",
+            "created": "2020-10-25T16:22:00.000Z",
+            "modified": "2020-10-25T16:22:00.000Z",
+            "name": "APT1",
+            "description": "APT1 is a single organization of operators that has conducted a cyber espionage campaign against a broad range of victims since at least 2006.",
+            "aliases": [
+                "Comment Crew",
+                "Comment Group",
+                "Shady Rat"
+            ],
+            "goals": [
+                "Gather information on victims"
+            ],
+            "resource_level": "government",
+            "primary_motivation": "organizational-gain",
+            "labels": [
+                "misp:galaxy-name=\"STIX Intrusion Set\"",
+                "misp:galaxy-type=\"stix-intrusion-set\"",
+                "misp:galaxy-uuid=\"b5ea1bb1-f53f-4c44-849e-a4f5f596ec38\"",
+                "misp-galaxy:stix-intrusion-set=\"86ddf25a-5c34-52c8-a9c3-07a06f3cc5d3\""
+            ],
+            "x_misp_spec_version": "2.1"
+        }
+    },
+    "STIX Malware": {
+        "MISP": {
+            "GalaxyCluster": [
+                {
+                    "meta": {
+                        "synonyms": [
+                            "ManItsMe"
+                        ],
+                        "architecture_execution_envs": [
+                            "x86-64"
+                        ],
+                        "capabilities": [
+                            "accesses-remote-machines",
+                            "communicates-with-c2"
+                        ],
+                        "first_seen": "2020-10-25T16:22:00Z",
+                        "implementation_languages": [
+                            "c++"
+                        ],
+                        "is_family": true,
+                        "malware_types": [
+                            "backdoor",
+                            "dropper",
+                            "remote-access-trojan"
+                        ],
+                        "spec_version": "2.1"
+                    },
+                    "default": false,
+                    "distribution": "0",
+                    "uuid": "d7ec91c0-e001-5992-9258-b0147fc71014",
+                    "value": "MANITSME",
+                    "description": "This malware will beacon out at random intervals to the remote attacker. The attacker can run programs, execute arbitrary commands, and easily upload and download files.",
+                    "type": "stix-malware",
+                    "tag_name": "misp-galaxy:stix-malware=\"d7ec91c0-e001-5992-9258-b0147fc71014\""
+                }
+            ],
+            "description": "Malware is a type of TTP that represents malicious code. It generally refers to a program that is inserted into a system, usually covertly. The intent is to compromise the confidentiality, integrity, or availability of the victim's data, applications, or operating system (OS) or otherwise annoy or disrupt the victim.",
+            "uuid": "1597092b-11e8-40ce-8570-18a2b7a49f52",
+            "type": "stix-malware",
+            "name": "STIX Malware"
+        },
+        "STIX": {
+            "type": "malware",
+            "id": "malware--d7ec91c0-e001-5992-9258-b0147fc71014",
+            "created": "2020-10-25T16:22:00.000Z",
+            "modified": "2020-10-25T16:22:00.000Z",
+            "name": "MANITSME",
+            "description": "This malware will beacon out at random intervals to the remote attacker. The attacker can run programs, execute arbitrary commands, and easily upload and download files.",
+            "labels": [
+                "misp:galaxy-name=\"STIX Malware\"",
+                "misp:galaxy-type=\"stix-malware\"",
+                "misp:galaxy-uuid=\"1597092b-11e8-40ce-8570-18a2b7a49f52\"",
+                "misp-galaxy:stix-malware=\"d7ec91c0-e001-5992-9258-b0147fc71014\"",
+                "backdoor",
+                "dropper",
+                "remote-access-trojan"
+            ],
+            "x_misp_architecture_execution_envs": [
+                "x86-64"
+            ],
+            "x_misp_capabilities": [
+                "accesses-remote-machines",
+                "communicates-with-c2"
+            ],
+            "x_misp_first_seen": "2020-10-25T16:22:00Z",
+            "x_misp_implementation_languages": [
+                "c++"
+            ],
+            "x_misp_is_family": true,
+            "x_misp_spec_version": "2.1",
+            "x_misp_synonyms": [
+                "ManItsMe"
+            ]
+        }
+    },
+    "STIX Threat Actor": {
+        "MISP": {
+            "GalaxyCluster": [
+                {
+                    "meta": {
+                        "synonyms": [
+                            "Greenfield",
+                            "JackWang",
+                            "Wang Dong"
+                        ],
+                        "primary_motivation": "organizational-gain",
+                        "resource_level": "government",
+                        "roles": [
+                            "malware-author",
+                            "agent",
+                            "infrastructure-operator"
+                        ],
+                        "threat_actor_types": [
+                            "nation-state",
+                            "spy"
+                        ],
+                        "spec_version": "2.1"
+                    },
+                    "default": false,
+                    "distribution": "0",
+                    "uuid": "68f82328-1545-54eb-9f75-bfc6967c172c",
+                    "value": "Ugly Gorilla",
+                    "description": "Ugly gorilla",
+                    "type": "stix-threat-actor",
+                    "tag_name": "misp-galaxy:stix-threat-actor=\"68f82328-1545-54eb-9f75-bfc6967c172c\""
+                }
+            ],
+            "description": "Threat Actors are actual individuals, groups, or organizations believed to be operating with malicious intent. A Threat Actor is not an Intrusion Set but may support or be affiliated with various Intrusion Sets, groups, or organizations over time.",
+            "uuid": "83ed0baa-f215-4447-800c-8623ce144c57",
+            "type": "stix-threat-actor",
+            "name": "STIX Threat Actor"
+        },
+        "STIX": {
+            "type": "threat-actor",
+            "id": "threat-actor--68f82328-1545-54eb-9f75-bfc6967c172c",
+            "created": "2020-10-25T16:22:00.000Z",
+            "modified": "2020-10-25T16:22:00.000Z",
+            "name": "Ugly Gorilla",
+            "description": "Ugly gorilla",
+            "aliases": [
+                "Greenfield",
+                "JackWang",
+                "Wang Dong"
+            ],
+            "roles": [
+                "malware-author",
+                "agent",
+                "infrastructure-operator"
+            ],
+            "resource_level": "government",
+            "primary_motivation": "organizational-gain",
+            "labels": [
+                "misp:galaxy-name=\"STIX Threat Actor\"",
+                "misp:galaxy-type=\"stix-threat-actor\"",
+                "misp:galaxy-uuid=\"83ed0baa-f215-4447-800c-8623ce144c57\"",
+                "misp-galaxy:stix-threat-actor=\"68f82328-1545-54eb-9f75-bfc6967c172c\"",
+                "nation-state",
+                "spy"
+            ],
+            "x_misp_spec_version": "2.1"
+        }
+    },
+    "STIX Tool": {
+        "MISP": {
+            "GalaxyCluster": [
+                {
+                    "meta": {
+                        "tool_version": "2.1.0",
+                        "refs": [
+                            "http://www.foofus.net/fizzgig/fgdump/"
+                        ],
+                        "kill_chain": [
+                            "mandiant-attack-lifecycle-model:escalate-privileges"
+                        ],
+                        "tool_types": [
+                            "credential-exploitation"
+                        ],
+                        "spec_version": "2.1"
+                    },
+                    "default": false,
+                    "distribution": "0",
+                    "uuid": "8ad88bfb-1172-5149-8f15-10ef14fa5868",
+                    "value": "fgdump",
+                    "description": "Windows password hash dumper",
+                    "type": "stix-tool",
+                    "tag_name": "misp-galaxy:stix-tool=\"8ad88bfb-1172-5149-8f15-10ef14fa5868\""
+                }
+            ],
+            "description": "Tools are legitimate software that can be used by threat actors to perform attacks. Knowing how and when threat actors use such tools can be important for understanding how campaigns are executed. Unlike malware, these tools or software packages are often found on a system and have legitimate purposes for power users, system administrators, network administrators, or even normal users.",
+            "uuid": "36a3b415-1f02-47a3-83d5-a6ca374f605b",
+            "type": "stix-tool",
+            "name": "STIX Tool"
+        },
+        "STIX": {
+            "type": "tool",
+            "id": "tool--8ad88bfb-1172-5149-8f15-10ef14fa5868",
+            "created": "2020-10-25T16:22:00.000Z",
+            "modified": "2020-10-25T16:22:00.000Z",
+            "name": "fgdump",
+            "description": "Windows password hash dumper",
+            "kill_chain_phases": [
+                {
+                    "kill_chain_name": "mandiant-attack-lifecycle-model",
+                    "phase_name": "escalate-privileges"
+                }
+            ],
+            "tool_version": "2.1.0",
+            "labels": [
+                "misp:galaxy-name=\"STIX Tool\"",
+                "misp:galaxy-type=\"stix-tool\"",
+                "misp:galaxy-uuid=\"36a3b415-1f02-47a3-83d5-a6ca374f605b\"",
+                "misp-galaxy:stix-tool=\"8ad88bfb-1172-5149-8f15-10ef14fa5868\"",
+                "credential-exploitation"
+            ],
+            "external_references": [
+                {
+                    "source_name": "url",
+                    "url": "http://www.foofus.net/fizzgig/fgdump/"
+                }
+            ],
+            "x_misp_spec_version": "2.1"
+        }
+    },
+    "STIX Vulnerability": {
+        "MISP": {
+            "GalaxyCluster": [
+                {
+                    "meta": {
+                        "external_id": "CVE-2009-4324",
+                        "spec_version": "2.1"
+                    },
+                    "default": false,
+                    "distribution": "0",
+                    "uuid": "548bae32-76f7-5cbe-8154-df9ac92b29f5",
+                    "value": "CVE-2009-4324",
+                    "description": "Adobe acrobat PDF's used by admin@338",
+                    "type": "stix-vulnerability",
+                    "tag_name": "misp-galaxy:stix-vulnerability=\"548bae32-76f7-5cbe-8154-df9ac92b29f5\""
+                }
+            ],
+            "description": "A Vulnerability is a weakness or defect in the requirements, designs, or implementations of the computational logic (e.g., code) found in software and some hardware components (e.g., firmware) that can be directly exploited to negatively impact the confidentiality, integrity, or availability of that system.",
+            "uuid": "3d4625a2-7942-4c51-9cf0-3a2a6f3df3d6",
+            "type": "stix-vulnerability",
+            "name": "STIX Vulnerability"
+        },
+        "STIX": {
+            "type": "vulnerability",
+            "id": "vulnerability--548bae32-76f7-5cbe-8154-df9ac92b29f5",
+            "created": "2020-10-25T16:22:00.000Z",
+            "modified": "2020-10-25T16:22:00.000Z",
+            "name": "CVE-2009-4324",
+            "description": "Adobe acrobat PDF's used by admin@338",
+            "labels": [
+                "misp:galaxy-name=\"STIX Vulnerability\"",
+                "misp:galaxy-type=\"stix-vulnerability\"",
+                "misp:galaxy-uuid=\"3d4625a2-7942-4c51-9cf0-3a2a6f3df3d6\"",
+                "misp-galaxy:stix-vulnerability=\"548bae32-76f7-5cbe-8154-df9ac92b29f5\""
+            ],
+            "external_references": [
+                {
+                    "source_name": "cve",
+                    "external_id": "CVE-2009-4324"
+                }
+            ],
+            "x_misp_spec_version": "2.1"
         }
     },
     "Sector": {
@@ -1135,7 +1617,8 @@
             "identity_class": "class",
             "labels": [
                 "misp:galaxy-name=\"Sector\"",
-                "misp:galaxy-type=\"sector\""
+                "misp:galaxy-type=\"sector\"",
+                "misp:galaxy-uuid=\"e1bb134c-ae4d-11e7-8aa9-f78a37325439\""
             ]
         }
     },
@@ -1176,7 +1659,8 @@
             ],
             "labels": [
                 "misp:galaxy-name=\"Threat Actor\"",
-                "misp:galaxy-type=\"threat-actor\""
+                "misp:galaxy-type=\"threat-actor\"",
+                "misp:galaxy-uuid=\"698774c7-8022-42c4-917f-8d6e4f06ada3\""
             ],
             "x_misp_cfr_type_of_incident": [
                 "Denial of service"
@@ -1229,7 +1713,8 @@
             "description": "cmd is the Windows command-line interpreter that can be used to interact with systems and execute other processes and utilities.",
             "labels": [
                 "misp:galaxy-name=\"Tool\"",
-                "misp:galaxy-type=\"mitre-tool\""
+                "misp:galaxy-type=\"mitre-tool\"",
+                "misp:galaxy-uuid=\"d5cbd1a2-78f6-11e7-a833-7b9bccca9649\""
             ],
             "external_references": [
                 {

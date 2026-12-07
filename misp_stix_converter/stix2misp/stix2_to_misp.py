@@ -6,6 +6,7 @@ from ..tools.exceptions import (
     STIXInputSizeError, STIXLoadingError, _reduce_input_path)
 from ..tools.misp_object_templates import _ORIGINAL_NAMES_PROPERTY
 from ..tools.stix2_loading_helpers import load_stix2_file
+from .converters._galaxy_definitions import GALAXY_DEFINITIONS
 from .exceptions import (
     MarkingDefinitionLoadingError, MissingSTIXContentError,
     ObjectRefLoadingError, ObjectTypeLoadingError, UndefinedIndicatorError,
@@ -997,23 +998,19 @@ class STIX2toMISPParser(STIXtoMISPParser, metaclass=ABCMeta):
             self, tags: list, marking_definition: _MARKING_DEFINITION_TYPING,
             identifier: str, version: str) -> MISPGalaxyCluster:
         extension = marking_definition.extensions[identifier]
-        galaxy_type = f'stix-{version}-acs-marking'
-        name = f'STIX {version} ACS Marking'
+        # The galaxy is sent exactly as misp-galaxy defines it, so the cluster
+        # lands in the galaxy MISP ships, not in one the importing
+        # organisation would own. That galaxy holds the ACS markings of every
+        # STIX version, so each cluster keeps the version of its marking.
+        galaxy_type = 'stix-acs-marking'
         if galaxy_type not in self._galaxies:
-            self._galaxies[galaxy_type] = {
-                'namespace': 'stix', 'type': galaxy_type,
-                'version': ''.join(version.split('.')),
-                'uuid': identifier.split('--')[1], 'name': name,
-                'description': (
-                    f'STIX {version} Marking Definition '
-                    'extension to support ACS Markings'
-                )
-            }
+            self._galaxies[galaxy_type] = GALAXY_DEFINITIONS[galaxy_type]
         meta = {
             field: marking_definition[field].strftime('%Y-%m-%dT%H:%M:%S.%fZ')
             for field in ('created', 'modified')
             if marking_definition.get(field) is not None
         }
+        meta['spec_version'] = version
         for key, values in extension.items():
             if isinstance(values, dict):
                 for field, subvalues in values.items():
@@ -1073,10 +1070,7 @@ class STIX2toMISPParser(STIXtoMISPParser, metaclass=ABCMeta):
             'galaxy cluster', cluster_uuid, marking_definition['id']
         )
         return self._create_misp_galaxy_cluster(
-            collection_uuid=self._create_v5_uuid(name),
-            meta=meta, type=f'stix-{version}-acs-marking',
-            version=''.join(version.split('.')),
-            uuid=cluster_uuid,
+            meta=meta, type=galaxy_type, uuid=cluster_uuid,
             value=extension.get(
                 'name',
                 extension.get(

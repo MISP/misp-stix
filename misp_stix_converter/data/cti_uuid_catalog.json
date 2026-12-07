@@ -1,5 +1,178 @@
 {
     "by_name": {
+        "Operation Dream Job": {
+            "campaign": "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b"
+        },
+        "KV Botnet Activity": {
+            "campaign": "campaign--0c259854-4044-4f6c-ac49-118d484b3e3b"
+        },
+        "FrostyGoop Incident": {
+            "campaign": "campaign--1169ff24-b35f-4d8d-8cf3-643a2834227f"
+        },
+        "SharePoint ToolShell Exploitation": {
+            "campaign": "campaign--1a0576df-df21-4775-843e-844d8a58a94b"
+        },
+        "Frankenstein": {
+            "campaign": "campaign--26d9ebae-de59-427f-ae9a-349456bae4b1",
+            "intrusion-set": "intrusion-set--6b1b551c-d770-4f95-8cfc-3cd253c4c04e"
+        },
+        "RedDelta Modified PlugX Infection Chain Operations": {
+            "campaign": "campaign--276671b5-5425-48db-ad65-c8c2564a969b"
+        },
+        "RedPenguin": {
+            "campaign": "campaign--35879bf3-0a21-4cc1-9e42-6de917a22501"
+        },
+        "Operation Sharpshooter": {
+            "campaign": "campaign--37764c78-2a99-46d1-a7ea-6454b9bf93a0"
+        },
+        "Operation Honeybee": {
+            "campaign": "campaign--4553292d-12c6-4a93-934d-12160370d4e0"
+        },
+        "Operation MidnightEclipse": {
+            "campaign": "campaign--455b011a-2510-49ab-a96f-2f84d6a80189"
+        },
+        "Triton Safety Instrumented System Attack": {
+            "campaign": "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf"
+        },
+        "Operation Dust Storm": {
+            "campaign": "campaign--4603cf2f-06d0-4970-9c5d-5071b08c817f"
+        },
+        "2015 Ukraine Electric Power Attack": {
+            "campaign": "campaign--46421788-b6e1-4256-b351-f8beffd1afba"
+        },
+        "Indian Critical Infrastructure Intrusions": {
+            "campaign": "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1"
+        },
+        "Operation Spalax": {
+            "campaign": "campaign--4c840263-bbda-440d-a22b-674679ddebf1"
+        },
+        "3CX Supply Chain Attack": {
+            "campaign": "campaign--4fd53ccc-c6b1-4e3c-abe8-a456d46d789e"
+        },
+        "Cutting Edge": {
+            "campaign": "campaign--4fdd2487-26c1-494e-8702-ec5abe9aa1d9"
+        },
+        "C0018": {
+            "campaign": "campaign--519ee082-8ab6-439b-988f-a8a3f02c8d30"
+        },
+        "Water Curupira Pikabot Distribution": {
+            "campaign": "campaign--57541e3b-657e-463a-a4ab-ca08d7ea9965"
+        },
+        "ShadowRay": {
+            "campaign": "campaign--57899965-b171-48ed-bbb4-8faffa3d836a"
+        },
+        "J-magic Campaign": {
+            "campaign": "campaign--58c4fd17-88f5-433a-8242-e9cac31f3c45"
+        },
+        "Anthropic AI-orchestrated Campaign": {
+            "campaign": "campaign--590cd5b0-2421-4158-84a2-db13b5db02a3"
+        },
+        "C0021": {
+            "campaign": "campaign--712e38c3-a656-426a-9b3b-a6bfb63294c6"
+        },
+        "Operation Digital Eye": {
+            "campaign": "campaign--75ea699b-bff5-4541-b9b7-df4996c9db3c"
+        },
+        "C0015": {
+            "campaign": "campaign--78068e68-4124-4243-b6f4-76e4e5be8a06"
+        },
+        "Operation Ghost": {
+            "campaign": "campaign--7854c1a0-f06c-4876-98a4-4bbd34751b05"
+        },
+        "Juicy Mix": {
+            "campaign": "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da"
+        },
+        "HomeLand Justice": {
+            "campaign": "campaign--7e21077d-2589-43a7-a5f9-490061289526"
+        },
+        "C0032": {
+            "campaign": "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca"
+        },
+        "SolarWinds Compromise": {
+            "campaign": "campaign--808d6b30-df4e-4341-8248-724da4bac650"
+        },
+        "Pikabot Distribution February 2024": {
+            "campaign": "campaign--81e89fb4-8d07-4d8a-82f4-bf084f9d5d53"
+        },
+        "SPACEHOP Activity": {
+            "campaign": "campaign--83e1f587-34da-44cc-b65b-a72479cb1616"
+        },
+        "Operation AkaiRy\u016b": {
+            "campaign": "campaign--8a7c55ea-f363-4a03-b4c5-fa3fdb132d8f"
+        },
+        "FunnyDream": {
+            "campaign": "campaign--8d2bc130-89fe-466e-a4f9-6bce6129c2b8",
+            "malware": "malware--be25c1c0-1590-4219-a3d5-6f31799d1d1b"
+        },
+        "Operation CuckooBees": {
+            "campaign": "campaign--93c23946-49af-41f4-ac03-40f9ffc7419b"
+        },
+        "Salesforce Data Exfiltration": {
+            "campaign": "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570"
+        },
+        "APT28 Nearest Neighbor Campaign": {
+            "campaign": "campaign--a010610e-22cb-437e-bfde-b78861bdca7a"
+        },
+        "Outer Space": {
+            "campaign": "campaign--a1f5df89-ec82-45ef-b229-4ca6a407dc4f"
+        },
+        "ArcaneDoor": {
+            "campaign": "campaign--a543ef15-91ea-4aa9-9c10-267d56e1ee82"
+        },
+        "2025 Poland Wiper Attacks": {
+            "campaign": "campaign--a6aba167-5ada-4812-9da1-912c0e73335d"
+        },
+        "C0033": {
+            "campaign": "campaign--a82bc5ad-5f95-4c6a-9f25-aaf6f476a3c4"
+        },
+        "2016 Ukraine Electric Power Attack": {
+            "campaign": "campaign--aa73efef-1418-4dbe-b43c-87a498e97234"
+        },
+        "C0010": {
+            "campaign": "campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81"
+        },
+        "APT41 DUST": {
+            "campaign": "campaign--add4d9de-1256-4166-83b8-57087288dced"
+        },
+        "Night Dragon": {
+            "campaign": "campaign--ae407e32-87e0-4d92-8705-3ae25d504d8a",
+            "intrusion-set": "intrusion-set--23b6a0f5-fa95-46f9-a6f3-4549c5e45ec8"
+        },
+        "Versa Director Zero Day Exploitation": {
+            "campaign": "campaign--af0ec65a-caa9-40ef-b1c7-21b71fbf3a10"
+        },
+        "Operation Wocao": {
+            "campaign": "campaign--b03d5112-e23a-4ac8-add0-be7502d24eff",
+            "intrusion-set": "intrusion-set--28f04ed3-8e91-4805-b1f6-869020517871"
+        },
+        "C0011": {
+            "campaign": "campaign--b4e5a4a9-f3be-4631-ba8f-da6ebb067fac"
+        },
+        "Leviathan Australian Intrusions": {
+            "campaign": "campaign--b66bc597-399c-4e4d-828a-1ed4a7f1fb15"
+        },
+        "C0017": {
+            "campaign": "campaign--ba6dfa37-f401-4140-88b0-8938f2895e61"
+        },
+        "C0026": {
+            "campaign": "campaign--c89fa3ff-4773-4daf-8aec-d8f43f10116e"
+        },
+        "C0027": {
+            "campaign": "campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa"
+        },
+        "2022 Ukraine Electric Power Attack": {
+            "campaign": "campaign--df8eb785-70f8-4300-b444-277ba849083d"
+        },
+        "Quad7 Activity": {
+            "campaign": "campaign--e7511089-1076-4a3b-984d-1a0a8afe31e9"
+        },
+        "FLORAHOX Activity": {
+            "campaign": "campaign--f494272a-c110-4574-be90-42c4957f7ae7"
+        },
+        "CostaRicto": {
+            "campaign": "campaign--f9cc545e-b0ef-4b92-8884-a3a4427609f6",
+            "intrusion-set": "intrusion-set--bb82e0b0-6e9c-439f-970a-4c917a74c5f2"
+        },
         "Password Filter DLL Mitigation": {
             "course-of-action": "course-of-action--00d7d21b-69d6-4797-88a2-c86f3fc97651"
         },
@@ -699,6 +872,568 @@
         "Component Object Model Hijacking Mitigation": {
             "course-of-action": "course-of-action--ff5d862a-ae6b-4833-8c15-e235d654d28e"
         },
+        "APT38": {
+            "intrusion-set": "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340"
+        },
+        "Indrik Spider": {
+            "intrusion-set": "intrusion-set--01e28736-2ffc-455b-9880-ed4d1407ae07"
+        },
+        "NEODYMIUM": {
+            "intrusion-set": "intrusion-set--025bdaa9-897d-4bad-afa6-013ba5734653"
+        },
+        "BlackByte": {
+            "intrusion-set": "intrusion-set--02b16bd6-ae88-417a-8a3f-02c5e166175a"
+        },
+        "Elderwood": {
+            "intrusion-set": "intrusion-set--03506554-5f37-4f8f-9ce4-0e9f01a1b484"
+        },
+        "SideCopy": {
+            "intrusion-set": "intrusion-set--03be849d-b5a2-4766-9dda-48976bae5710"
+        },
+        "GALLIUM": {
+            "intrusion-set": "intrusion-set--06a11b7e-2a36-47fe-8d3e-82c265df3258"
+        },
+        "APT17": {
+            "intrusion-set": "intrusion-set--090242d7-73fc-4738-af68-20162f7a5aae"
+        },
+        "APT3": {
+            "intrusion-set": "intrusion-set--0bbdf25b-30ff-4894-a1cd-49260d0dd2d9"
+        },
+        "Mustard Tempest": {
+            "intrusion-set": "intrusion-set--0d4ac089-ced4-4cc4-a989-174d08e6d030"
+        },
+        "GCMAN": {
+            "intrusion-set": "intrusion-set--0ea72cd5-ca30-46ba-bc04-378f701c658f"
+        },
+        "Kimsuky": {
+            "intrusion-set": "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f"
+        },
+        "EXOTIC LILY": {
+            "intrusion-set": "intrusion-set--129f2f77-1ab2-4c35-bd5e-21260cee92af"
+        },
+        "TA577": {
+            "intrusion-set": "intrusion-set--13ef3485-70d2-4567-b934-0e83c1eafcf1"
+        },
+        "AppleJeus": {
+            "intrusion-set": "intrusion-set--14225573-63b5-4e50-ba9a-5fdcaf6a7b4c",
+            "malware": "malware--e2d34c63-6f5a-41f5-86a2-e2380f27f858"
+        },
+        "admin@338": {
+            "intrusion-set": "intrusion-set--16ade1aa-0ea1-4bb7-88cc-9079df2ae756"
+        },
+        "Volt Typhoon": {
+            "intrusion-set": "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2"
+        },
+        "Patchwork": {
+            "intrusion-set": "intrusion-set--17862c7d-9e60-48a0-b48e-da4dc4c3f6b0"
+        },
+        "APT41": {
+            "intrusion-set": "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7"
+        },
+        "Salt Typhoon": {
+            "intrusion-set": "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390"
+        },
+        "Dragonfly": {
+            "intrusion-set": "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1"
+        },
+        "Evilnum": {
+            "intrusion-set": "intrusion-set--1f0f9a14-11aa-49aa-9174-bcd0eaa979de"
+        },
+        "Gorgon Group": {
+            "intrusion-set": "intrusion-set--1f21da59-6a13-455b-afd0-d58d0a5a7d27"
+        },
+        "menuPass": {
+            "intrusion-set": "intrusion-set--222fbd21-fc4f-4b7e-9f85-0e6e3a76c33f"
+        },
+        "APT32": {
+            "intrusion-set": "intrusion-set--247cb30b-955f-42eb-97a5-a89fef69341e"
+        },
+        "HAFNIUM": {
+            "intrusion-set": "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87"
+        },
+        "MuddyWater": {
+            "intrusion-set": "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2"
+        },
+        "Strider": {
+            "intrusion-set": "intrusion-set--277d2f87-2ae5-4730-a3aa-50c1fdff9656"
+        },
+        "Naikon": {
+            "intrusion-set": "intrusion-set--2a158b0a-7ef8-43cb-9985-bf34d1e12050"
+        },
+        "FIN6": {
+            "intrusion-set": "intrusion-set--2a7914cf-dff3-428d-ab0f-1014d1c28aeb"
+        },
+        "RedEcho": {
+            "intrusion-set": "intrusion-set--2c40f629-6cf9-4f75-af32-9a98caec24ae"
+        },
+        "Gamaredon Group": {
+            "intrusion-set": "intrusion-set--2e290bfe-93b5-48ce-97d6-edcd6d32b7cf"
+        },
+        "Moafee": {
+            "intrusion-set": "intrusion-set--2e5d3a83-fe00-41a5-9b60-237efc84832f"
+        },
+        "Gallmaker": {
+            "intrusion-set": "intrusion-set--2fd2be6a-d3a2-4a65-b499-05ea2693abee"
+        },
+        "Storm-1811": {
+            "intrusion-set": "intrusion-set--319fd652-edde-46b2-9987-3519493989f5"
+        },
+        "Leafminer": {
+            "intrusion-set": "intrusion-set--32bca8ff-d900-4877-aa65-d70baa041b74"
+        },
+        "TeamTNT": {
+            "intrusion-set": "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca"
+        },
+        "FIN7": {
+            "intrusion-set": "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc"
+        },
+        "Sandworm Team": {
+            "intrusion-set": "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192"
+        },
+        "Machete": {
+            "intrusion-set": "intrusion-set--38863958-a201-4ce1-9dbe-539b0b6804e0",
+            "malware": "malware--35cd1d01-1ede-44d2-b073-a264d727bc04"
+        },
+        "APT18": {
+            "intrusion-set": "intrusion-set--38fd6a28-3353-4f2b-bb2b-459fecd5c648"
+        },
+        "Andariel": {
+            "intrusion-set": "intrusion-set--39d6890e-7f23-4474-b8ef-e7b0343c5fc8"
+        },
+        "CURIUM": {
+            "intrusion-set": "intrusion-set--3ea7add5-5b8f-45d8-b1f1-905d2729d62a"
+        },
+        "Sidewinder": {
+            "intrusion-set": "intrusion-set--3fc023b2-c5cc-481d-9c3e-70141ae1a87e"
+        },
+        "Mustang Panda": {
+            "intrusion-set": "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4"
+        },
+        "ZIRCONIUM": {
+            "intrusion-set": "intrusion-set--4283ae19-69c7-4347-a35e-b56f08eb660b"
+        },
+        "Rocke": {
+            "intrusion-set": "intrusion-set--44102191-3a31-45f8-acbe-34bdb441d5ad"
+        },
+        "Scattered Spider": {
+            "intrusion-set": "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b"
+        },
+        "APT39": {
+            "intrusion-set": "intrusion-set--44e43fad-ffcb-4210-abcf-eaaed9735f80"
+        },
+        "UNC3886": {
+            "intrusion-set": "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630"
+        },
+        "Contagious Interview": {
+            "intrusion-set": "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859"
+        },
+        "TA2541": {
+            "intrusion-set": "intrusion-set--467271fd-47c0-4e90-a3f9-d84f5cf790d0"
+        },
+        "Akira": {
+            "intrusion-set": "intrusion-set--46bb06cb-f2d9-4b37-8c92-a27e224ad90d",
+            "malware": "malware--6f6b2353-4b39-40ce-9d6d-d00b7a61e656"
+        },
+        "APT37": {
+            "intrusion-set": "intrusion-set--4a2ce82e-1a74-468a-a6fb-bbead541383c"
+        },
+        "Moses Staff": {
+            "intrusion-set": "intrusion-set--4c4a7846-45d5-4761-8eea-725fa989914c"
+        },
+        "OilRig": {
+            "intrusion-set": "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d"
+        },
+        "Windigo": {
+            "intrusion-set": "intrusion-set--4e868dad-682d-4897-b8df-2dc98f46c68a"
+        },
+        "Higaisa": {
+            "intrusion-set": "intrusion-set--54dfec3e-6464-4f74-9d69-b7c817b7e5a3"
+        },
+        "Carbanak": {
+            "intrusion-set": "intrusion-set--55033a4d-3ffe-46b2-99b4-2c1541e9ce1c",
+            "malware": "malware--72f54d66-675d-4587-9bd3-4ed09f9522e4"
+        },
+        "Tropic Trooper": {
+            "intrusion-set": "intrusion-set--56319646-eb6e-41fc-ae53-aadfa7adb924"
+        },
+        "Orangeworm": {
+            "intrusion-set": "intrusion-set--5636b7b3-d99b-4edd-aa05-ee649c1d4ef1"
+        },
+        "Sea Turtle": {
+            "intrusion-set": "intrusion-set--56a05d27-4d47-418a-b330-781c5614f202"
+        },
+        "Taidoor": {
+            "intrusion-set": "intrusion-set--59140a2e-d117-4206-9b2c-2a8662bd9d46",
+            "malware": "malware--b143dfa4-e944-43ff-8429-bfffc308c517"
+        },
+        "Suckfly": {
+            "intrusion-set": "intrusion-set--5cbe0d3b-6fb1-471f-b591-4b192915116d"
+        },
+        "Putter Panda": {
+            "intrusion-set": "intrusion-set--5ce5392a-3a6c-4e07-9df3-9b6a9159ac45"
+        },
+        "Sharpshooter": {
+            "intrusion-set": "intrusion-set--5e78ae92-3ffd-4b16-bf62-e798529d73f1"
+        },
+        "POLONIUM": {
+            "intrusion-set": "intrusion-set--5f3d0238-d058-44a9-8812-3dd1b6741a8c"
+        },
+        "TA459": {
+            "intrusion-set": "intrusion-set--62a64fd3-aaf7-4d09-a375-d6f8bb118481"
+        },
+        "Aquatic Panda": {
+            "intrusion-set": "intrusion-set--64b52e7d-b2c4-4a02-9372-08a463f5dc11"
+        },
+        "Aoqin Dragon": {
+            "intrusion-set": "intrusion-set--64d5f96a-f121-4d19-89f6-6709f5c49faa"
+        },
+        "Ferocious Kitten": {
+            "intrusion-set": "intrusion-set--6566aac9-dad8-4332-ae73-20c23bad7f02"
+        },
+        "The White Company": {
+            "intrusion-set": "intrusion-set--6688d679-ccdb-4f12-abf6-c7545dd767a4"
+        },
+        "Ke3chang": {
+            "intrusion-set": "intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c"
+        },
+        "Saint Bear": {
+            "intrusion-set": "intrusion-set--674582ec-51c4-42ce-b409-797239e37a2a"
+        },
+        "APT34": {
+            "intrusion-set": "intrusion-set--68ba94ab-78b8-43e7-83e2-aed3466882c6"
+        },
+        "APT1": {
+            "intrusion-set": "intrusion-set--6a2e693f-24e5-451a-9f88-b36a108e5662"
+        },
+        "DarkHydrus": {
+            "intrusion-set": "intrusion-set--6b9ebeb5-20bf-48b0-afb7-988d769a2f01"
+        },
+        "Confucius": {
+            "intrusion-set": "intrusion-set--6eded342-33e5-4451-b6b2-e1c62863129f"
+        },
+        "BlackTech": {
+            "intrusion-set": "intrusion-set--6fe8a2a1-a1b0-4af8-953d-4babd329f8f8"
+        },
+        "Leviathan": {
+            "intrusion-set": "intrusion-set--7113eaa5-ba79-4fb3-b68a-398ee9cd698e"
+        },
+        "MoustachedBouncer": {
+            "intrusion-set": "intrusion-set--7251b44b-6072-476c-b8d9-a6e32c355b28"
+        },
+        "Group5": {
+            "intrusion-set": "intrusion-set--7331c66a-5601-4d3f-acf6-ad9e3035eb40"
+        },
+        "Blue Mockingbird": {
+            "intrusion-set": "intrusion-set--73a80fab-2aa3-48e0-a4d0-3a4828200aee"
+        },
+        "Winter Vivern": {
+            "intrusion-set": "intrusion-set--75a07184-a7e5-4222-95a1-a04dbc96a29c"
+        },
+        "SilverTerrier": {
+            "intrusion-set": "intrusion-set--76565741-3452-4069-ab08-80c0ea95bbeb"
+        },
+        "Dragonfly 2.0": {
+            "intrusion-set": "intrusion-set--76d59913-1d24-4992-a8ac-05a3eb093f71"
+        },
+        "Stolen Pencil": {
+            "intrusion-set": "intrusion-set--7a0d4c09-dfe7-4fa2-965a-1a0e42fedd70"
+        },
+        "Turla": {
+            "intrusion-set": "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6"
+        },
+        "Storm-0501": {
+            "intrusion-set": "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97"
+        },
+        "Poseidon Group": {
+            "intrusion-set": "intrusion-set--7ecc3b4f-5cdb-457e-b55a-df376b359446"
+        },
+        "TA505": {
+            "intrusion-set": "intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d"
+        },
+        "BITTER": {
+            "intrusion-set": "intrusion-set--7f848c02-4d1e-4808-a4ae-4670681370a9"
+        },
+        "DarkVishnya": {
+            "intrusion-set": "intrusion-set--813636db-3939-4a45-bea9-6113e970c029"
+        },
+        "RedCurl": {
+            "intrusion-set": "intrusion-set--82323c70-4186-4b61-94f5-b227c3b28e89"
+        },
+        "APT-C-23": {
+            "intrusion-set": "intrusion-set--8332952e-b86b-486b-acc3-1c2a85d39394"
+        },
+        "FIN5": {
+            "intrusion-set": "intrusion-set--85403903-15e0-4f9f-9be4-a259ecad4022"
+        },
+        "Mofang": {
+            "intrusion-set": "intrusion-set--88489675-d216-4884-a98f-49a89fcc1643"
+        },
+        "Lotus Blossom": {
+            "intrusion-set": "intrusion-set--88b7dbc2-32d3-4e31-af2f-3fc24e1582d7"
+        },
+        "Stealth Falcon": {
+            "intrusion-set": "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8"
+        },
+        "APT29": {
+            "intrusion-set": "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542"
+        },
+        "Dark Caracal": {
+            "intrusion-set": "intrusion-set--8a831aaa-f3e0-47a3-bed8-a9ced744dd12"
+        },
+        "Cinnamon Tempest": {
+            "intrusion-set": "intrusion-set--8b1e16f6-e7c8-4b7a-a5df-f81232c13e2f"
+        },
+        "Chimera": {
+            "intrusion-set": "intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c"
+        },
+        "MirrorFace": {
+            "intrusion-set": "intrusion-set--8cf6e33b-b6ef-4a1f-a77c-0ecdde93161f"
+        },
+        "Cleaver": {
+            "intrusion-set": "intrusion-set--8f5e8dc7-739d-4f5e-a8a1-a66e004d7063"
+        },
+        "Silent Librarian": {
+            "intrusion-set": "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384"
+        },
+        "Medusa Group": {
+            "intrusion-set": "intrusion-set--918da025-04bd-48af-b6c4-f3e4d1b915eb"
+        },
+        "Charming Kitten": {
+            "intrusion-set": "intrusion-set--92d5b3fd-3b39-438e-af68-770e447beada"
+        },
+        "BRONZE BUTLER": {
+            "intrusion-set": "intrusion-set--93f52415-0fe4-4d3d-896c-fc9b8e88ab90"
+        },
+        "TA551": {
+            "intrusion-set": "intrusion-set--94873029-f950-4268-9cfd-5032e15cb182"
+        },
+        "TEMP.Veles": {
+            "intrusion-set": "intrusion-set--9538b1a4-4120-4e2d-bf59-3b11fcab05a4"
+        },
+        "MONSOON": {
+            "intrusion-set": "intrusion-set--9559ecaf-2e75-48a7-aee8-9974020bc772"
+        },
+        "Equation": {
+            "intrusion-set": "intrusion-set--96e239be-ad99-49eb-b127-3007b8c1bec9"
+        },
+        "BackdoorDiplomacy": {
+            "intrusion-set": "intrusion-set--9735c036-8ebe-47e9-9c77-b0ae656dab93"
+        },
+        "Gelsemium": {
+            "intrusion-set": "intrusion-set--99910207-1741-4da1-9b5d-537410186b51",
+            "malware": "malware--efa7c4d6-8e30-41d9-a8fd-26dc337f4a1b"
+        },
+        "Star Blizzard": {
+            "intrusion-set": "intrusion-set--9b36c218-4d80-4ec6-a68d-cc2886bbe410"
+        },
+        "Darkhotel": {
+            "intrusion-set": "intrusion-set--9e729a7e-0dd6-4097-95bf-db8d64911383"
+        },
+        "Axiom": {
+            "intrusion-set": "intrusion-set--a0cb9370-e39b-44d5-9f50-ef78e412b973"
+        },
+        "TA578": {
+            "intrusion-set": "intrusion-set--a5cfbc79-316c-42f2-915d-6e8fef4085f8"
+        },
+        "Deep Panda": {
+            "intrusion-set": "intrusion-set--a653431d-6a5e-4600-8ad3-609b5af57064"
+        },
+        "Ember Bear": {
+            "intrusion-set": "intrusion-set--a7f57cc1-4540-4429-823f-f4e56b8473c9"
+        },
+        "LazyScripter": {
+            "intrusion-set": "intrusion-set--abc5a1d4-f0dc-49d1-88a1-4a80e478bb03"
+        },
+        "Dust Storm": {
+            "intrusion-set": "intrusion-set--ae41895a-243f-4a65-b99b-d85022326c31"
+        },
+        "Windshift": {
+            "intrusion-set": "intrusion-set--afec6dc3-a18e-4b62-b1a4-5510e1a498d1"
+        },
+        "Volatile Cedar": {
+            "intrusion-set": "intrusion-set--b2e34388-6938-4c59-a702-80dc219e15e3"
+        },
+        "ToddyCat": {
+            "intrusion-set": "intrusion-set--b516b235-fc7d-4635-aca5-3d33312339c3"
+        },
+        "Whitefly": {
+            "intrusion-set": "intrusion-set--b74f909f-8e52-4b69-b770-162bf59a1b4e"
+        },
+        "LuminousMoth": {
+            "intrusion-set": "intrusion-set--b7f627e2-0817-4cd5-8d50-e75f8aa85cc6"
+        },
+        "Agrius": {
+            "intrusion-set": "intrusion-set--b8137919-38cb-4db0-90f3-437be885faba"
+        },
+        "Water Galura": {
+            "intrusion-set": "intrusion-set--be8847e0-9512-45db-895e-f871ab6d3820"
+        },
+        "APT28": {
+            "intrusion-set": "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c"
+        },
+        "Malteiro": {
+            "intrusion-set": "intrusion-set--bf668120-e9a6-4017-a014-bfc0f5232656"
+        },
+        "Metador": {
+            "intrusion-set": "intrusion-set--bfc5ddb3-4dfb-4278-8928-020e1b3feddd"
+        },
+        "APT42": {
+            "intrusion-set": "intrusion-set--c0291346-defe-48d7-9542-9e074ba1bdfb"
+        },
+        "APT5": {
+            "intrusion-set": "intrusion-set--c1aab4c9-4c34-4f4f-8541-d529e46a07f9"
+        },
+        "Fox Kitten": {
+            "intrusion-set": "intrusion-set--c21dd6f1-1364-4a70-a1f7-783080ec34ee"
+        },
+        "RTM": {
+            "intrusion-set": "intrusion-set--c416b28c-103b-4df1-909e-78089a7e0e5f",
+            "malware": "malware--92ec0cbd-2c30-44a2-b270-73f4ec949841"
+        },
+        "APT12": {
+            "intrusion-set": "intrusion-set--c47f937f-1022-4f42-8525-e7a4779a14cb"
+        },
+        "APT-C-36": {
+            "intrusion-set": "intrusion-set--c4d50cdf-87ce-407d-86d8-862883485842"
+        },
+        "Scarlet Mimic": {
+            "intrusion-set": "intrusion-set--c5574ca0-d5a4-490a-b207-e4658e5fd1d7"
+        },
+        "Winnti Group": {
+            "intrusion-set": "intrusion-set--c5947e1c-1cbc-434c-94b8-27c7e3be0fff"
+        },
+        "Tonto Team": {
+            "intrusion-set": "intrusion-set--c5b81590-6814-4d2a-8baa-15c4b6c7f960"
+        },
+        "GOLD SOUTHFIELD": {
+            "intrusion-set": "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133"
+        },
+        "Lazarus Group": {
+            "intrusion-set": "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a"
+        },
+        "INC Ransom": {
+            "intrusion-set": "intrusion-set--cb41e991-65f4-4668-a65f-f4200545b5a1"
+        },
+        "Earth Lusca": {
+            "intrusion-set": "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034"
+        },
+        "FIN4": {
+            "intrusion-set": "intrusion-set--d0b3393b-3bec-4ba3-bda9-199d30db47b6"
+        },
+        "Silence": {
+            "intrusion-set": "intrusion-set--d13c8a7f-740b-4efa-a232-de7d6bb05321"
+        },
+        "Sowbug": {
+            "intrusion-set": "intrusion-set--d1acfbb3-647b-4723-9154-800ec119006e"
+        },
+        "Threat Group-1314": {
+            "intrusion-set": "intrusion-set--d519164e-f5fa-4b8c-a1fb-cf0172ad0983"
+        },
+        "Thrip": {
+            "intrusion-set": "intrusion-set--d69e568e-9ac8-4c08-b32c-d93b43ba9172"
+        },
+        "APT16": {
+            "intrusion-set": "intrusion-set--d6e88e18-81e8-4709-82d8-973095da1e70"
+        },
+        "LAPSUS$": {
+            "intrusion-set": "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7"
+        },
+        "BlackOasis": {
+            "intrusion-set": "intrusion-set--da49b9f1-ca99-443f-9728-0a074db66850"
+        },
+        "UNC2452": {
+            "intrusion-set": "intrusion-set--dc5e2999-ca1a-47d4-8d12-a6984b138a1b"
+        },
+        "Cobalt Group": {
+            "intrusion-set": "intrusion-set--dc6fe6ee-04c2-49be-ba3d-f38d2463c02a"
+        },
+        "CopyKittens": {
+            "intrusion-set": "intrusion-set--dcd81c6e-ebf7-4a16-93e0-9a97fa49c88a"
+        },
+        "Wizard Spider": {
+            "intrusion-set": "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7"
+        },
+        "Molerats": {
+            "intrusion-set": "intrusion-set--df71bb3b-813c-45eb-a8bc-f2a419837411"
+        },
+        "Velvet Ant": {
+            "intrusion-set": "intrusion-set--e1fc262c-dad2-4b82-abda-5f08dd134971"
+        },
+        "Transparent Tribe": {
+            "intrusion-set": "intrusion-set--e44e0985-bc65-4a8f-b578-211c858128e3"
+        },
+        "IndigoZebra": {
+            "intrusion-set": "intrusion-set--e5603ea8-4c36-40e7-b7af-a077d24fedc1"
+        },
+        "Moonstone Sleet": {
+            "intrusion-set": "intrusion-set--e6db1e55-b199-4b6b-8633-989345ee45e0"
+        },
+        "Inception": {
+            "intrusion-set": "intrusion-set--ead23196-d7b6-4ce6-a124-4ab4b67d81bd"
+        },
+        "Honeybee": {
+            "intrusion-set": "intrusion-set--ebb73863-fa44-4617-b4cb-b9ed3414eb87"
+        },
+        "VOID MANTICORE": {
+            "intrusion-set": "intrusion-set--ebd7ce77-c9ba-4fba-bb28-58296ac66559"
+        },
+        "Play": {
+            "intrusion-set": "intrusion-set--ecbf507f-6786-4121-a4cc-0fd6a8d3a29d"
+        },
+        "PROMETHIUM": {
+            "intrusion-set": "intrusion-set--efed95ba-d7e8-47ff-8c53-99c42426ee7c"
+        },
+        "APT30": {
+            "intrusion-set": "intrusion-set--f047ee18-7985-4946-8bfb-4ed754d3a0dd"
+        },
+        "HEXANE": {
+            "intrusion-set": "intrusion-set--f29b7c5e-2439-42ad-a86f-9f8984fafae3"
+        },
+        "DragonOK": {
+            "intrusion-set": "intrusion-set--f3bdec95-3d62-42d9-a840-29630f6cdc1a"
+        },
+        "Daggerfly": {
+            "intrusion-set": "intrusion-set--f3be6240-f68e-47e1-90d2-ad8f3b3bb8a6"
+        },
+        "Rancor": {
+            "intrusion-set": "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142"
+        },
+        "WIRTE": {
+            "intrusion-set": "intrusion-set--f8cb7b36-62ef-4488-8a6d-a7033e3271c1"
+        },
+        "PLATINUM": {
+            "intrusion-set": "intrusion-set--f9c06633-dcff-48a1-8588-759e7cec5694"
+        },
+        "Magic Hound": {
+            "intrusion-set": "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13"
+        },
+        "Ajax Security Team": {
+            "intrusion-set": "intrusion-set--fa19de15-6169-428d-9cd6-3ca3d56075b7"
+        },
+        "Threat Group-3390": {
+            "intrusion-set": "intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c"
+        },
+        "APT33": {
+            "intrusion-set": "intrusion-set--fbd29c89-18ba-4c2d-b792-51c0adee049f"
+        },
+        "FIN10": {
+            "intrusion-set": "intrusion-set--fbe9387f-34e6-4828-ac28-3080020c597b"
+        },
+        "FIN8": {
+            "intrusion-set": "intrusion-set--fd19bd82-1b14-49a1-a176-6cdc46b8a826"
+        },
+        "FIN13": {
+            "intrusion-set": "intrusion-set--fd66436e-4d33-450e-ac4c-f7810f1c85f4"
+        },
+        "APT19": {
+            "intrusion-set": "intrusion-set--fe8796a4-2a02-41a0-9d27-7aa1e995feb6"
+        },
+        "PittyTiger": {
+            "intrusion-set": "intrusion-set--fe98767f-9df8-42b9-83c9-004b1dec8647"
+        },
+        "Nomadic Octopus": {
+            "intrusion-set": "intrusion-set--fed4f0a2-4347-4530-b0f5-6dfd49b29172"
+        },
         "HDoor": {
             "malware": "malware--007b44b6-e4c5-480b-b5b9-56f2081b1b7b"
         },
@@ -1130,10 +1865,6 @@
         },
         "BADHATCH": {
             "malware": "malware--3553b49d-d4ae-4fb6-ab17-0adbc520c888"
-        },
-        "Machete": {
-            "malware": "malware--35cd1d01-1ede-44d2-b073-a264d727bc04",
-            "intrusion-set": "intrusion-set--38863958-a201-4ce1-9dbe-539b0b6804e0"
         },
         "PowerLess": {
             "malware": "malware--35ee9bf3-264b-4411-8a8f-b58cec8f35e4"
@@ -1690,10 +2421,6 @@
         "PureCrypter": {
             "malware": "malware--6f22487c-dbbf-4a5b-85ca-a8c85e8f2f80"
         },
-        "Akira": {
-            "malware": "malware--6f6b2353-4b39-40ce-9d6d-d00b7a61e656",
-            "intrusion-set": "intrusion-set--46bb06cb-f2d9-4b37-8c92-a27e224ad90d"
-        },
         "DarkGate": {
             "malware": "malware--6f6f67c9-556d-4459-95c2-78d272190e52"
         },
@@ -1717,10 +2444,6 @@
         },
         "NGLite": {
             "malware": "malware--72b5f07f-5448-4e00-9ff2-08bc193a7b77"
-        },
-        "Carbanak": {
-            "malware": "malware--72f54d66-675d-4587-9bd3-4ed09f9522e4",
-            "intrusion-set": "intrusion-set--55033a4d-3ffe-46b2-99b4-2c1541e9ce1c"
         },
         "XTunnel": {
             "malware": "malware--7343e208-7cab-45f2-a47b-41ba5e2f0fab"
@@ -1998,10 +2721,6 @@
         "Mosquito": {
             "malware": "malware--92b55426-109f-4d93-899f-1833ce91ff90"
         },
-        "RTM": {
-            "malware": "malware--92ec0cbd-2c30-44a2-b270-73f4ec949841",
-            "intrusion-set": "intrusion-set--c416b28c-103b-4df1-909e-78089a7e0e5f"
-        },
         "QUIETCANARY": {
             "malware": "malware--93289ecf-4d15-4d6b-a9c3-4ab27e145ef4"
         },
@@ -2242,10 +2961,6 @@
         "OnionDuke": {
             "malware": "malware--b136d088-a829-432c-ac26-5529c26d4c7e"
         },
-        "Taidoor": {
-            "malware": "malware--b143dfa4-e944-43ff-8429-bfffc308c517",
-            "intrusion-set": "intrusion-set--59140a2e-d117-4206-9b2c-2a8662bd9d46"
-        },
         "SHIPSHAPE": {
             "malware": "malware--b1de6916-7a22-4460-8d26-6b5483ffaa2a"
         },
@@ -2368,10 +3083,6 @@
         },
         "MacMa": {
             "malware": "malware--bdee9574-7479-4073-a7dc-e86d8acd073a"
-        },
-        "FunnyDream": {
-            "malware": "malware--be25c1c0-1590-4219-a3d5-6f31799d1d1b",
-            "campaign": "campaign--8d2bc130-89fe-466e-a4f9-6bce6129c2b8"
         },
         "ROADSWEEP": {
             "malware": "malware--be471c69-12d5-4bcc-9dad-3d42c3dbca4b"
@@ -2649,10 +3360,6 @@
         "Qilin": {
             "malware": "malware--e23d2777-b85d-44fc-861e-9149d399fbb9"
         },
-        "AppleJeus": {
-            "malware": "malware--e2d34c63-6f5a-41f5-86a2-e2380f27f858",
-            "intrusion-set": "intrusion-set--14225573-63b5-4e50-ba9a-5fdcaf6a7b4c"
-        },
         "SoreFang": {
             "malware": "malware--e33e4603-afab-402d-b2a1-248d435b5fe0"
         },
@@ -2742,10 +3449,6 @@
         },
         "Hancitor": {
             "malware": "malware--ef2247bf-8062-404b-894f-d65d00564817"
-        },
-        "Gelsemium": {
-            "malware": "malware--efa7c4d6-8e30-41d9-a8fd-26dc337f4a1b",
-            "intrusion-set": "intrusion-set--99910207-1741-4da1-9b5d-537410186b51"
         },
         "jRAT": {
             "malware": "malware--efece7e8-e40b-49c2-9f84-c55c5c93d05c"
@@ -3164,6 +3867,84 @@
         "PsExec": {
             "tool": "tool--ff6caf67-ea1f-4895-b80e-4bb0fc31c6db"
         },
+        "TeamPCP Cloud Stealer": {
+            "malware": "malware--fe5b2f0f-8fdc-459d-85b7-dd45c0217a0c"
+        },
+        "Mini Shai-Hulud": {
+            "malware": "malware--7f211b2e-c008-4cac-9ea8-29bd7edd50a4"
+        },
+        "CanisterWorm": {
+            "malware": "malware--5b30f717-1d7b-4e91-a97d-be361d00aa5e"
+        },
+        "TeamPCP": {
+            "intrusion-set": "intrusion-set--20f26558-e05d-46cf-8847-c2b5a83ee779"
+        },
+        "ShinyHunters": {
+            "intrusion-set": "intrusion-set--5e30362d-935b-4b1c-8bf2-96c7b7b7e299"
+        },
+        "Kali365": {
+            "malware": "malware--f5a56c26-e192-489d-a77e-a8b38fd70eee"
+        },
+        "MiniBrowse": {
+            "malware": "malware--8c8b765a-fba0-4551-ae83-b12e2a8b8937"
+        },
+        "MiniFast": {
+            "malware": "malware--363bc9c0-6e9b-4815-a072-1a92d0ad7502"
+        },
+        "MiniJunk": {
+            "malware": "malware--7eaf437c-cde7-475b-87dd-d8573ca5406b"
+        },
+        "TRUSTTRAP": {
+            "malware": "malware--e60b857a-afe6-4f3a-b308-664d51768610"
+        },
+        "MiniBike": {
+            "malware": "malware--1cf09c8f-32e1-404c-bb1e-4ac9ee7c5191"
+        },
+        "LIGHTRAIL": {
+            "malware": "malware--0bbfc4cf-818d-4ef0-97e0-15b423c85b08"
+        },
+        "CRASHPAD": {
+            "malware": "malware--b7c4047f-d56b-43b7-a0c8-65088a70d0cc"
+        },
+        "DEEPROOT": {
+            "malware": "malware--8460166d-ba74-405b-9944-c6f0365bc085"
+        },
+        "MiniBus": {
+            "malware": "malware--8b325e28-6ea1-4094-929b-966d5db4ee4c"
+        },
+        "SIGHTGRAB": {
+            "malware": "malware--53450019-1b2f-4912-bb3a-004bb1d7f177"
+        },
+        "DCSYNCER.SLICK": {
+            "malware": "malware--e6de8db2-092a-476c-a683-ad6e042a3265"
+        },
+        "POLLBLEND": {
+            "malware": "malware--fa6cfe4c-e83b-4e19-b687-bd26e2b656e5"
+        },
+        "TWOSTROKE": {
+            "malware": "malware--86adfd9a-6092-4714-9c5a-a05c5e3f63b5"
+        },
+        "AI-Assisted Breach of Mexico's Government Infrastructure": {
+            "campaign": "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4"
+        },
+        "The Gentlemen": {
+            "intrusion-set": "intrusion-set--973abd91-322f-4756-94b6-67381c4089b3"
+        },
+        "The Gentlemen Ransomware": {
+            "malware": "malware--73526d60-8813-4895-88ac-915c68dfe8dd"
+        },
+        "NIMBUS MANTICORE": {
+            "intrusion-set": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f"
+        },
+        "BACKUPOSINT v9.0 APEX PREDATOR": {
+            "malware": "malware--ab183324-4634-45bc-98af-9458bb94bcef"
+        },
+        "Vidar": {
+            "malware": "malware--947119be-4875-49aa-8247-776c34233063"
+        },
+        "IOControl": {
+            "malware": "malware--bcd0f2cd-0b21-4109-8310-8a90be320514"
+        },
         "Scheduled Task": {
             "attack-pattern": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9"
         },
@@ -3274,9 +4055,6 @@
         },
         "OS Exhaustion Flood": {
             "attack-pattern": "attack-pattern--0df05477-c572-4ed6-88a9-47c581f548f7"
-        },
-        "JavaScript": {
-            "attack-pattern": "attack-pattern--0f4a0c76-ab2d-4cb0-85d3-3f0efb8cba0d"
         },
         "Modify or Spoof Tool UI": {
             "attack-pattern": "attack-pattern--0ff4bd68-aebb-4039-9e00-9f92c705edf4"
@@ -3406,9 +4184,6 @@
         },
         "Disable or Modify Linux Audit System Log": {
             "attack-pattern": "attack-pattern--23d69d00-80c4-42ff-9dac-dbd0459dad75"
-        },
-        "Publish/Subscribe Protocols": {
-            "attack-pattern": "attack-pattern--241f9ea8-f6ae-4f38-92f5-cef5b7e539dd"
         },
         "Hardware": {
             "attack-pattern": "attack-pattern--24286c33-d4a4-4419-85c2-1d094a896c26"
@@ -4328,9 +5103,6 @@
         "ClickOnce": {
             "attack-pattern": "attack-pattern--cc279e50-df85-4c8e-be80-6dc2eda8849c"
         },
-        "Python": {
-            "attack-pattern": "attack-pattern--cc3502b5-30cc-4473-ad48-42d51a6ef6d1"
-        },
         "Relocate Malware": {
             "attack-pattern": "attack-pattern--cc36eeae-2209-4e63-89d3-c97e19edf280"
         },
@@ -4366,9 +5138,6 @@
         },
         "System Services": {
             "attack-pattern": "attack-pattern--d157f9d2-d09a-4efa-bb2a-64963f94e253"
-        },
-        "Windows Command Shell": {
-            "attack-pattern": "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62"
         },
         "Proc Memory": {
             "attack-pattern": "attack-pattern--d201d4cc-214d-4a74-a1ba-b3fa09fd4591"
@@ -4444,9 +5213,6 @@
         },
         "Multi-Factor Authentication Interception": {
             "attack-pattern": "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49"
-        },
-        "Visual Basic": {
-            "attack-pattern": "attack-pattern--dfd7cc1d-e1d8-4394-a198-97c4cab8aa67"
         },
         "Hidden File System": {
             "attack-pattern": "attack-pattern--dfebc3b7-d19d-450b-81c7-6dafe4184c04"
@@ -4652,708 +5418,41 @@
         "COR_PROFILER": {
             "attack-pattern": "attack-pattern--ffeb0780-356e-4261-b036-cfb6bd234335"
         },
-        "Indrik Spider": {
-            "intrusion-set": "intrusion-set--01e28736-2ffc-455b-9880-ed4d1407ae07"
+        "Anti-Automation Evasion": {
+            "attack-pattern": "attack-pattern--c5e8ef5d-e9b4-46b2-9dd8-afbb1c42090f"
         },
-        "C0027": {
-            "campaign": "campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa"
+        "Steal Application Specific Passwords": {
+            "attack-pattern": "attack-pattern--6c427a0d-e0df-41f8-b522-e59eaab44c47"
         },
-        "LuminousMoth": {
-            "intrusion-set": "intrusion-set--b7f627e2-0817-4cd5-8d50-e75f8aa85cc6"
+        "Indirect Prompt Injection": {
+            "attack-pattern": "attack-pattern--2e45d340-f00b-4bd6-b5c9-c2ef54b8894c"
         },
-        "Medusa Group": {
-            "intrusion-set": "intrusion-set--918da025-04bd-48af-b6c4-f3e4d1b915eb"
+        "Direct Prompt Injection": {
+            "attack-pattern": "attack-pattern--d7e9cba9-3b43-4208-8e90-fdb18bff4a6a"
         },
-        "Operation Wocao": {
-            "campaign": "campaign--b03d5112-e23a-4ac8-add0-be7502d24eff",
-            "intrusion-set": "intrusion-set--28f04ed3-8e91-4805-b1f6-869020517871"
+        "AI Result Poisoning": {
+            "attack-pattern": "attack-pattern--4484fb29-439d-4396-bbc3-4a7976710c1c"
         },
-        "Wizard Spider": {
-            "intrusion-set": "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7"
+        "Automate CAPTCHA Completion": {
+            "attack-pattern": "attack-pattern--d35b46b5-9be7-4a74-810b-2eabdd167fea"
         },
-        "Elderwood": {
-            "intrusion-set": "intrusion-set--03506554-5f37-4f8f-9ce4-0e9f01a1b484"
+        "Avoid CAPTCHA": {
+            "attack-pattern": "attack-pattern--d52e7766-3e2e-4500-8730-0bd1bb8f7eaf"
         },
-        "Frankenstein": {
-            "intrusion-set": "intrusion-set--6b1b551c-d770-4f95-8cfc-3cd253c4c04e",
-            "campaign": "campaign--26d9ebae-de59-427f-ae9a-349456bae4b1"
+        "Impair Autonomous Defenses": {
+            "attack-pattern": "attack-pattern--6aa4bc38-0713-4d40-ad0b-949d912da852"
         },
-        "FIN7": {
-            "intrusion-set": "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc"
+        "AI-Enabled Exfiltration": {
+            "attack-pattern": "attack-pattern--c0a6e9ec-9ef1-46b6-8a71-cc73863e8985"
         },
-        "UNC3886": {
-            "intrusion-set": "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630"
+        "Oldsmar Treatment Plant Intrusion": {
+            "campaign": "campaign--65281d3e-b03c-46b8-8cd8-716363ac3cb2"
         },
-        "Velvet Ant": {
-            "intrusion-set": "intrusion-set--e1fc262c-dad2-4b82-abda-5f08dd134971"
+        "Maroochy Water Breach": {
+            "campaign": "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a"
         },
-        "APT41 DUST": {
-            "campaign": "campaign--add4d9de-1256-4166-83b8-57087288dced"
-        },
-        "WIRTE": {
-            "intrusion-set": "intrusion-set--f8cb7b36-62ef-4488-8a6d-a7033e3271c1"
-        },
-        "Star Blizzard": {
-            "intrusion-set": "intrusion-set--9b36c218-4d80-4ec6-a68d-cc2886bbe410"
-        },
-        "ArcaneDoor": {
-            "campaign": "campaign--a543ef15-91ea-4aa9-9c10-267d56e1ee82"
-        },
-        "Dragonfly": {
-            "intrusion-set": "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1"
-        },
-        "APT-C-36": {
-            "intrusion-set": "intrusion-set--c4d50cdf-87ce-407d-86d8-862883485842"
-        },
-        "OilRig": {
-            "intrusion-set": "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d"
-        },
-        "Equation": {
-            "intrusion-set": "intrusion-set--96e239be-ad99-49eb-b127-3007b8c1bec9"
-        },
-        "2025 Poland Wiper Attacks": {
-            "campaign": "campaign--a6aba167-5ada-4812-9da1-912c0e73335d"
-        },
-        "Fox Kitten": {
-            "intrusion-set": "intrusion-set--c21dd6f1-1364-4a70-a1f7-783080ec34ee"
-        },
-        "SolarWinds Compromise": {
-            "campaign": "campaign--808d6b30-df4e-4341-8248-724da4bac650"
-        },
-        "Lazarus Group": {
-            "intrusion-set": "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a"
-        },
-        "Aquatic Panda": {
-            "intrusion-set": "intrusion-set--64b52e7d-b2c4-4a02-9372-08a463f5dc11"
-        },
-        "Daggerfly": {
-            "intrusion-set": "intrusion-set--f3be6240-f68e-47e1-90d2-ad8f3b3bb8a6"
-        },
-        "TeamTNT": {
-            "intrusion-set": "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca"
-        },
-        "C0010": {
-            "campaign": "campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81"
-        },
-        "TA505": {
-            "intrusion-set": "intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d"
-        },
-        "Inception": {
-            "intrusion-set": "intrusion-set--ead23196-d7b6-4ce6-a124-4ab4b67d81bd"
-        },
-        "admin@338": {
-            "intrusion-set": "intrusion-set--16ade1aa-0ea1-4bb7-88cc-9079df2ae756"
-        },
-        "BlackTech": {
-            "intrusion-set": "intrusion-set--6fe8a2a1-a1b0-4af8-953d-4babd329f8f8"
-        },
-        "APT42": {
-            "intrusion-set": "intrusion-set--c0291346-defe-48d7-9542-9e074ba1bdfb"
-        },
-        "Malteiro": {
-            "intrusion-set": "intrusion-set--bf668120-e9a6-4017-a014-bfc0f5232656"
-        },
-        "Earth Lusca": {
-            "intrusion-set": "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034"
-        },
-        "Kimsuky": {
-            "intrusion-set": "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f"
-        },
-        "Operation CuckooBees": {
-            "campaign": "campaign--93c23946-49af-41f4-ac03-40f9ffc7419b"
-        },
-        "Juicy Mix": {
-            "campaign": "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da"
-        },
-        "Play": {
-            "intrusion-set": "intrusion-set--ecbf507f-6786-4121-a4cc-0fd6a8d3a29d"
-        },
-        "Sandworm Team": {
-            "intrusion-set": "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192"
-        },
-        "UNC2452": {
-            "intrusion-set": "intrusion-set--dc5e2999-ca1a-47d4-8d12-a6984b138a1b"
-        },
-        "TA577": {
-            "intrusion-set": "intrusion-set--13ef3485-70d2-4567-b934-0e83c1eafcf1"
-        },
-        "Turla": {
-            "intrusion-set": "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6"
-        },
-        "Suckfly": {
-            "intrusion-set": "intrusion-set--5cbe0d3b-6fb1-471f-b591-4b192915116d"
-        },
-        "Ember Bear": {
-            "intrusion-set": "intrusion-set--a7f57cc1-4540-4429-823f-f4e56b8473c9"
-        },
-        "CostaRicto": {
-            "campaign": "campaign--f9cc545e-b0ef-4b92-8884-a3a4427609f6",
-            "intrusion-set": "intrusion-set--bb82e0b0-6e9c-439f-970a-4c917a74c5f2"
-        },
-        "FIN6": {
-            "intrusion-set": "intrusion-set--2a7914cf-dff3-428d-ab0f-1014d1c28aeb"
-        },
-        "Silence": {
-            "intrusion-set": "intrusion-set--d13c8a7f-740b-4efa-a232-de7d6bb05321"
-        },
-        "Patchwork": {
-            "intrusion-set": "intrusion-set--17862c7d-9e60-48a0-b48e-da4dc4c3f6b0"
-        },
-        "APT28": {
-            "intrusion-set": "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c"
-        },
-        "Aoqin Dragon": {
-            "intrusion-set": "intrusion-set--64d5f96a-f121-4d19-89f6-6709f5c49faa"
-        },
-        "Cinnamon Tempest": {
-            "intrusion-set": "intrusion-set--8b1e16f6-e7c8-4b7a-a5df-f81232c13e2f"
-        },
-        "HEXANE": {
-            "intrusion-set": "intrusion-set--f29b7c5e-2439-42ad-a86f-9f8984fafae3"
-        },
-        "Salesforce Data Exfiltration": {
-            "campaign": "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570"
-        },
-        "Darkhotel": {
-            "intrusion-set": "intrusion-set--9e729a7e-0dd6-4097-95bf-db8d64911383"
-        },
-        "Ke3chang": {
-            "intrusion-set": "intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c"
-        },
-        "Honeybee": {
-            "intrusion-set": "intrusion-set--ebb73863-fa44-4617-b4cb-b9ed3414eb87"
-        },
-        "Volt Typhoon": {
-            "intrusion-set": "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2"
-        },
-        "Leafminer": {
-            "intrusion-set": "intrusion-set--32bca8ff-d900-4877-aa65-d70baa041b74"
-        },
-        "Magic Hound": {
-            "intrusion-set": "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13"
-        },
-        "APT29": {
-            "intrusion-set": "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542"
-        },
-        "EXOTIC LILY": {
-            "intrusion-set": "intrusion-set--129f2f77-1ab2-4c35-bd5e-21260cee92af"
-        },
-        "Operation Honeybee": {
-            "campaign": "campaign--4553292d-12c6-4a93-934d-12160370d4e0"
-        },
-        "2016 Ukraine Electric Power Attack": {
-            "campaign": "campaign--aa73efef-1418-4dbe-b43c-87a498e97234"
-        },
-        "Cobalt Group": {
-            "intrusion-set": "intrusion-set--dc6fe6ee-04c2-49be-ba3d-f38d2463c02a"
-        },
-        "Andariel": {
-            "intrusion-set": "intrusion-set--39d6890e-7f23-4474-b8ef-e7b0343c5fc8"
-        },
-        "HAFNIUM": {
-            "intrusion-set": "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87"
-        },
-        "APT39": {
-            "intrusion-set": "intrusion-set--44e43fad-ffcb-4210-abcf-eaaed9735f80"
-        },
-        "MuddyWater": {
-            "intrusion-set": "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2"
-        },
-        "APT38": {
-            "intrusion-set": "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340"
-        },
-        "Transparent Tribe": {
-            "intrusion-set": "intrusion-set--e44e0985-bc65-4a8f-b578-211c858128e3"
-        },
-        "APT32": {
-            "intrusion-set": "intrusion-set--247cb30b-955f-42eb-97a5-a89fef69341e"
-        },
-        "BRONZE BUTLER": {
-            "intrusion-set": "intrusion-set--93f52415-0fe4-4d3d-896c-fc9b8e88ab90"
-        },
-        "POLONIUM": {
-            "intrusion-set": "intrusion-set--5f3d0238-d058-44a9-8812-3dd1b6741a8c"
-        },
-        "APT5": {
-            "intrusion-set": "intrusion-set--c1aab4c9-4c34-4f4f-8541-d529e46a07f9"
-        },
-        "BackdoorDiplomacy": {
-            "intrusion-set": "intrusion-set--9735c036-8ebe-47e9-9c77-b0ae656dab93"
-        },
-        "Leviathan": {
-            "intrusion-set": "intrusion-set--7113eaa5-ba79-4fb3-b68a-398ee9cd698e"
-        },
-        "Storm-1811": {
-            "intrusion-set": "intrusion-set--319fd652-edde-46b2-9987-3519493989f5"
-        },
-        "Ajax Security Team": {
-            "intrusion-set": "intrusion-set--fa19de15-6169-428d-9cd6-3ca3d56075b7"
-        },
-        "Anthropic AI-orchestrated Campaign": {
-            "campaign": "campaign--590cd5b0-2421-4158-84a2-db13b5db02a3"
-        },
-        "Mustang Panda": {
-            "intrusion-set": "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4"
-        },
-        "LAPSUS$": {
-            "intrusion-set": "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7"
-        },
-        "RedDelta Modified PlugX Infection Chain Operations": {
-            "campaign": "campaign--276671b5-5425-48db-ad65-c8c2564a969b"
-        },
-        "Chimera": {
-            "intrusion-set": "intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c"
-        },
-        "Operation AkaiRy\u016b": {
-            "campaign": "campaign--8a7c55ea-f363-4a03-b4c5-fa3fdb132d8f"
-        },
-        "TA2541": {
-            "intrusion-set": "intrusion-set--467271fd-47c0-4e90-a3f9-d84f5cf790d0"
-        },
-        "ToddyCat": {
-            "intrusion-set": "intrusion-set--b516b235-fc7d-4635-aca5-3d33312339c3"
-        },
-        "BITTER": {
-            "intrusion-set": "intrusion-set--7f848c02-4d1e-4808-a4ae-4670681370a9"
-        },
-        "menuPass": {
-            "intrusion-set": "intrusion-set--222fbd21-fc4f-4b7e-9f85-0e6e3a76c33f"
-        },
-        "Storm-0501": {
-            "intrusion-set": "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97"
-        },
-        "Tropic Trooper": {
-            "intrusion-set": "intrusion-set--56319646-eb6e-41fc-ae53-aadfa7adb924"
-        },
-        "Mustard Tempest": {
-            "intrusion-set": "intrusion-set--0d4ac089-ced4-4cc4-a989-174d08e6d030"
-        },
-        "2015 Ukraine Electric Power Attack": {
-            "campaign": "campaign--46421788-b6e1-4256-b351-f8beffd1afba"
-        },
-        "C0018": {
-            "campaign": "campaign--519ee082-8ab6-439b-988f-a8a3f02c8d30"
-        },
-        "APT19": {
-            "intrusion-set": "intrusion-set--fe8796a4-2a02-41a0-9d27-7aa1e995feb6"
-        },
-        "Moses Staff": {
-            "intrusion-set": "intrusion-set--4c4a7846-45d5-4761-8eea-725fa989914c"
-        },
-        "Operation Dust Storm": {
-            "campaign": "campaign--4603cf2f-06d0-4970-9c5d-5071b08c817f"
-        },
-        "Operation Dream Job": {
-            "campaign": "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b"
-        },
-        "Night Dragon": {
-            "intrusion-set": "intrusion-set--23b6a0f5-fa95-46f9-a6f3-4549c5e45ec8",
-            "campaign": "campaign--ae407e32-87e0-4d92-8705-3ae25d504d8a"
-        },
-        "FLORAHOX Activity": {
-            "campaign": "campaign--f494272a-c110-4574-be90-42c4957f7ae7"
-        },
-        "Molerats": {
-            "intrusion-set": "intrusion-set--df71bb3b-813c-45eb-a8bc-f2a419837411"
-        },
-        "Stealth Falcon": {
-            "intrusion-set": "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8"
-        },
-        "MirrorFace": {
-            "intrusion-set": "intrusion-set--8cf6e33b-b6ef-4a1f-a77c-0ecdde93161f"
-        },
-        "DarkVishnya": {
-            "intrusion-set": "intrusion-set--813636db-3939-4a45-bea9-6113e970c029"
-        },
-        "Quad7 Activity": {
-            "campaign": "campaign--e7511089-1076-4a3b-984d-1a0a8afe31e9"
-        },
-        "APT37": {
-            "intrusion-set": "intrusion-set--4a2ce82e-1a74-468a-a6fb-bbead541383c"
-        },
-        "VOID MANTICORE": {
-            "intrusion-set": "intrusion-set--ebd7ce77-c9ba-4fba-bb28-58296ac66559"
-        },
-        "Threat Group-1314": {
-            "intrusion-set": "intrusion-set--d519164e-f5fa-4b8c-a1fb-cf0172ad0983"
-        },
-        "APT41": {
-            "intrusion-set": "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7"
-        },
-        "INC Ransom": {
-            "intrusion-set": "intrusion-set--cb41e991-65f4-4668-a65f-f4200545b5a1"
-        },
-        "FIN13": {
-            "intrusion-set": "intrusion-set--fd66436e-4d33-450e-ac4c-f7810f1c85f4"
-        },
-        "Group5": {
-            "intrusion-set": "intrusion-set--7331c66a-5601-4d3f-acf6-ad9e3035eb40"
-        },
-        "PLATINUM": {
-            "intrusion-set": "intrusion-set--f9c06633-dcff-48a1-8588-759e7cec5694"
-        },
-        "GALLIUM": {
-            "intrusion-set": "intrusion-set--06a11b7e-2a36-47fe-8d3e-82c265df3258"
-        },
-        "FIN10": {
-            "intrusion-set": "intrusion-set--fbe9387f-34e6-4828-ac28-3080020c597b"
-        },
-        "C0015": {
-            "campaign": "campaign--78068e68-4124-4243-b6f4-76e4e5be8a06"
-        },
-        "Winnti Group": {
-            "intrusion-set": "intrusion-set--c5947e1c-1cbc-434c-94b8-27c7e3be0fff"
-        },
-        "FIN8": {
-            "intrusion-set": "intrusion-set--fd19bd82-1b14-49a1-a176-6cdc46b8a826"
-        },
-        "Rocke": {
-            "intrusion-set": "intrusion-set--44102191-3a31-45f8-acbe-34bdb441d5ad"
-        },
-        "Operation Digital Eye": {
-            "campaign": "campaign--75ea699b-bff5-4541-b9b7-df4996c9db3c"
-        },
-        "RedEcho": {
-            "intrusion-set": "intrusion-set--2c40f629-6cf9-4f75-af32-9a98caec24ae"
-        },
-        "Saint Bear": {
-            "intrusion-set": "intrusion-set--674582ec-51c4-42ce-b409-797239e37a2a"
-        },
-        "Scattered Spider": {
-            "intrusion-set": "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b"
-        },
-        "CURIUM": {
-            "intrusion-set": "intrusion-set--3ea7add5-5b8f-45d8-b1f1-905d2729d62a"
-        },
-        "Windigo": {
-            "intrusion-set": "intrusion-set--4e868dad-682d-4897-b8df-2dc98f46c68a"
-        },
-        "Blue Mockingbird": {
-            "intrusion-set": "intrusion-set--73a80fab-2aa3-48e0-a4d0-3a4828200aee"
-        },
-        "RedPenguin": {
-            "campaign": "campaign--35879bf3-0a21-4cc1-9e42-6de917a22501"
-        },
-        "RedCurl": {
-            "intrusion-set": "intrusion-set--82323c70-4186-4b61-94f5-b227c3b28e89"
-        },
-        "FIN4": {
-            "intrusion-set": "intrusion-set--d0b3393b-3bec-4ba3-bda9-199d30db47b6"
-        },
-        "Contagious Interview": {
-            "intrusion-set": "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859"
-        },
-        "Versa Director Zero Day Exploitation": {
-            "campaign": "campaign--af0ec65a-caa9-40ef-b1c7-21b71fbf3a10"
-        },
-        "Gorgon Group": {
-            "intrusion-set": "intrusion-set--1f21da59-6a13-455b-afd0-d58d0a5a7d27"
-        },
-        "C0021": {
-            "campaign": "campaign--712e38c3-a656-426a-9b3b-a6bfb63294c6"
-        },
-        "Dragonfly 2.0": {
-            "intrusion-set": "intrusion-set--76d59913-1d24-4992-a8ac-05a3eb093f71"
-        },
-        "Sidewinder": {
-            "intrusion-set": "intrusion-set--3fc023b2-c5cc-481d-9c3e-70141ae1a87e"
-        },
-        "Outer Space": {
-            "campaign": "campaign--a1f5df89-ec82-45ef-b229-4ca6a407dc4f"
-        },
-        "Higaisa": {
-            "intrusion-set": "intrusion-set--54dfec3e-6464-4f74-9d69-b7c817b7e5a3"
-        },
-        "APT30": {
-            "intrusion-set": "intrusion-set--f047ee18-7985-4946-8bfb-4ed754d3a0dd"
-        },
-        "Windshift": {
-            "intrusion-set": "intrusion-set--afec6dc3-a18e-4b62-b1a4-5510e1a498d1"
-        },
-        "Confucius": {
-            "intrusion-set": "intrusion-set--6eded342-33e5-4451-b6b2-e1c62863129f"
-        },
-        "BlackByte": {
-            "intrusion-set": "intrusion-set--02b16bd6-ae88-417a-8a3f-02c5e166175a"
-        },
-        "Threat Group-3390": {
-            "intrusion-set": "intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c"
-        },
-        "Salt Typhoon": {
-            "intrusion-set": "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390"
-        },
-        "APT28 Nearest Neighbor Campaign": {
-            "campaign": "campaign--a010610e-22cb-437e-bfde-b78861bdca7a"
-        },
-        "Tonto Team": {
-            "intrusion-set": "intrusion-set--c5b81590-6814-4d2a-8baa-15c4b6c7f960"
-        },
-        "Gamaredon Group": {
-            "intrusion-set": "intrusion-set--2e290bfe-93b5-48ce-97d6-edcd6d32b7cf"
-        },
-        "Operation Ghost": {
-            "campaign": "campaign--7854c1a0-f06c-4876-98a4-4bbd34751b05"
-        },
-        "Agrius": {
-            "intrusion-set": "intrusion-set--b8137919-38cb-4db0-90f3-437be885faba"
-        },
-        "Indian Critical Infrastructure Intrusions": {
-            "campaign": "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1"
-        },
-        "Sea Turtle": {
-            "intrusion-set": "intrusion-set--56a05d27-4d47-418a-b330-781c5614f202"
-        },
-        "Rancor": {
-            "intrusion-set": "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142"
-        },
-        "Leviathan Australian Intrusions": {
-            "campaign": "campaign--b66bc597-399c-4e4d-828a-1ed4a7f1fb15"
-        },
-        "Moonstone Sleet": {
-            "intrusion-set": "intrusion-set--e6db1e55-b199-4b6b-8633-989345ee45e0"
-        },
-        "TA551": {
-            "intrusion-set": "intrusion-set--94873029-f950-4268-9cfd-5032e15cb182"
-        },
-        "Water Curupira Pikabot Distribution": {
-            "campaign": "campaign--57541e3b-657e-463a-a4ab-ca08d7ea9965"
-        },
-        "ShadowRay": {
-            "campaign": "campaign--57899965-b171-48ed-bbb4-8faffa3d836a"
-        },
-        "Axiom": {
-            "intrusion-set": "intrusion-set--a0cb9370-e39b-44d5-9f50-ef78e412b973"
-        },
-        "Dark Caracal": {
-            "intrusion-set": "intrusion-set--8a831aaa-f3e0-47a3-bed8-a9ced744dd12"
-        },
-        "Nomadic Octopus": {
-            "intrusion-set": "intrusion-set--fed4f0a2-4347-4530-b0f5-6dfd49b29172"
-        },
-        "APT12": {
-            "intrusion-set": "intrusion-set--c47f937f-1022-4f42-8525-e7a4779a14cb"
-        },
-        "APT3": {
-            "intrusion-set": "intrusion-set--0bbdf25b-30ff-4894-a1cd-49260d0dd2d9"
-        },
-        "Putter Panda": {
-            "intrusion-set": "intrusion-set--5ce5392a-3a6c-4e07-9df3-9b6a9159ac45"
-        },
-        "Metador": {
-            "intrusion-set": "intrusion-set--bfc5ddb3-4dfb-4278-8928-020e1b3feddd"
-        },
-        "Operation MidnightEclipse": {
-            "campaign": "campaign--455b011a-2510-49ab-a96f-2f84d6a80189"
-        },
-        "TA459": {
-            "intrusion-set": "intrusion-set--62a64fd3-aaf7-4d09-a375-d6f8bb118481"
-        },
-        "C0032": {
-            "campaign": "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca"
-        },
-        "ZIRCONIUM": {
-            "intrusion-set": "intrusion-set--4283ae19-69c7-4347-a35e-b56f08eb660b"
-        },
-        "APT1": {
-            "intrusion-set": "intrusion-set--6a2e693f-24e5-451a-9f88-b36a108e5662"
-        },
-        "Naikon": {
-            "intrusion-set": "intrusion-set--2a158b0a-7ef8-43cb-9985-bf34d1e12050"
-        },
-        "Dust Storm": {
-            "intrusion-set": "intrusion-set--ae41895a-243f-4a65-b99b-d85022326c31"
-        },
-        "Sowbug": {
-            "intrusion-set": "intrusion-set--d1acfbb3-647b-4723-9154-800ec119006e"
-        },
-        "Mofang": {
-            "intrusion-set": "intrusion-set--88489675-d216-4884-a98f-49a89fcc1643"
-        },
-        "HomeLand Justice": {
-            "campaign": "campaign--7e21077d-2589-43a7-a5f9-490061289526"
-        },
-        "SharePoint ToolShell Exploitation": {
-            "campaign": "campaign--1a0576df-df21-4775-843e-844d8a58a94b"
-        },
-        "C0017": {
-            "campaign": "campaign--ba6dfa37-f401-4140-88b0-8938f2895e61"
-        },
-        "FIN5": {
-            "intrusion-set": "intrusion-set--85403903-15e0-4f9f-9be4-a259ecad4022"
-        },
-        "Winter Vivern": {
-            "intrusion-set": "intrusion-set--75a07184-a7e5-4222-95a1-a04dbc96a29c"
-        },
-        "SideCopy": {
-            "intrusion-set": "intrusion-set--03be849d-b5a2-4766-9dda-48976bae5710"
-        },
-        "Operation Spalax": {
-            "campaign": "campaign--4c840263-bbda-440d-a22b-674679ddebf1"
-        },
-        "APT33": {
-            "intrusion-set": "intrusion-set--fbd29c89-18ba-4c2d-b792-51c0adee049f"
-        },
-        "Operation Sharpshooter": {
-            "campaign": "campaign--37764c78-2a99-46d1-a7ea-6454b9bf93a0"
-        },
-        "Cutting Edge": {
-            "campaign": "campaign--4fdd2487-26c1-494e-8702-ec5abe9aa1d9"
-        },
-        "Lotus Blossom": {
-            "intrusion-set": "intrusion-set--88b7dbc2-32d3-4e31-af2f-3fc24e1582d7"
-        },
-        "GOLD SOUTHFIELD": {
-            "intrusion-set": "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133"
-        },
-        "Volatile Cedar": {
-            "intrusion-set": "intrusion-set--b2e34388-6938-4c59-a702-80dc219e15e3"
-        },
-        "Evilnum": {
-            "intrusion-set": "intrusion-set--1f0f9a14-11aa-49aa-9174-bcd0eaa979de"
-        },
-        "Sharpshooter": {
-            "intrusion-set": "intrusion-set--5e78ae92-3ffd-4b16-bf62-e798529d73f1"
-        },
-        "Cleaver": {
-            "intrusion-set": "intrusion-set--8f5e8dc7-739d-4f5e-a8a1-a66e004d7063"
-        },
-        "TEMP.Veles": {
-            "intrusion-set": "intrusion-set--9538b1a4-4120-4e2d-bf59-3b11fcab05a4"
-        },
-        "2022 Ukraine Electric Power Attack": {
-            "campaign": "campaign--df8eb785-70f8-4300-b444-277ba849083d"
-        },
-        "DarkHydrus": {
-            "intrusion-set": "intrusion-set--6b9ebeb5-20bf-48b0-afb7-988d769a2f01"
-        },
-        "Whitefly": {
-            "intrusion-set": "intrusion-set--b74f909f-8e52-4b69-b770-162bf59a1b4e"
-        },
-        "3CX Supply Chain Attack": {
-            "campaign": "campaign--4fd53ccc-c6b1-4e3c-abe8-a456d46d789e"
-        },
-        "Silent Librarian": {
-            "intrusion-set": "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384"
-        },
-        "C0011": {
-            "campaign": "campaign--b4e5a4a9-f3be-4631-ba8f-da6ebb067fac"
-        },
-        "APT18": {
-            "intrusion-set": "intrusion-set--38fd6a28-3353-4f2b-bb2b-459fecd5c648"
-        },
-        "Orangeworm": {
-            "intrusion-set": "intrusion-set--5636b7b3-d99b-4edd-aa05-ee649c1d4ef1"
-        },
-        "J-magic Campaign": {
-            "campaign": "campaign--58c4fd17-88f5-433a-8242-e9cac31f3c45"
-        },
-        "Triton Safety Instrumented System Attack": {
-            "campaign": "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf"
-        },
-        "Deep Panda": {
-            "intrusion-set": "intrusion-set--a653431d-6a5e-4600-8ad3-609b5af57064"
-        },
-        "FrostyGoop Incident": {
-            "campaign": "campaign--1169ff24-b35f-4d8d-8cf3-643a2834227f"
-        },
-        "KV Botnet Activity": {
-            "campaign": "campaign--0c259854-4044-4f6c-ac49-118d484b3e3b"
-        },
-        "The White Company": {
-            "intrusion-set": "intrusion-set--6688d679-ccdb-4f12-abf6-c7545dd767a4"
-        },
-        "Poseidon Group": {
-            "intrusion-set": "intrusion-set--7ecc3b4f-5cdb-457e-b55a-df376b359446"
-        },
-        "LazyScripter": {
-            "intrusion-set": "intrusion-set--abc5a1d4-f0dc-49d1-88a1-4a80e478bb03"
-        },
-        "Gallmaker": {
-            "intrusion-set": "intrusion-set--2fd2be6a-d3a2-4a65-b499-05ea2693abee"
-        },
-        "MoustachedBouncer": {
-            "intrusion-set": "intrusion-set--7251b44b-6072-476c-b8d9-a6e32c355b28"
-        },
-        "CopyKittens": {
-            "intrusion-set": "intrusion-set--dcd81c6e-ebf7-4a16-93e0-9a97fa49c88a"
-        },
-        "Thrip": {
-            "intrusion-set": "intrusion-set--d69e568e-9ac8-4c08-b32c-d93b43ba9172"
-        },
-        "C0026": {
-            "campaign": "campaign--c89fa3ff-4773-4daf-8aec-d8f43f10116e"
-        },
-        "Stolen Pencil": {
-            "intrusion-set": "intrusion-set--7a0d4c09-dfe7-4fa2-965a-1a0e42fedd70"
-        },
-        "PROMETHIUM": {
-            "intrusion-set": "intrusion-set--efed95ba-d7e8-47ff-8c53-99c42426ee7c"
-        },
-        "GCMAN": {
-            "intrusion-set": "intrusion-set--0ea72cd5-ca30-46ba-bc04-378f701c658f"
-        },
-        "Ferocious Kitten": {
-            "intrusion-set": "intrusion-set--6566aac9-dad8-4332-ae73-20c23bad7f02"
-        },
-        "PittyTiger": {
-            "intrusion-set": "intrusion-set--fe98767f-9df8-42b9-83c9-004b1dec8647"
-        },
-        "APT17": {
-            "intrusion-set": "intrusion-set--090242d7-73fc-4738-af68-20162f7a5aae"
-        },
-        "Water Galura": {
-            "intrusion-set": "intrusion-set--be8847e0-9512-45db-895e-f871ab6d3820"
-        },
-        "BlackOasis": {
-            "intrusion-set": "intrusion-set--da49b9f1-ca99-443f-9728-0a074db66850"
-        },
-        "IndigoZebra": {
-            "intrusion-set": "intrusion-set--e5603ea8-4c36-40e7-b7af-a077d24fedc1"
-        },
-        "SPACEHOP Activity": {
-            "campaign": "campaign--83e1f587-34da-44cc-b65b-a72479cb1616"
-        },
-        "SilverTerrier": {
-            "intrusion-set": "intrusion-set--76565741-3452-4069-ab08-80c0ea95bbeb"
-        },
-        "Strider": {
-            "intrusion-set": "intrusion-set--277d2f87-2ae5-4730-a3aa-50c1fdff9656"
-        },
-        "Pikabot Distribution February 2024": {
-            "campaign": "campaign--81e89fb4-8d07-4d8a-82f4-bf084f9d5d53"
-        },
-        "C0033": {
-            "campaign": "campaign--a82bc5ad-5f95-4c6a-9f25-aaf6f476a3c4"
-        },
-        "Scarlet Mimic": {
-            "intrusion-set": "intrusion-set--c5574ca0-d5a4-490a-b207-e4658e5fd1d7"
-        },
-        "TA578": {
-            "intrusion-set": "intrusion-set--a5cfbc79-316c-42f2-915d-6e8fef4085f8"
-        },
-        "APT16": {
-            "intrusion-set": "intrusion-set--d6e88e18-81e8-4709-82d8-973095da1e70"
-        },
-        "Moafee": {
-            "intrusion-set": "intrusion-set--2e5d3a83-fe00-41a5-9b60-237efc84832f"
-        },
-        "NEODYMIUM": {
-            "intrusion-set": "intrusion-set--025bdaa9-897d-4bad-afa6-013ba5734653"
-        },
-        "DragonOK": {
-            "intrusion-set": "intrusion-set--f3bdec95-3d62-42d9-a840-29630f6cdc1a"
-        },
-        "APT-C-23": {
-            "intrusion-set": "intrusion-set--8332952e-b86b-486b-acc3-1c2a85d39394"
-        },
-        "MONSOON": {
-            "intrusion-set": "intrusion-set--9559ecaf-2e75-48a7-aee8-9974020bc772"
-        },
-        "Charming Kitten": {
-            "intrusion-set": "intrusion-set--92d5b3fd-3b39-438e-af68-770e447beada"
-        },
-        "APT34": {
-            "intrusion-set": "intrusion-set--68ba94ab-78b8-43e7-83e2-aed3466882c6"
+        "Unitronics Defacement Campaign": {
+            "campaign": "campaign--8fda050f-470d-4401-994e-35c1a6c301de"
         },
         "Validate Program Inputs": {
             "course-of-action": "course-of-action--1cbcceef-3233-4062-aa86-ec91afe39517"
@@ -5403,6 +5502,12 @@
         "Minimize Wireless Signal Propagation": {
             "course-of-action": "course-of-action--fce6866f-9a87-4d3e-a73c-f02d8937fe0e"
         },
+        "ALLANITE": {
+            "intrusion-set": "intrusion-set--190242d7-73fc-4738-af68-20162f7a5aae"
+        },
+        "CyberAv3ngers": {
+            "intrusion-set": "intrusion-set--a07a367a-146c-45a8-a830-d3d337b9befa"
+        },
         "PLC-Blaster": {
             "malware": "malware--4dcff507-5af8-47ce-964a-8d9569e9ccfe"
         },
@@ -5426,6 +5531,12 @@
         },
         "INCONTROLLER": {
             "malware": "malware--d3aa1058-b1b3-4c29-a3ba-9a9b90ccd93b"
+        },
+        "Limit Software/Package Installation": {
+            "course-of-action": "course-of-action--945271ef-52cd-4a2c-a4cd-09edda7ffbab"
+        },
+        "2026 U.S. Water Utilities Attacks": {
+            "campaign": "campaign--5cae2d7e-ce03-4a20-b7a7-32e846d26121"
         },
         "Block Command Message": {
             "attack-pattern": "attack-pattern--008b8f56-6107-48be-aa9f-746f927dbb61"
@@ -5649,20 +5760,8 @@
         "Modify Program": {
             "attack-pattern": "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2"
         },
-        "Maroochy Water Breach": {
-            "campaign": "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a"
-        },
-        "ALLANITE": {
-            "intrusion-set": "intrusion-set--190242d7-73fc-4738-af68-20162f7a5aae"
-        },
-        "Unitronics Defacement Campaign": {
-            "campaign": "campaign--8fda050f-470d-4401-994e-35c1a6c301de"
-        },
-        "Oldsmar Treatment Plant Intrusion": {
-            "campaign": "campaign--65281d3e-b03c-46b8-8cd8-716363ac3cb2"
-        },
-        "CyberAv3ngers": {
-            "intrusion-set": "intrusion-set--a07a367a-146c-45a8-a830-d3d337b9befa"
+        "Operation Triangulation": {
+            "campaign": "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3"
         },
         "Use Recent OS Version": {
             "course-of-action": "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564"
@@ -5696,6 +5795,12 @@
         },
         "Attestation": {
             "course-of-action": "course-of-action--ff4821f6-5afb-481b-8c0f-26c28c0d666c"
+        },
+        "Bouncing Golf": {
+            "intrusion-set": "intrusion-set--049cef3b-22d5-4be6-b50c-9839c7a34fdd"
+        },
+        "UNC788": {
+            "intrusion-set": "intrusion-set--1f322d74-4822-4d60-8f64-414eea8a9258"
         },
         "CarbonSteal": {
             "malware": "malware--007ebf84-4e14-44c7-a5aa-151d5de85320"
@@ -6066,6 +6171,12 @@
         "Xbot": {
             "tool": "tool--da21929e-40c0-443d-bdf4-6b60d15448b4"
         },
+        "NGate": {
+            "malware": "malware--9a3315e6-667d-4b64-b789-5e01653110a5"
+        },
+        "KoSpy": {
+            "malware": "malware--3a647ddb-3867-4a17-a6ae-1f68f586a726"
+        },
         "Remote Access Software": {
             "attack-pattern": "attack-pattern--0b761f2b-197a-40f2-b100-8152cb957c0c"
         },
@@ -6135,7 +6246,7 @@
         "Exploit SS7 to Track Device Location": {
             "attack-pattern": "attack-pattern--52651225-0b3a-482d-aa7e-10618fd063b5"
         },
-        "Deliver Malicious App via Other Means": {
+        "Deliver Malicious Application via Other Means": {
             "attack-pattern": "attack-pattern--53263a67-075e-48fa-974b-91c5b5445db7"
         },
         "Remotely Wipe Data Without Authorization": {
@@ -6320,15 +6431,6 @@
         },
         "Drive-By Compromise": {
             "attack-pattern": "attack-pattern--fd339382-bfec-4bf0-8d47-1caedc9e7e57"
-        },
-        "Operation Triangulation": {
-            "campaign": "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3"
-        },
-        "Bouncing Golf": {
-            "intrusion-set": "intrusion-set--049cef3b-22d5-4be6-b50c-9839c7a34fdd"
-        },
-        "UNC788": {
-            "intrusion-set": "intrusion-set--1f322d74-4822-4d60-8f64-414eea8a9258"
         },
         "Aggregate individual's digital footprint": {
             "attack-pattern": "attack-pattern--b3f36317-3940-4d71-968f-e11ac1bf6a31"
@@ -11195,6 +11297,174 @@
         }
     },
     "by_ext_id": {
+        "C0022": {
+            "campaign": "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b"
+        },
+        "C0035": {
+            "campaign": "campaign--0c259854-4044-4f6c-ac49-118d484b3e3b"
+        },
+        "C0041": {
+            "campaign": "campaign--1169ff24-b35f-4d8d-8cf3-643a2834227f"
+        },
+        "C0058": {
+            "campaign": "campaign--1a0576df-df21-4775-843e-844d8a58a94b"
+        },
+        "C0001": {
+            "campaign": "campaign--26d9ebae-de59-427f-ae9a-349456bae4b1"
+        },
+        "C0047": {
+            "campaign": "campaign--276671b5-5425-48db-ad65-c8c2564a969b"
+        },
+        "C0056": {
+            "campaign": "campaign--35879bf3-0a21-4cc1-9e42-6de917a22501"
+        },
+        "C0013": {
+            "campaign": "campaign--37764c78-2a99-46d1-a7ea-6454b9bf93a0"
+        },
+        "C0006": {
+            "campaign": "campaign--4553292d-12c6-4a93-934d-12160370d4e0"
+        },
+        "C0048": {
+            "campaign": "campaign--455b011a-2510-49ab-a96f-2f84d6a80189"
+        },
+        "C0030": {
+            "campaign": "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf"
+        },
+        "C0016": {
+            "campaign": "campaign--4603cf2f-06d0-4970-9c5d-5071b08c817f"
+        },
+        "C0028": {
+            "campaign": "campaign--46421788-b6e1-4256-b351-f8beffd1afba"
+        },
+        "C0043": {
+            "campaign": "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1"
+        },
+        "C0005": {
+            "campaign": "campaign--4c840263-bbda-440d-a22b-674679ddebf1"
+        },
+        "C0057": {
+            "campaign": "campaign--4fd53ccc-c6b1-4e3c-abe8-a456d46d789e"
+        },
+        "C0029": {
+            "campaign": "campaign--4fdd2487-26c1-494e-8702-ec5abe9aa1d9"
+        },
+        "C0018": {
+            "campaign": "campaign--519ee082-8ab6-439b-988f-a8a3f02c8d30"
+        },
+        "C0037": {
+            "campaign": "campaign--57541e3b-657e-463a-a4ab-ca08d7ea9965"
+        },
+        "C0045": {
+            "campaign": "campaign--57899965-b171-48ed-bbb4-8faffa3d836a"
+        },
+        "C0050": {
+            "campaign": "campaign--58c4fd17-88f5-433a-8242-e9cac31f3c45"
+        },
+        "C0062": {
+            "campaign": "campaign--590cd5b0-2421-4158-84a2-db13b5db02a3"
+        },
+        "C0021": {
+            "campaign": "campaign--712e38c3-a656-426a-9b3b-a6bfb63294c6"
+        },
+        "C0061": {
+            "campaign": "campaign--75ea699b-bff5-4541-b9b7-df4996c9db3c"
+        },
+        "C0015": {
+            "campaign": "campaign--78068e68-4124-4243-b6f4-76e4e5be8a06"
+        },
+        "C0023": {
+            "campaign": "campaign--7854c1a0-f06c-4876-98a4-4bbd34751b05"
+        },
+        "C0044": {
+            "campaign": "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da"
+        },
+        "C0038": {
+            "campaign": "campaign--7e21077d-2589-43a7-a5f9-490061289526"
+        },
+        "C0032": {
+            "campaign": "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca"
+        },
+        "C0024": {
+            "campaign": "campaign--808d6b30-df4e-4341-8248-724da4bac650"
+        },
+        "C0036": {
+            "campaign": "campaign--81e89fb4-8d07-4d8a-82f4-bf084f9d5d53"
+        },
+        "C0052": {
+            "campaign": "campaign--83e1f587-34da-44cc-b65b-a72479cb1616"
+        },
+        "C0060": {
+            "campaign": "campaign--8a7c55ea-f363-4a03-b4c5-fa3fdb132d8f"
+        },
+        "C0007": {
+            "campaign": "campaign--8d2bc130-89fe-466e-a4f9-6bce6129c2b8"
+        },
+        "C0012": {
+            "campaign": "campaign--93c23946-49af-41f4-ac03-40f9ffc7419b"
+        },
+        "C0059": {
+            "campaign": "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570"
+        },
+        "C0051": {
+            "campaign": "campaign--a010610e-22cb-437e-bfde-b78861bdca7a"
+        },
+        "C0042": {
+            "campaign": "campaign--a1f5df89-ec82-45ef-b229-4ca6a407dc4f"
+        },
+        "C0046": {
+            "campaign": "campaign--a543ef15-91ea-4aa9-9c10-267d56e1ee82"
+        },
+        "C0063": {
+            "campaign": "campaign--a6aba167-5ada-4812-9da1-912c0e73335d"
+        },
+        "C0033": {
+            "campaign": "campaign--a82bc5ad-5f95-4c6a-9f25-aaf6f476a3c4"
+        },
+        "C0025": {
+            "campaign": "campaign--aa73efef-1418-4dbe-b43c-87a498e97234"
+        },
+        "C0010": {
+            "campaign": "campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81"
+        },
+        "C0040": {
+            "campaign": "campaign--add4d9de-1256-4166-83b8-57087288dced"
+        },
+        "C0002": {
+            "campaign": "campaign--ae407e32-87e0-4d92-8705-3ae25d504d8a"
+        },
+        "C0039": {
+            "campaign": "campaign--af0ec65a-caa9-40ef-b1c7-21b71fbf3a10"
+        },
+        "C0014": {
+            "campaign": "campaign--b03d5112-e23a-4ac8-add0-be7502d24eff"
+        },
+        "C0011": {
+            "campaign": "campaign--b4e5a4a9-f3be-4631-ba8f-da6ebb067fac"
+        },
+        "C0049": {
+            "campaign": "campaign--b66bc597-399c-4e4d-828a-1ed4a7f1fb15"
+        },
+        "C0017": {
+            "campaign": "campaign--ba6dfa37-f401-4140-88b0-8938f2895e61"
+        },
+        "C0026": {
+            "campaign": "campaign--c89fa3ff-4773-4daf-8aec-d8f43f10116e"
+        },
+        "C0027": {
+            "campaign": "campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa"
+        },
+        "C0034": {
+            "campaign": "campaign--df8eb785-70f8-4300-b444-277ba849083d"
+        },
+        "C0055": {
+            "campaign": "campaign--e7511089-1076-4a3b-984d-1a0a8afe31e9"
+        },
+        "C0053": {
+            "campaign": "campaign--f494272a-c110-4574-be90-42c4957f7ae7"
+        },
+        "C0004": {
+            "campaign": "campaign--f9cc545e-b0ef-4b92-8884-a3a4427609f6"
+        },
         "T1174": {
             "course-of-action": "course-of-action--00d7d21b-69d6-4797-88a2-c86f3fc97651",
             "attack-pattern": "attack-pattern--b8c5c9dd-a662-479d-9428-ae745872537c"
@@ -12222,6 +12492,573 @@
         "T1122": {
             "course-of-action": "course-of-action--ff5d862a-ae6b-4833-8c15-e235d654d28e",
             "attack-pattern": "attack-pattern--9b52fca7-1a36-4da0-b62d-da5bd83b4d69"
+        },
+        "G0082": {
+            "intrusion-set": "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340"
+        },
+        "G0119": {
+            "intrusion-set": "intrusion-set--01e28736-2ffc-455b-9880-ed4d1407ae07"
+        },
+        "G0055": {
+            "intrusion-set": "intrusion-set--025bdaa9-897d-4bad-afa6-013ba5734653"
+        },
+        "G1043": {
+            "intrusion-set": "intrusion-set--02b16bd6-ae88-417a-8a3f-02c5e166175a"
+        },
+        "G0066": {
+            "intrusion-set": "intrusion-set--03506554-5f37-4f8f-9ce4-0e9f01a1b484"
+        },
+        "G1008": {
+            "intrusion-set": "intrusion-set--03be849d-b5a2-4766-9dda-48976bae5710"
+        },
+        "G0093": {
+            "intrusion-set": "intrusion-set--06a11b7e-2a36-47fe-8d3e-82c265df3258"
+        },
+        "G0025": {
+            "intrusion-set": "intrusion-set--090242d7-73fc-4738-af68-20162f7a5aae"
+        },
+        "G0022": {
+            "intrusion-set": "intrusion-set--0bbdf25b-30ff-4894-a1cd-49260d0dd2d9"
+        },
+        "G1020": {
+            "intrusion-set": "intrusion-set--0d4ac089-ced4-4cc4-a989-174d08e6d030"
+        },
+        "G0036": {
+            "intrusion-set": "intrusion-set--0ea72cd5-ca30-46ba-bc04-378f701c658f"
+        },
+        "G0094": {
+            "intrusion-set": "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f"
+        },
+        "G1011": {
+            "intrusion-set": "intrusion-set--129f2f77-1ab2-4c35-bd5e-21260cee92af"
+        },
+        "G1037": {
+            "intrusion-set": "intrusion-set--13ef3485-70d2-4567-b934-0e83c1eafcf1"
+        },
+        "G1049": {
+            "intrusion-set": "intrusion-set--14225573-63b5-4e50-ba9a-5fdcaf6a7b4c"
+        },
+        "G0018": {
+            "intrusion-set": "intrusion-set--16ade1aa-0ea1-4bb7-88cc-9079df2ae756"
+        },
+        "G1017": {
+            "intrusion-set": "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2"
+        },
+        "G0040": {
+            "intrusion-set": "intrusion-set--17862c7d-9e60-48a0-b48e-da4dc4c3f6b0"
+        },
+        "G0096": {
+            "intrusion-set": "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7"
+        },
+        "G1045": {
+            "intrusion-set": "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390"
+        },
+        "G0035": {
+            "intrusion-set": "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1"
+        },
+        "G0120": {
+            "intrusion-set": "intrusion-set--1f0f9a14-11aa-49aa-9174-bcd0eaa979de"
+        },
+        "G0078": {
+            "intrusion-set": "intrusion-set--1f21da59-6a13-455b-afd0-d58d0a5a7d27"
+        },
+        "G0045": {
+            "intrusion-set": "intrusion-set--222fbd21-fc4f-4b7e-9f85-0e6e3a76c33f"
+        },
+        "G0014": {
+            "intrusion-set": "intrusion-set--23b6a0f5-fa95-46f9-a6f3-4549c5e45ec8"
+        },
+        "G0050": {
+            "intrusion-set": "intrusion-set--247cb30b-955f-42eb-97a5-a89fef69341e"
+        },
+        "G0125": {
+            "intrusion-set": "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87"
+        },
+        "G0069": {
+            "intrusion-set": "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2"
+        },
+        "G0041": {
+            "intrusion-set": "intrusion-set--277d2f87-2ae5-4730-a3aa-50c1fdff9656"
+        },
+        "G0116": {
+            "intrusion-set": "intrusion-set--28f04ed3-8e91-4805-b1f6-869020517871"
+        },
+        "G0019": {
+            "intrusion-set": "intrusion-set--2a158b0a-7ef8-43cb-9985-bf34d1e12050"
+        },
+        "G0037": {
+            "intrusion-set": "intrusion-set--2a7914cf-dff3-428d-ab0f-1014d1c28aeb"
+        },
+        "G1042": {
+            "intrusion-set": "intrusion-set--2c40f629-6cf9-4f75-af32-9a98caec24ae"
+        },
+        "G0047": {
+            "intrusion-set": "intrusion-set--2e290bfe-93b5-48ce-97d6-edcd6d32b7cf"
+        },
+        "G0002": {
+            "intrusion-set": "intrusion-set--2e5d3a83-fe00-41a5-9b60-237efc84832f"
+        },
+        "G0084": {
+            "intrusion-set": "intrusion-set--2fd2be6a-d3a2-4a65-b499-05ea2693abee"
+        },
+        "G1046": {
+            "intrusion-set": "intrusion-set--319fd652-edde-46b2-9987-3519493989f5"
+        },
+        "G0077": {
+            "intrusion-set": "intrusion-set--32bca8ff-d900-4877-aa65-d70baa041b74"
+        },
+        "G0139": {
+            "intrusion-set": "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca"
+        },
+        "G0046": {
+            "intrusion-set": "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc"
+        },
+        "G0034": {
+            "intrusion-set": "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192"
+        },
+        "G0095": {
+            "intrusion-set": "intrusion-set--38863958-a201-4ce1-9dbe-539b0b6804e0"
+        },
+        "G0026": {
+            "intrusion-set": "intrusion-set--38fd6a28-3353-4f2b-bb2b-459fecd5c648"
+        },
+        "G0138": {
+            "intrusion-set": "intrusion-set--39d6890e-7f23-4474-b8ef-e7b0343c5fc8"
+        },
+        "G1012": {
+            "intrusion-set": "intrusion-set--3ea7add5-5b8f-45d8-b1f1-905d2729d62a"
+        },
+        "G0121": {
+            "intrusion-set": "intrusion-set--3fc023b2-c5cc-481d-9c3e-70141ae1a87e"
+        },
+        "G0129": {
+            "intrusion-set": "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4"
+        },
+        "G0128": {
+            "intrusion-set": "intrusion-set--4283ae19-69c7-4347-a35e-b56f08eb660b"
+        },
+        "G0106": {
+            "intrusion-set": "intrusion-set--44102191-3a31-45f8-acbe-34bdb441d5ad"
+        },
+        "G1015": {
+            "intrusion-set": "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b"
+        },
+        "G0087": {
+            "intrusion-set": "intrusion-set--44e43fad-ffcb-4210-abcf-eaaed9735f80"
+        },
+        "G1048": {
+            "intrusion-set": "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630"
+        },
+        "G1052": {
+            "intrusion-set": "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859"
+        },
+        "G1018": {
+            "intrusion-set": "intrusion-set--467271fd-47c0-4e90-a3f9-d84f5cf790d0"
+        },
+        "G1024": {
+            "intrusion-set": "intrusion-set--46bb06cb-f2d9-4b37-8c92-a27e224ad90d"
+        },
+        "G0067": {
+            "intrusion-set": "intrusion-set--4a2ce82e-1a74-468a-a6fb-bbead541383c"
+        },
+        "G1009": {
+            "intrusion-set": "intrusion-set--4c4a7846-45d5-4761-8eea-725fa989914c"
+        },
+        "G0049": {
+            "intrusion-set": "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d"
+        },
+        "G0124": {
+            "intrusion-set": "intrusion-set--4e868dad-682d-4897-b8df-2dc98f46c68a"
+        },
+        "G0126": {
+            "intrusion-set": "intrusion-set--54dfec3e-6464-4f74-9d69-b7c817b7e5a3"
+        },
+        "G0008": {
+            "intrusion-set": "intrusion-set--55033a4d-3ffe-46b2-99b4-2c1541e9ce1c"
+        },
+        "G0081": {
+            "intrusion-set": "intrusion-set--56319646-eb6e-41fc-ae53-aadfa7adb924"
+        },
+        "G0071": {
+            "intrusion-set": "intrusion-set--5636b7b3-d99b-4edd-aa05-ee649c1d4ef1"
+        },
+        "G1041": {
+            "intrusion-set": "intrusion-set--56a05d27-4d47-418a-b330-781c5614f202"
+        },
+        "G0015": {
+            "intrusion-set": "intrusion-set--59140a2e-d117-4206-9b2c-2a8662bd9d46"
+        },
+        "G0039": {
+            "intrusion-set": "intrusion-set--5cbe0d3b-6fb1-471f-b591-4b192915116d"
+        },
+        "G0024": {
+            "intrusion-set": "intrusion-set--5ce5392a-3a6c-4e07-9df3-9b6a9159ac45"
+        },
+        "G0104": {
+            "intrusion-set": "intrusion-set--5e78ae92-3ffd-4b16-bf62-e798529d73f1"
+        },
+        "G1005": {
+            "intrusion-set": "intrusion-set--5f3d0238-d058-44a9-8812-3dd1b6741a8c"
+        },
+        "G0062": {
+            "intrusion-set": "intrusion-set--62a64fd3-aaf7-4d09-a375-d6f8bb118481"
+        },
+        "G0143": {
+            "intrusion-set": "intrusion-set--64b52e7d-b2c4-4a02-9372-08a463f5dc11"
+        },
+        "G1007": {
+            "intrusion-set": "intrusion-set--64d5f96a-f121-4d19-89f6-6709f5c49faa"
+        },
+        "G0137": {
+            "intrusion-set": "intrusion-set--6566aac9-dad8-4332-ae73-20c23bad7f02"
+        },
+        "G0089": {
+            "intrusion-set": "intrusion-set--6688d679-ccdb-4f12-abf6-c7545dd767a4"
+        },
+        "G0004": {
+            "intrusion-set": "intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c"
+        },
+        "G1031": {
+            "intrusion-set": "intrusion-set--674582ec-51c4-42ce-b409-797239e37a2a"
+        },
+        "G0057": {
+            "intrusion-set": "intrusion-set--68ba94ab-78b8-43e7-83e2-aed3466882c6"
+        },
+        "G0006": {
+            "intrusion-set": "intrusion-set--6a2e693f-24e5-451a-9f88-b36a108e5662"
+        },
+        "G0101": {
+            "intrusion-set": "intrusion-set--6b1b551c-d770-4f95-8cfc-3cd253c4c04e"
+        },
+        "G0079": {
+            "intrusion-set": "intrusion-set--6b9ebeb5-20bf-48b0-afb7-988d769a2f01"
+        },
+        "G0142": {
+            "intrusion-set": "intrusion-set--6eded342-33e5-4451-b6b2-e1c62863129f"
+        },
+        "G0098": {
+            "intrusion-set": "intrusion-set--6fe8a2a1-a1b0-4af8-953d-4babd329f8f8"
+        },
+        "G0065": {
+            "intrusion-set": "intrusion-set--7113eaa5-ba79-4fb3-b68a-398ee9cd698e"
+        },
+        "G1019": {
+            "intrusion-set": "intrusion-set--7251b44b-6072-476c-b8d9-a6e32c355b28"
+        },
+        "G0043": {
+            "intrusion-set": "intrusion-set--7331c66a-5601-4d3f-acf6-ad9e3035eb40"
+        },
+        "G0108": {
+            "intrusion-set": "intrusion-set--73a80fab-2aa3-48e0-a4d0-3a4828200aee"
+        },
+        "G1035": {
+            "intrusion-set": "intrusion-set--75a07184-a7e5-4222-95a1-a04dbc96a29c"
+        },
+        "G0083": {
+            "intrusion-set": "intrusion-set--76565741-3452-4069-ab08-80c0ea95bbeb"
+        },
+        "G0074": {
+            "intrusion-set": "intrusion-set--76d59913-1d24-4992-a8ac-05a3eb093f71"
+        },
+        "G0086": {
+            "intrusion-set": "intrusion-set--7a0d4c09-dfe7-4fa2-965a-1a0e42fedd70"
+        },
+        "G0010": {
+            "intrusion-set": "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6"
+        },
+        "G1053": {
+            "intrusion-set": "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97"
+        },
+        "G0033": {
+            "intrusion-set": "intrusion-set--7ecc3b4f-5cdb-457e-b55a-df376b359446"
+        },
+        "G0092": {
+            "intrusion-set": "intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d"
+        },
+        "G1002": {
+            "intrusion-set": "intrusion-set--7f848c02-4d1e-4808-a4ae-4670681370a9"
+        },
+        "G0105": {
+            "intrusion-set": "intrusion-set--813636db-3939-4a45-bea9-6113e970c029"
+        },
+        "G1039": {
+            "intrusion-set": "intrusion-set--82323c70-4186-4b61-94f5-b227c3b28e89"
+        },
+        "G1028": {
+            "intrusion-set": "intrusion-set--8332952e-b86b-486b-acc3-1c2a85d39394"
+        },
+        "G0053": {
+            "intrusion-set": "intrusion-set--85403903-15e0-4f9f-9be4-a259ecad4022"
+        },
+        "G0103": {
+            "intrusion-set": "intrusion-set--88489675-d216-4884-a98f-49a89fcc1643"
+        },
+        "G0030": {
+            "intrusion-set": "intrusion-set--88b7dbc2-32d3-4e31-af2f-3fc24e1582d7"
+        },
+        "G0038": {
+            "intrusion-set": "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8"
+        },
+        "G0016": {
+            "intrusion-set": "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542"
+        },
+        "G0070": {
+            "intrusion-set": "intrusion-set--8a831aaa-f3e0-47a3-bed8-a9ced744dd12"
+        },
+        "G1021": {
+            "intrusion-set": "intrusion-set--8b1e16f6-e7c8-4b7a-a5df-f81232c13e2f"
+        },
+        "G0114": {
+            "intrusion-set": "intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c"
+        },
+        "G1054": {
+            "intrusion-set": "intrusion-set--8cf6e33b-b6ef-4a1f-a77c-0ecdde93161f"
+        },
+        "G0003": {
+            "intrusion-set": "intrusion-set--8f5e8dc7-739d-4f5e-a8a1-a66e004d7063"
+        },
+        "G0122": {
+            "intrusion-set": "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384"
+        },
+        "G1051": {
+            "intrusion-set": "intrusion-set--918da025-04bd-48af-b6c4-f3e4d1b915eb"
+        },
+        "G0058": {
+            "intrusion-set": "intrusion-set--92d5b3fd-3b39-438e-af68-770e447beada"
+        },
+        "G0060": {
+            "intrusion-set": "intrusion-set--93f52415-0fe4-4d3d-896c-fc9b8e88ab90"
+        },
+        "G0127": {
+            "intrusion-set": "intrusion-set--94873029-f950-4268-9cfd-5032e15cb182"
+        },
+        "G0088": {
+            "intrusion-set": "intrusion-set--9538b1a4-4120-4e2d-bf59-3b11fcab05a4"
+        },
+        "G0042": {
+            "intrusion-set": "intrusion-set--9559ecaf-2e75-48a7-aee8-9974020bc772"
+        },
+        "G0020": {
+            "intrusion-set": "intrusion-set--96e239be-ad99-49eb-b127-3007b8c1bec9"
+        },
+        "G0135": {
+            "intrusion-set": "intrusion-set--9735c036-8ebe-47e9-9c77-b0ae656dab93"
+        },
+        "G0141": {
+            "intrusion-set": "intrusion-set--99910207-1741-4da1-9b5d-537410186b51"
+        },
+        "G1033": {
+            "intrusion-set": "intrusion-set--9b36c218-4d80-4ec6-a68d-cc2886bbe410"
+        },
+        "G0012": {
+            "intrusion-set": "intrusion-set--9e729a7e-0dd6-4097-95bf-db8d64911383"
+        },
+        "G0001": {
+            "intrusion-set": "intrusion-set--a0cb9370-e39b-44d5-9f50-ef78e412b973"
+        },
+        "G1038": {
+            "intrusion-set": "intrusion-set--a5cfbc79-316c-42f2-915d-6e8fef4085f8"
+        },
+        "G0009": {
+            "intrusion-set": "intrusion-set--a653431d-6a5e-4600-8ad3-609b5af57064"
+        },
+        "G1003": {
+            "intrusion-set": "intrusion-set--a7f57cc1-4540-4429-823f-f4e56b8473c9"
+        },
+        "G0140": {
+            "intrusion-set": "intrusion-set--abc5a1d4-f0dc-49d1-88a1-4a80e478bb03"
+        },
+        "G0031": {
+            "intrusion-set": "intrusion-set--ae41895a-243f-4a65-b99b-d85022326c31"
+        },
+        "G0112": {
+            "intrusion-set": "intrusion-set--afec6dc3-a18e-4b62-b1a4-5510e1a498d1"
+        },
+        "G0123": {
+            "intrusion-set": "intrusion-set--b2e34388-6938-4c59-a702-80dc219e15e3"
+        },
+        "G1022": {
+            "intrusion-set": "intrusion-set--b516b235-fc7d-4635-aca5-3d33312339c3"
+        },
+        "G0107": {
+            "intrusion-set": "intrusion-set--b74f909f-8e52-4b69-b770-162bf59a1b4e"
+        },
+        "G1014": {
+            "intrusion-set": "intrusion-set--b7f627e2-0817-4cd5-8d50-e75f8aa85cc6"
+        },
+        "G1030": {
+            "intrusion-set": "intrusion-set--b8137919-38cb-4db0-90f3-437be885faba"
+        },
+        "G0132": {
+            "intrusion-set": "intrusion-set--bb82e0b0-6e9c-439f-970a-4c917a74c5f2"
+        },
+        "G1050": {
+            "intrusion-set": "intrusion-set--be8847e0-9512-45db-895e-f871ab6d3820"
+        },
+        "G0007": {
+            "intrusion-set": "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c"
+        },
+        "G1026": {
+            "intrusion-set": "intrusion-set--bf668120-e9a6-4017-a014-bfc0f5232656"
+        },
+        "G1013": {
+            "intrusion-set": "intrusion-set--bfc5ddb3-4dfb-4278-8928-020e1b3feddd"
+        },
+        "G1044": {
+            "intrusion-set": "intrusion-set--c0291346-defe-48d7-9542-9e074ba1bdfb"
+        },
+        "G1023": {
+            "intrusion-set": "intrusion-set--c1aab4c9-4c34-4f4f-8541-d529e46a07f9"
+        },
+        "G0117": {
+            "intrusion-set": "intrusion-set--c21dd6f1-1364-4a70-a1f7-783080ec34ee"
+        },
+        "G0048": {
+            "intrusion-set": "intrusion-set--c416b28c-103b-4df1-909e-78089a7e0e5f"
+        },
+        "G0005": {
+            "intrusion-set": "intrusion-set--c47f937f-1022-4f42-8525-e7a4779a14cb"
+        },
+        "G0099": {
+            "intrusion-set": "intrusion-set--c4d50cdf-87ce-407d-86d8-862883485842"
+        },
+        "G0029": {
+            "intrusion-set": "intrusion-set--c5574ca0-d5a4-490a-b207-e4658e5fd1d7"
+        },
+        "G0044": {
+            "intrusion-set": "intrusion-set--c5947e1c-1cbc-434c-94b8-27c7e3be0fff"
+        },
+        "G0131": {
+            "intrusion-set": "intrusion-set--c5b81590-6814-4d2a-8baa-15c4b6c7f960"
+        },
+        "G0115": {
+            "intrusion-set": "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133"
+        },
+        "G0032": {
+            "intrusion-set": "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a"
+        },
+        "G1032": {
+            "intrusion-set": "intrusion-set--cb41e991-65f4-4668-a65f-f4200545b5a1"
+        },
+        "G1006": {
+            "intrusion-set": "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034"
+        },
+        "G0085": {
+            "intrusion-set": "intrusion-set--d0b3393b-3bec-4ba3-bda9-199d30db47b6"
+        },
+        "G0091": {
+            "intrusion-set": "intrusion-set--d13c8a7f-740b-4efa-a232-de7d6bb05321"
+        },
+        "G0054": {
+            "intrusion-set": "intrusion-set--d1acfbb3-647b-4723-9154-800ec119006e"
+        },
+        "G0028": {
+            "intrusion-set": "intrusion-set--d519164e-f5fa-4b8c-a1fb-cf0172ad0983"
+        },
+        "G0076": {
+            "intrusion-set": "intrusion-set--d69e568e-9ac8-4c08-b32c-d93b43ba9172"
+        },
+        "G0023": {
+            "intrusion-set": "intrusion-set--d6e88e18-81e8-4709-82d8-973095da1e70"
+        },
+        "G1004": {
+            "intrusion-set": "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7"
+        },
+        "G0063": {
+            "intrusion-set": "intrusion-set--da49b9f1-ca99-443f-9728-0a074db66850"
+        },
+        "G0118": {
+            "intrusion-set": "intrusion-set--dc5e2999-ca1a-47d4-8d12-a6984b138a1b"
+        },
+        "G0080": {
+            "intrusion-set": "intrusion-set--dc6fe6ee-04c2-49be-ba3d-f38d2463c02a"
+        },
+        "G0052": {
+            "intrusion-set": "intrusion-set--dcd81c6e-ebf7-4a16-93e0-9a97fa49c88a"
+        },
+        "G0102": {
+            "intrusion-set": "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7"
+        },
+        "G0021": {
+            "intrusion-set": "intrusion-set--df71bb3b-813c-45eb-a8bc-f2a419837411"
+        },
+        "G1047": {
+            "intrusion-set": "intrusion-set--e1fc262c-dad2-4b82-abda-5f08dd134971"
+        },
+        "G0134": {
+            "intrusion-set": "intrusion-set--e44e0985-bc65-4a8f-b578-211c858128e3"
+        },
+        "G0136": {
+            "intrusion-set": "intrusion-set--e5603ea8-4c36-40e7-b7af-a077d24fedc1"
+        },
+        "G1036": {
+            "intrusion-set": "intrusion-set--e6db1e55-b199-4b6b-8633-989345ee45e0"
+        },
+        "G0100": {
+            "intrusion-set": "intrusion-set--ead23196-d7b6-4ce6-a124-4ab4b67d81bd"
+        },
+        "G0072": {
+            "intrusion-set": "intrusion-set--ebb73863-fa44-4617-b4cb-b9ed3414eb87"
+        },
+        "G1055": {
+            "intrusion-set": "intrusion-set--ebd7ce77-c9ba-4fba-bb28-58296ac66559"
+        },
+        "G1040": {
+            "intrusion-set": "intrusion-set--ecbf507f-6786-4121-a4cc-0fd6a8d3a29d"
+        },
+        "G0056": {
+            "intrusion-set": "intrusion-set--efed95ba-d7e8-47ff-8c53-99c42426ee7c"
+        },
+        "G0013": {
+            "intrusion-set": "intrusion-set--f047ee18-7985-4946-8bfb-4ed754d3a0dd"
+        },
+        "G1001": {
+            "intrusion-set": "intrusion-set--f29b7c5e-2439-42ad-a86f-9f8984fafae3"
+        },
+        "G0017": {
+            "intrusion-set": "intrusion-set--f3bdec95-3d62-42d9-a840-29630f6cdc1a"
+        },
+        "G1034": {
+            "intrusion-set": "intrusion-set--f3be6240-f68e-47e1-90d2-ad8f3b3bb8a6"
+        },
+        "G0075": {
+            "intrusion-set": "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142"
+        },
+        "G0090": {
+            "intrusion-set": "intrusion-set--f8cb7b36-62ef-4488-8a6d-a7033e3271c1"
+        },
+        "G0068": {
+            "intrusion-set": "intrusion-set--f9c06633-dcff-48a1-8588-759e7cec5694"
+        },
+        "G0059": {
+            "intrusion-set": "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13"
+        },
+        "G0130": {
+            "intrusion-set": "intrusion-set--fa19de15-6169-428d-9cd6-3ca3d56075b7"
+        },
+        "G0027": {
+            "intrusion-set": "intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c"
+        },
+        "G0064": {
+            "intrusion-set": "intrusion-set--fbd29c89-18ba-4c2d-b792-51c0adee049f"
+        },
+        "G0051": {
+            "intrusion-set": "intrusion-set--fbe9387f-34e6-4828-ac28-3080020c597b"
+        },
+        "G0061": {
+            "intrusion-set": "intrusion-set--fd19bd82-1b14-49a1-a176-6cdc46b8a826"
+        },
+        "G1016": {
+            "intrusion-set": "intrusion-set--fd66436e-4d33-450e-ac4c-f7810f1c85f4"
+        },
+        "G0073": {
+            "intrusion-set": "intrusion-set--fe8796a4-2a02-41a0-9d27-7aa1e995feb6"
+        },
+        "G0011": {
+            "intrusion-set": "intrusion-set--fe98767f-9df8-42b9-83c9-004b1dec8647"
+        },
+        "G0133": {
+            "intrusion-set": "intrusion-set--fed4f0a2-4347-4530-b0f5-6dfd49b29172"
         },
         "S0061": {
             "malware": "malware--007b44b6-e4c5-480b-b5b9-56f2081b1b7b"
@@ -14695,6 +15532,84 @@
         "S0029": {
             "tool": "tool--ff6caf67-ea1f-4895-b80e-4bb0fc31c6db"
         },
+        "S9041": {
+            "malware": "malware--fe5b2f0f-8fdc-459d-85b7-dd45c0217a0c"
+        },
+        "S9043": {
+            "malware": "malware--7f211b2e-c008-4cac-9ea8-29bd7edd50a4"
+        },
+        "S9042": {
+            "malware": "malware--5b30f717-1d7b-4e91-a97d-be361d00aa5e"
+        },
+        "G1056": {
+            "intrusion-set": "intrusion-set--20f26558-e05d-46cf-8847-c2b5a83ee779"
+        },
+        "G1057": {
+            "intrusion-set": "intrusion-set--5e30362d-935b-4b1c-8bf2-96c7b7b7e299"
+        },
+        "S9044": {
+            "malware": "malware--f5a56c26-e192-489d-a77e-a8b38fd70eee"
+        },
+        "S9062": {
+            "malware": "malware--8c8b765a-fba0-4551-ae83-b12e2a8b8937"
+        },
+        "S9052": {
+            "malware": "malware--363bc9c0-6e9b-4815-a072-1a92d0ad7502"
+        },
+        "S9053": {
+            "malware": "malware--7eaf437c-cde7-475b-87dd-d8573ca5406b"
+        },
+        "S9064": {
+            "malware": "malware--e60b857a-afe6-4f3a-b308-664d51768610"
+        },
+        "S9059": {
+            "malware": "malware--1cf09c8f-32e1-404c-bb1e-4ac9ee7c5191"
+        },
+        "S9061": {
+            "malware": "malware--0bbfc4cf-818d-4ef0-97e0-15b423c85b08"
+        },
+        "S9057": {
+            "malware": "malware--b7c4047f-d56b-43b7-a0c8-65088a70d0cc"
+        },
+        "S9063": {
+            "malware": "malware--8460166d-ba74-405b-9944-c6f0365bc085"
+        },
+        "S9060": {
+            "malware": "malware--8b325e28-6ea1-4094-929b-966d5db4ee4c"
+        },
+        "S9058": {
+            "malware": "malware--53450019-1b2f-4912-bb3a-004bb1d7f177"
+        },
+        "S9065": {
+            "malware": "malware--e6de8db2-092a-476c-a683-ad6e042a3265"
+        },
+        "S9066": {
+            "malware": "malware--fa6cfe4c-e83b-4e19-b687-bd26e2b656e5"
+        },
+        "S9067": {
+            "malware": "malware--86adfd9a-6092-4714-9c5a-a05c5e3f63b5"
+        },
+        "C0064": {
+            "campaign": "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4"
+        },
+        "G1058": {
+            "intrusion-set": "intrusion-set--973abd91-322f-4756-94b6-67381c4089b3"
+        },
+        "S9051": {
+            "malware": "malware--73526d60-8813-4895-88ac-915c68dfe8dd"
+        },
+        "G1059": {
+            "intrusion-set": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f"
+        },
+        "S9045": {
+            "malware": "malware--ab183324-4634-45bc-98af-9458bb94bcef"
+        },
+        "S9050": {
+            "malware": "malware--947119be-4875-49aa-8247-776c34233063"
+        },
+        "S9046": {
+            "malware": "malware--bcd0f2cd-0b21-4109-8310-8a90be320514"
+        },
         "T1055.011": {
             "attack-pattern": "attack-pattern--0042a9f5-f053-4769-b3ef-9ad018dfa298"
         },
@@ -16597,740 +17512,41 @@
         "T1574.012": {
             "attack-pattern": "attack-pattern--ffeb0780-356e-4261-b036-cfb6bd234335"
         },
-        "G0119": {
-            "intrusion-set": "intrusion-set--01e28736-2ffc-455b-9880-ed4d1407ae07"
+        "T1696": {
+            "attack-pattern": "attack-pattern--c5e8ef5d-e9b4-46b2-9dd8-afbb1c42090f"
         },
-        "C0027": {
-            "campaign": "campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa"
+        "T1697": {
+            "attack-pattern": "attack-pattern--6c427a0d-e0df-41f8-b522-e59eaab44c47"
         },
-        "G1014": {
-            "intrusion-set": "intrusion-set--b7f627e2-0817-4cd5-8d50-e75f8aa85cc6"
+        "T1698": {
+            "attack-pattern": "attack-pattern--2e45d340-f00b-4bd6-b5c9-c2ef54b8894c"
         },
-        "G1051": {
-            "intrusion-set": "intrusion-set--918da025-04bd-48af-b6c4-f3e4d1b915eb"
+        "T1699": {
+            "attack-pattern": "attack-pattern--d7e9cba9-3b43-4208-8e90-fdb18bff4a6a"
         },
-        "C0014": {
-            "campaign": "campaign--b03d5112-e23a-4ac8-add0-be7502d24eff"
+        "T1608.007": {
+            "attack-pattern": "attack-pattern--4484fb29-439d-4396-bbc3-4a7976710c1c"
         },
-        "G0102": {
-            "intrusion-set": "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7"
+        "T1696.001": {
+            "attack-pattern": "attack-pattern--d35b46b5-9be7-4a74-810b-2eabdd167fea"
         },
-        "G0066": {
-            "intrusion-set": "intrusion-set--03506554-5f37-4f8f-9ce4-0e9f01a1b484"
+        "T1696.002": {
+            "attack-pattern": "attack-pattern--d52e7766-3e2e-4500-8730-0bd1bb8f7eaf"
         },
-        "G0101": {
-            "intrusion-set": "intrusion-set--6b1b551c-d770-4f95-8cfc-3cd253c4c04e"
+        "T1685.007": {
+            "attack-pattern": "attack-pattern--6aa4bc38-0713-4d40-ad0b-949d912da852"
         },
-        "G0046": {
-            "intrusion-set": "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc"
+        "T1700": {
+            "attack-pattern": "attack-pattern--c0a6e9ec-9ef1-46b6-8a71-cc73863e8985"
         },
-        "G1048": {
-            "intrusion-set": "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630"
+        "C0009": {
+            "campaign": "campaign--65281d3e-b03c-46b8-8cd8-716363ac3cb2"
         },
-        "G1047": {
-            "intrusion-set": "intrusion-set--e1fc262c-dad2-4b82-abda-5f08dd134971"
+        "C0020": {
+            "campaign": "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a"
         },
-        "C0040": {
-            "campaign": "campaign--add4d9de-1256-4166-83b8-57087288dced"
-        },
-        "G0090": {
-            "intrusion-set": "intrusion-set--f8cb7b36-62ef-4488-8a6d-a7033e3271c1"
-        },
-        "G1033": {
-            "intrusion-set": "intrusion-set--9b36c218-4d80-4ec6-a68d-cc2886bbe410"
-        },
-        "C0007": {
-            "campaign": "campaign--8d2bc130-89fe-466e-a4f9-6bce6129c2b8"
-        },
-        "C0046": {
-            "campaign": "campaign--a543ef15-91ea-4aa9-9c10-267d56e1ee82"
-        },
-        "G0035": {
-            "intrusion-set": "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1"
-        },
-        "G0099": {
-            "intrusion-set": "intrusion-set--c4d50cdf-87ce-407d-86d8-862883485842"
-        },
-        "G0049": {
-            "intrusion-set": "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d"
-        },
-        "G0020": {
-            "intrusion-set": "intrusion-set--96e239be-ad99-49eb-b127-3007b8c1bec9"
-        },
-        "C0063": {
-            "campaign": "campaign--a6aba167-5ada-4812-9da1-912c0e73335d"
-        },
-        "G0117": {
-            "intrusion-set": "intrusion-set--c21dd6f1-1364-4a70-a1f7-783080ec34ee"
-        },
-        "C0024": {
-            "campaign": "campaign--808d6b30-df4e-4341-8248-724da4bac650"
-        },
-        "G0032": {
-            "intrusion-set": "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a"
-        },
-        "G0143": {
-            "intrusion-set": "intrusion-set--64b52e7d-b2c4-4a02-9372-08a463f5dc11"
-        },
-        "G1034": {
-            "intrusion-set": "intrusion-set--f3be6240-f68e-47e1-90d2-ad8f3b3bb8a6"
-        },
-        "G0139": {
-            "intrusion-set": "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca"
-        },
-        "C0010": {
-            "campaign": "campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81"
-        },
-        "G0092": {
-            "intrusion-set": "intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d"
-        },
-        "G0100": {
-            "intrusion-set": "intrusion-set--ead23196-d7b6-4ce6-a124-4ab4b67d81bd"
-        },
-        "G0018": {
-            "intrusion-set": "intrusion-set--16ade1aa-0ea1-4bb7-88cc-9079df2ae756"
-        },
-        "G0098": {
-            "intrusion-set": "intrusion-set--6fe8a2a1-a1b0-4af8-953d-4babd329f8f8"
-        },
-        "G1044": {
-            "intrusion-set": "intrusion-set--c0291346-defe-48d7-9542-9e074ba1bdfb"
-        },
-        "G1026": {
-            "intrusion-set": "intrusion-set--bf668120-e9a6-4017-a014-bfc0f5232656"
-        },
-        "G1006": {
-            "intrusion-set": "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034"
-        },
-        "G0094": {
-            "intrusion-set": "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f"
-        },
-        "C0012": {
-            "campaign": "campaign--93c23946-49af-41f4-ac03-40f9ffc7419b"
-        },
-        "C0044": {
-            "campaign": "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da"
-        },
-        "G1040": {
-            "intrusion-set": "intrusion-set--ecbf507f-6786-4121-a4cc-0fd6a8d3a29d"
-        },
-        "G0034": {
-            "intrusion-set": "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192"
-        },
-        "G0118": {
-            "intrusion-set": "intrusion-set--dc5e2999-ca1a-47d4-8d12-a6984b138a1b"
-        },
-        "G1037": {
-            "intrusion-set": "intrusion-set--13ef3485-70d2-4567-b934-0e83c1eafcf1"
-        },
-        "G0010": {
-            "intrusion-set": "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6"
-        },
-        "G0039": {
-            "intrusion-set": "intrusion-set--5cbe0d3b-6fb1-471f-b591-4b192915116d"
-        },
-        "G1003": {
-            "intrusion-set": "intrusion-set--a7f57cc1-4540-4429-823f-f4e56b8473c9"
-        },
-        "C0004": {
-            "campaign": "campaign--f9cc545e-b0ef-4b92-8884-a3a4427609f6"
-        },
-        "G0037": {
-            "intrusion-set": "intrusion-set--2a7914cf-dff3-428d-ab0f-1014d1c28aeb"
-        },
-        "G0091": {
-            "intrusion-set": "intrusion-set--d13c8a7f-740b-4efa-a232-de7d6bb05321"
-        },
-        "G0040": {
-            "intrusion-set": "intrusion-set--17862c7d-9e60-48a0-b48e-da4dc4c3f6b0"
-        },
-        "G0007": {
-            "intrusion-set": "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c"
-        },
-        "G1007": {
-            "intrusion-set": "intrusion-set--64d5f96a-f121-4d19-89f6-6709f5c49faa"
-        },
-        "G1021": {
-            "intrusion-set": "intrusion-set--8b1e16f6-e7c8-4b7a-a5df-f81232c13e2f"
-        },
-        "G1001": {
-            "intrusion-set": "intrusion-set--f29b7c5e-2439-42ad-a86f-9f8984fafae3"
-        },
-        "C0059": {
-            "campaign": "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570"
-        },
-        "G0012": {
-            "intrusion-set": "intrusion-set--9e729a7e-0dd6-4097-95bf-db8d64911383"
-        },
-        "G0004": {
-            "intrusion-set": "intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c"
-        },
-        "G0072": {
-            "intrusion-set": "intrusion-set--ebb73863-fa44-4617-b4cb-b9ed3414eb87"
-        },
-        "G1017": {
-            "intrusion-set": "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2"
-        },
-        "G0077": {
-            "intrusion-set": "intrusion-set--32bca8ff-d900-4877-aa65-d70baa041b74"
-        },
-        "G0059": {
-            "intrusion-set": "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13"
-        },
-        "G0016": {
-            "intrusion-set": "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542"
-        },
-        "G1011": {
-            "intrusion-set": "intrusion-set--129f2f77-1ab2-4c35-bd5e-21260cee92af"
-        },
-        "C0006": {
-            "campaign": "campaign--4553292d-12c6-4a93-934d-12160370d4e0"
-        },
-        "C0025": {
-            "campaign": "campaign--aa73efef-1418-4dbe-b43c-87a498e97234"
-        },
-        "G0080": {
-            "intrusion-set": "intrusion-set--dc6fe6ee-04c2-49be-ba3d-f38d2463c02a"
-        },
-        "G0138": {
-            "intrusion-set": "intrusion-set--39d6890e-7f23-4474-b8ef-e7b0343c5fc8"
-        },
-        "G0125": {
-            "intrusion-set": "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87"
-        },
-        "G0087": {
-            "intrusion-set": "intrusion-set--44e43fad-ffcb-4210-abcf-eaaed9735f80"
-        },
-        "G0069": {
-            "intrusion-set": "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2"
-        },
-        "G0082": {
-            "intrusion-set": "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340"
-        },
-        "G0134": {
-            "intrusion-set": "intrusion-set--e44e0985-bc65-4a8f-b578-211c858128e3"
-        },
-        "G0050": {
-            "intrusion-set": "intrusion-set--247cb30b-955f-42eb-97a5-a89fef69341e"
-        },
-        "G0060": {
-            "intrusion-set": "intrusion-set--93f52415-0fe4-4d3d-896c-fc9b8e88ab90"
-        },
-        "G1005": {
-            "intrusion-set": "intrusion-set--5f3d0238-d058-44a9-8812-3dd1b6741a8c"
-        },
-        "G1023": {
-            "intrusion-set": "intrusion-set--c1aab4c9-4c34-4f4f-8541-d529e46a07f9"
-        },
-        "G0135": {
-            "intrusion-set": "intrusion-set--9735c036-8ebe-47e9-9c77-b0ae656dab93"
-        },
-        "G0065": {
-            "intrusion-set": "intrusion-set--7113eaa5-ba79-4fb3-b68a-398ee9cd698e"
-        },
-        "G1046": {
-            "intrusion-set": "intrusion-set--319fd652-edde-46b2-9987-3519493989f5"
-        },
-        "G0130": {
-            "intrusion-set": "intrusion-set--fa19de15-6169-428d-9cd6-3ca3d56075b7"
-        },
-        "C0062": {
-            "campaign": "campaign--590cd5b0-2421-4158-84a2-db13b5db02a3"
-        },
-        "G1024": {
-            "intrusion-set": "intrusion-set--46bb06cb-f2d9-4b37-8c92-a27e224ad90d"
-        },
-        "G0129": {
-            "intrusion-set": "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4"
-        },
-        "G1004": {
-            "intrusion-set": "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7"
-        },
-        "C0047": {
-            "campaign": "campaign--276671b5-5425-48db-ad65-c8c2564a969b"
-        },
-        "G0114": {
-            "intrusion-set": "intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c"
-        },
-        "C0060": {
-            "campaign": "campaign--8a7c55ea-f363-4a03-b4c5-fa3fdb132d8f"
-        },
-        "G1018": {
-            "intrusion-set": "intrusion-set--467271fd-47c0-4e90-a3f9-d84f5cf790d0"
-        },
-        "G1022": {
-            "intrusion-set": "intrusion-set--b516b235-fc7d-4635-aca5-3d33312339c3"
-        },
-        "G1002": {
-            "intrusion-set": "intrusion-set--7f848c02-4d1e-4808-a4ae-4670681370a9"
-        },
-        "G0048": {
-            "intrusion-set": "intrusion-set--c416b28c-103b-4df1-909e-78089a7e0e5f"
-        },
-        "G0045": {
-            "intrusion-set": "intrusion-set--222fbd21-fc4f-4b7e-9f85-0e6e3a76c33f"
-        },
-        "G0116": {
-            "intrusion-set": "intrusion-set--28f04ed3-8e91-4805-b1f6-869020517871"
-        },
-        "G1053": {
-            "intrusion-set": "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97"
-        },
-        "G0081": {
-            "intrusion-set": "intrusion-set--56319646-eb6e-41fc-ae53-aadfa7adb924"
-        },
-        "G1020": {
-            "intrusion-set": "intrusion-set--0d4ac089-ced4-4cc4-a989-174d08e6d030"
-        },
-        "C0028": {
-            "campaign": "campaign--46421788-b6e1-4256-b351-f8beffd1afba"
-        },
-        "C0018": {
-            "campaign": "campaign--519ee082-8ab6-439b-988f-a8a3f02c8d30"
-        },
-        "G0073": {
-            "intrusion-set": "intrusion-set--fe8796a4-2a02-41a0-9d27-7aa1e995feb6"
-        },
-        "G1009": {
-            "intrusion-set": "intrusion-set--4c4a7846-45d5-4761-8eea-725fa989914c"
-        },
-        "C0016": {
-            "campaign": "campaign--4603cf2f-06d0-4970-9c5d-5071b08c817f"
-        },
-        "C0022": {
-            "campaign": "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b"
-        },
-        "G0014": {
-            "intrusion-set": "intrusion-set--23b6a0f5-fa95-46f9-a6f3-4549c5e45ec8"
-        },
-        "C0053": {
-            "campaign": "campaign--f494272a-c110-4574-be90-42c4957f7ae7"
-        },
-        "G0021": {
-            "intrusion-set": "intrusion-set--df71bb3b-813c-45eb-a8bc-f2a419837411"
-        },
-        "G0038": {
-            "intrusion-set": "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8"
-        },
-        "G1054": {
-            "intrusion-set": "intrusion-set--8cf6e33b-b6ef-4a1f-a77c-0ecdde93161f"
-        },
-        "G0105": {
-            "intrusion-set": "intrusion-set--813636db-3939-4a45-bea9-6113e970c029"
-        },
-        "C0055": {
-            "campaign": "campaign--e7511089-1076-4a3b-984d-1a0a8afe31e9"
-        },
-        "G0067": {
-            "intrusion-set": "intrusion-set--4a2ce82e-1a74-468a-a6fb-bbead541383c"
-        },
-        "G1055": {
-            "intrusion-set": "intrusion-set--ebd7ce77-c9ba-4fba-bb28-58296ac66559"
-        },
-        "G0028": {
-            "intrusion-set": "intrusion-set--d519164e-f5fa-4b8c-a1fb-cf0172ad0983"
-        },
-        "G0096": {
-            "intrusion-set": "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7"
-        },
-        "G1032": {
-            "intrusion-set": "intrusion-set--cb41e991-65f4-4668-a65f-f4200545b5a1"
-        },
-        "G1016": {
-            "intrusion-set": "intrusion-set--fd66436e-4d33-450e-ac4c-f7810f1c85f4"
-        },
-        "G0043": {
-            "intrusion-set": "intrusion-set--7331c66a-5601-4d3f-acf6-ad9e3035eb40"
-        },
-        "G0068": {
-            "intrusion-set": "intrusion-set--f9c06633-dcff-48a1-8588-759e7cec5694"
-        },
-        "G0093": {
-            "intrusion-set": "intrusion-set--06a11b7e-2a36-47fe-8d3e-82c265df3258"
-        },
-        "G0051": {
-            "intrusion-set": "intrusion-set--fbe9387f-34e6-4828-ac28-3080020c597b"
-        },
-        "C0015": {
-            "campaign": "campaign--78068e68-4124-4243-b6f4-76e4e5be8a06"
-        },
-        "G0044": {
-            "intrusion-set": "intrusion-set--c5947e1c-1cbc-434c-94b8-27c7e3be0fff"
-        },
-        "G0061": {
-            "intrusion-set": "intrusion-set--fd19bd82-1b14-49a1-a176-6cdc46b8a826"
-        },
-        "G0106": {
-            "intrusion-set": "intrusion-set--44102191-3a31-45f8-acbe-34bdb441d5ad"
-        },
-        "C0061": {
-            "campaign": "campaign--75ea699b-bff5-4541-b9b7-df4996c9db3c"
-        },
-        "G1042": {
-            "intrusion-set": "intrusion-set--2c40f629-6cf9-4f75-af32-9a98caec24ae"
-        },
-        "G1031": {
-            "intrusion-set": "intrusion-set--674582ec-51c4-42ce-b409-797239e37a2a"
-        },
-        "G1015": {
-            "intrusion-set": "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b"
-        },
-        "G1012": {
-            "intrusion-set": "intrusion-set--3ea7add5-5b8f-45d8-b1f1-905d2729d62a"
-        },
-        "G0124": {
-            "intrusion-set": "intrusion-set--4e868dad-682d-4897-b8df-2dc98f46c68a"
-        },
-        "G0108": {
-            "intrusion-set": "intrusion-set--73a80fab-2aa3-48e0-a4d0-3a4828200aee"
-        },
-        "C0056": {
-            "campaign": "campaign--35879bf3-0a21-4cc1-9e42-6de917a22501"
-        },
-        "G1039": {
-            "intrusion-set": "intrusion-set--82323c70-4186-4b61-94f5-b227c3b28e89"
-        },
-        "G0132": {
-            "intrusion-set": "intrusion-set--bb82e0b0-6e9c-439f-970a-4c917a74c5f2"
-        },
-        "G0085": {
-            "intrusion-set": "intrusion-set--d0b3393b-3bec-4ba3-bda9-199d30db47b6"
-        },
-        "G1052": {
-            "intrusion-set": "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859"
-        },
-        "C0039": {
-            "campaign": "campaign--af0ec65a-caa9-40ef-b1c7-21b71fbf3a10"
-        },
-        "G0078": {
-            "intrusion-set": "intrusion-set--1f21da59-6a13-455b-afd0-d58d0a5a7d27"
-        },
-        "C0021": {
-            "campaign": "campaign--712e38c3-a656-426a-9b3b-a6bfb63294c6"
-        },
-        "C0001": {
-            "campaign": "campaign--26d9ebae-de59-427f-ae9a-349456bae4b1"
-        },
-        "G0074": {
-            "intrusion-set": "intrusion-set--76d59913-1d24-4992-a8ac-05a3eb093f71"
-        },
-        "G0121": {
-            "intrusion-set": "intrusion-set--3fc023b2-c5cc-481d-9c3e-70141ae1a87e"
-        },
-        "C0042": {
-            "campaign": "campaign--a1f5df89-ec82-45ef-b229-4ca6a407dc4f"
-        },
-        "G0141": {
-            "intrusion-set": "intrusion-set--99910207-1741-4da1-9b5d-537410186b51"
-        },
-        "G0126": {
-            "intrusion-set": "intrusion-set--54dfec3e-6464-4f74-9d69-b7c817b7e5a3"
-        },
-        "G0013": {
-            "intrusion-set": "intrusion-set--f047ee18-7985-4946-8bfb-4ed754d3a0dd"
-        },
-        "G0112": {
-            "intrusion-set": "intrusion-set--afec6dc3-a18e-4b62-b1a4-5510e1a498d1"
-        },
-        "G0142": {
-            "intrusion-set": "intrusion-set--6eded342-33e5-4451-b6b2-e1c62863129f"
-        },
-        "G1043": {
-            "intrusion-set": "intrusion-set--02b16bd6-ae88-417a-8a3f-02c5e166175a"
-        },
-        "G0027": {
-            "intrusion-set": "intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c"
-        },
-        "G1045": {
-            "intrusion-set": "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390"
-        },
-        "C0051": {
-            "campaign": "campaign--a010610e-22cb-437e-bfde-b78861bdca7a"
-        },
-        "G0131": {
-            "intrusion-set": "intrusion-set--c5b81590-6814-4d2a-8baa-15c4b6c7f960"
-        },
-        "G0047": {
-            "intrusion-set": "intrusion-set--2e290bfe-93b5-48ce-97d6-edcd6d32b7cf"
-        },
-        "C0002": {
-            "campaign": "campaign--ae407e32-87e0-4d92-8705-3ae25d504d8a"
-        },
-        "C0023": {
-            "campaign": "campaign--7854c1a0-f06c-4876-98a4-4bbd34751b05"
-        },
-        "G1030": {
-            "intrusion-set": "intrusion-set--b8137919-38cb-4db0-90f3-437be885faba"
-        },
-        "C0043": {
-            "campaign": "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1"
-        },
-        "G1041": {
-            "intrusion-set": "intrusion-set--56a05d27-4d47-418a-b330-781c5614f202"
-        },
-        "G0075": {
-            "intrusion-set": "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142"
-        },
-        "C0049": {
-            "campaign": "campaign--b66bc597-399c-4e4d-828a-1ed4a7f1fb15"
-        },
-        "G1036": {
-            "intrusion-set": "intrusion-set--e6db1e55-b199-4b6b-8633-989345ee45e0"
-        },
-        "G0127": {
-            "intrusion-set": "intrusion-set--94873029-f950-4268-9cfd-5032e15cb182"
-        },
-        "C0037": {
-            "campaign": "campaign--57541e3b-657e-463a-a4ab-ca08d7ea9965"
-        },
-        "C0045": {
-            "campaign": "campaign--57899965-b171-48ed-bbb4-8faffa3d836a"
-        },
-        "G0001": {
-            "intrusion-set": "intrusion-set--a0cb9370-e39b-44d5-9f50-ef78e412b973"
-        },
-        "G0070": {
-            "intrusion-set": "intrusion-set--8a831aaa-f3e0-47a3-bed8-a9ced744dd12"
-        },
-        "G0133": {
-            "intrusion-set": "intrusion-set--fed4f0a2-4347-4530-b0f5-6dfd49b29172"
-        },
-        "G0005": {
-            "intrusion-set": "intrusion-set--c47f937f-1022-4f42-8525-e7a4779a14cb"
-        },
-        "G0022": {
-            "intrusion-set": "intrusion-set--0bbdf25b-30ff-4894-a1cd-49260d0dd2d9"
-        },
-        "G0024": {
-            "intrusion-set": "intrusion-set--5ce5392a-3a6c-4e07-9df3-9b6a9159ac45"
-        },
-        "G1013": {
-            "intrusion-set": "intrusion-set--bfc5ddb3-4dfb-4278-8928-020e1b3feddd"
-        },
-        "C0048": {
-            "campaign": "campaign--455b011a-2510-49ab-a96f-2f84d6a80189"
-        },
-        "G0062": {
-            "intrusion-set": "intrusion-set--62a64fd3-aaf7-4d09-a375-d6f8bb118481"
-        },
-        "C0032": {
-            "campaign": "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca"
-        },
-        "G0128": {
-            "intrusion-set": "intrusion-set--4283ae19-69c7-4347-a35e-b56f08eb660b"
-        },
-        "G0006": {
-            "intrusion-set": "intrusion-set--6a2e693f-24e5-451a-9f88-b36a108e5662"
-        },
-        "G0019": {
-            "intrusion-set": "intrusion-set--2a158b0a-7ef8-43cb-9985-bf34d1e12050"
-        },
-        "G0031": {
-            "intrusion-set": "intrusion-set--ae41895a-243f-4a65-b99b-d85022326c31"
-        },
-        "G0054": {
-            "intrusion-set": "intrusion-set--d1acfbb3-647b-4723-9154-800ec119006e"
-        },
-        "G0103": {
-            "intrusion-set": "intrusion-set--88489675-d216-4884-a98f-49a89fcc1643"
-        },
-        "G0095": {
-            "intrusion-set": "intrusion-set--38863958-a201-4ce1-9dbe-539b0b6804e0"
-        },
-        "C0038": {
-            "campaign": "campaign--7e21077d-2589-43a7-a5f9-490061289526"
-        },
-        "C0058": {
-            "campaign": "campaign--1a0576df-df21-4775-843e-844d8a58a94b"
-        },
-        "C0017": {
-            "campaign": "campaign--ba6dfa37-f401-4140-88b0-8938f2895e61"
-        },
-        "G0053": {
-            "intrusion-set": "intrusion-set--85403903-15e0-4f9f-9be4-a259ecad4022"
-        },
-        "G1035": {
-            "intrusion-set": "intrusion-set--75a07184-a7e5-4222-95a1-a04dbc96a29c"
-        },
-        "G1008": {
-            "intrusion-set": "intrusion-set--03be849d-b5a2-4766-9dda-48976bae5710"
-        },
-        "C0005": {
-            "campaign": "campaign--4c840263-bbda-440d-a22b-674679ddebf1"
-        },
-        "G0064": {
-            "intrusion-set": "intrusion-set--fbd29c89-18ba-4c2d-b792-51c0adee049f"
-        },
-        "C0013": {
-            "campaign": "campaign--37764c78-2a99-46d1-a7ea-6454b9bf93a0"
-        },
-        "C0029": {
-            "campaign": "campaign--4fdd2487-26c1-494e-8702-ec5abe9aa1d9"
-        },
-        "G0030": {
-            "intrusion-set": "intrusion-set--88b7dbc2-32d3-4e31-af2f-3fc24e1582d7"
-        },
-        "G0115": {
-            "intrusion-set": "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133"
-        },
-        "G0123": {
-            "intrusion-set": "intrusion-set--b2e34388-6938-4c59-a702-80dc219e15e3"
-        },
-        "G0120": {
-            "intrusion-set": "intrusion-set--1f0f9a14-11aa-49aa-9174-bcd0eaa979de"
-        },
-        "G0104": {
-            "intrusion-set": "intrusion-set--5e78ae92-3ffd-4b16-bf62-e798529d73f1"
-        },
-        "G0003": {
-            "intrusion-set": "intrusion-set--8f5e8dc7-739d-4f5e-a8a1-a66e004d7063"
-        },
-        "G0088": {
-            "intrusion-set": "intrusion-set--9538b1a4-4120-4e2d-bf59-3b11fcab05a4"
-        },
-        "C0034": {
-            "campaign": "campaign--df8eb785-70f8-4300-b444-277ba849083d"
-        },
-        "G0079": {
-            "intrusion-set": "intrusion-set--6b9ebeb5-20bf-48b0-afb7-988d769a2f01"
-        },
-        "G0107": {
-            "intrusion-set": "intrusion-set--b74f909f-8e52-4b69-b770-162bf59a1b4e"
-        },
-        "C0057": {
-            "campaign": "campaign--4fd53ccc-c6b1-4e3c-abe8-a456d46d789e"
-        },
-        "G0122": {
-            "intrusion-set": "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384"
-        },
-        "C0011": {
-            "campaign": "campaign--b4e5a4a9-f3be-4631-ba8f-da6ebb067fac"
-        },
-        "G0026": {
-            "intrusion-set": "intrusion-set--38fd6a28-3353-4f2b-bb2b-459fecd5c648"
-        },
-        "G0008": {
-            "intrusion-set": "intrusion-set--55033a4d-3ffe-46b2-99b4-2c1541e9ce1c"
-        },
-        "G0071": {
-            "intrusion-set": "intrusion-set--5636b7b3-d99b-4edd-aa05-ee649c1d4ef1"
-        },
-        "C0050": {
-            "campaign": "campaign--58c4fd17-88f5-433a-8242-e9cac31f3c45"
-        },
-        "C0030": {
-            "campaign": "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf"
-        },
-        "G0009": {
-            "intrusion-set": "intrusion-set--a653431d-6a5e-4600-8ad3-609b5af57064"
-        },
-        "C0041": {
-            "campaign": "campaign--1169ff24-b35f-4d8d-8cf3-643a2834227f"
-        },
-        "C0035": {
-            "campaign": "campaign--0c259854-4044-4f6c-ac49-118d484b3e3b"
-        },
-        "G0089": {
-            "intrusion-set": "intrusion-set--6688d679-ccdb-4f12-abf6-c7545dd767a4"
-        },
-        "G0033": {
-            "intrusion-set": "intrusion-set--7ecc3b4f-5cdb-457e-b55a-df376b359446"
-        },
-        "G0140": {
-            "intrusion-set": "intrusion-set--abc5a1d4-f0dc-49d1-88a1-4a80e478bb03"
-        },
-        "G0084": {
-            "intrusion-set": "intrusion-set--2fd2be6a-d3a2-4a65-b499-05ea2693abee"
-        },
-        "G1019": {
-            "intrusion-set": "intrusion-set--7251b44b-6072-476c-b8d9-a6e32c355b28"
-        },
-        "G0052": {
-            "intrusion-set": "intrusion-set--dcd81c6e-ebf7-4a16-93e0-9a97fa49c88a"
-        },
-        "G0076": {
-            "intrusion-set": "intrusion-set--d69e568e-9ac8-4c08-b32c-d93b43ba9172"
-        },
-        "C0026": {
-            "campaign": "campaign--c89fa3ff-4773-4daf-8aec-d8f43f10116e"
-        },
-        "G0086": {
-            "intrusion-set": "intrusion-set--7a0d4c09-dfe7-4fa2-965a-1a0e42fedd70"
-        },
-        "G0056": {
-            "intrusion-set": "intrusion-set--efed95ba-d7e8-47ff-8c53-99c42426ee7c"
-        },
-        "G0036": {
-            "intrusion-set": "intrusion-set--0ea72cd5-ca30-46ba-bc04-378f701c658f"
-        },
-        "G0137": {
-            "intrusion-set": "intrusion-set--6566aac9-dad8-4332-ae73-20c23bad7f02"
-        },
-        "G0011": {
-            "intrusion-set": "intrusion-set--fe98767f-9df8-42b9-83c9-004b1dec8647"
-        },
-        "G0025": {
-            "intrusion-set": "intrusion-set--090242d7-73fc-4738-af68-20162f7a5aae"
-        },
-        "G1050": {
-            "intrusion-set": "intrusion-set--be8847e0-9512-45db-895e-f871ab6d3820"
-        },
-        "G0063": {
-            "intrusion-set": "intrusion-set--da49b9f1-ca99-443f-9728-0a074db66850"
-        },
-        "G0136": {
-            "intrusion-set": "intrusion-set--e5603ea8-4c36-40e7-b7af-a077d24fedc1"
-        },
-        "C0052": {
-            "campaign": "campaign--83e1f587-34da-44cc-b65b-a72479cb1616"
-        },
-        "G0083": {
-            "intrusion-set": "intrusion-set--76565741-3452-4069-ab08-80c0ea95bbeb"
-        },
-        "G0041": {
-            "intrusion-set": "intrusion-set--277d2f87-2ae5-4730-a3aa-50c1fdff9656"
-        },
-        "C0036": {
-            "campaign": "campaign--81e89fb4-8d07-4d8a-82f4-bf084f9d5d53"
-        },
-        "C0033": {
-            "campaign": "campaign--a82bc5ad-5f95-4c6a-9f25-aaf6f476a3c4"
-        },
-        "G1049": {
-            "intrusion-set": "intrusion-set--14225573-63b5-4e50-ba9a-5fdcaf6a7b4c"
-        },
-        "G0029": {
-            "intrusion-set": "intrusion-set--c5574ca0-d5a4-490a-b207-e4658e5fd1d7"
-        },
-        "G1038": {
-            "intrusion-set": "intrusion-set--a5cfbc79-316c-42f2-915d-6e8fef4085f8"
-        },
-        "G0023": {
-            "intrusion-set": "intrusion-set--d6e88e18-81e8-4709-82d8-973095da1e70"
-        },
-        "G0002": {
-            "intrusion-set": "intrusion-set--2e5d3a83-fe00-41a5-9b60-237efc84832f"
-        },
-        "G0055": {
-            "intrusion-set": "intrusion-set--025bdaa9-897d-4bad-afa6-013ba5734653"
-        },
-        "G0017": {
-            "intrusion-set": "intrusion-set--f3bdec95-3d62-42d9-a840-29630f6cdc1a"
-        },
-        "G0015": {
-            "intrusion-set": "intrusion-set--59140a2e-d117-4206-9b2c-2a8662bd9d46"
-        },
-        "G1028": {
-            "intrusion-set": "intrusion-set--8332952e-b86b-486b-acc3-1c2a85d39394"
-        },
-        "G0042": {
-            "intrusion-set": "intrusion-set--9559ecaf-2e75-48a7-aee8-9974020bc772"
-        },
-        "G0058": {
-            "intrusion-set": "intrusion-set--92d5b3fd-3b39-438e-af68-770e447beada"
-        },
-        "G0057": {
-            "intrusion-set": "intrusion-set--68ba94ab-78b8-43e7-83e2-aed3466882c6"
+        "C0031": {
+            "campaign": "campaign--8fda050f-470d-4401-994e-35c1a6c301de"
         },
         "M0948": {
             "course-of-action": "course-of-action--059ba11e-e3dc-49aa-84ca-88197f40d4ea"
@@ -17488,6 +17704,12 @@
         "M0806": {
             "course-of-action": "course-of-action--fce6866f-9a87-4d3e-a73c-f02d8937fe0e"
         },
+        "G1000": {
+            "intrusion-set": "intrusion-set--190242d7-73fc-4738-af68-20162f7a5aae"
+        },
+        "G1027": {
+            "intrusion-set": "intrusion-set--a07a367a-146c-45a8-a830-d3d337b9befa"
+        },
         "S1004": {
             "malware": "malware--1d8dccb3-e779-4702-aeb1-6627a22cc585"
         },
@@ -17523,6 +17745,12 @@
         },
         "S1045": {
             "malware": "malware--d3aa1058-b1b3-4c29-a3ba-9a9b90ccd93b"
+        },
+        "M1061": {
+            "course-of-action": "course-of-action--945271ef-52cd-4a2c-a4cd-09edda7ffbab"
+        },
+        "C0066": {
+            "campaign": "campaign--5cae2d7e-ce03-4a20-b7a7-32e846d26121"
         },
         "T0803": {
             "attack-pattern": "attack-pattern--008b8f56-6107-48be-aa9f-746f927dbb61"
@@ -17878,20 +18106,35 @@
         "T0889": {
             "attack-pattern": "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2"
         },
-        "C0020": {
-            "campaign": "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a"
+        "T1701.003": {
+            "attack-pattern": "attack-pattern--26659f1a-7557-4833-a42e-b6dba9104f4a"
         },
-        "G1000": {
-            "intrusion-set": "intrusion-set--190242d7-73fc-4738-af68-20162f7a5aae"
+        "T1701.006": {
+            "attack-pattern": "attack-pattern--09c897b1-2ce6-4187-8548-bda1cb18d5a2"
         },
-        "C0031": {
-            "campaign": "campaign--8fda050f-470d-4401-994e-35c1a6c301de"
+        "T1701.005": {
+            "attack-pattern": "attack-pattern--2cbed5e4-65e3-40bf-a376-82c7a23e3665"
         },
-        "C0009": {
-            "campaign": "campaign--65281d3e-b03c-46b8-8cd8-716363ac3cb2"
+        "T0869.002": {
+            "attack-pattern": "attack-pattern--4b5c5ba1-46a6-4e10-b99b-7e0892368c06"
         },
-        "G1027": {
-            "intrusion-set": "intrusion-set--a07a367a-146c-45a8-a830-d3d337b9befa"
+        "T1701": {
+            "attack-pattern": "attack-pattern--abc2529d-70c0-4971-b25f-0dce8cffb427"
+        },
+        "T1701.001": {
+            "attack-pattern": "attack-pattern--e3496d05-0826-4187-a993-80f29aa5a40a"
+        },
+        "T1701.002": {
+            "attack-pattern": "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e"
+        },
+        "T1701.004": {
+            "attack-pattern": "attack-pattern--d0225461-2610-469e-8c52-56ec12ac0c71"
+        },
+        "T0869.001": {
+            "attack-pattern": "attack-pattern--1aa2bf29-6015-4c8f-a15a-21ae0aff64de"
+        },
+        "C0054": {
+            "campaign": "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3"
         },
         "M1006": {
             "course-of-action": "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564"
@@ -17934,6 +18177,12 @@
         },
         "M1002": {
             "course-of-action": "course-of-action--ff4821f6-5afb-481b-8c0f-26c28c0d666c"
+        },
+        "G0097": {
+            "intrusion-set": "intrusion-set--049cef3b-22d5-4be6-b50c-9839c7a34fdd"
+        },
+        "G1029": {
+            "intrusion-set": "intrusion-set--1f322d74-4822-4d60-8f64-414eea8a9258"
         },
         "S0529": {
             "malware": "malware--007ebf84-4e14-44c7-a5aa-151d5de85320"
@@ -18303,6 +18552,12 @@
         },
         "S0298": {
             "tool": "tool--da21929e-40c0-443d-bdf4-6b60d15448b4"
+        },
+        "S9040": {
+            "malware": "malware--9a3315e6-667d-4b64-b789-5e01653110a5"
+        },
+        "S9048": {
+            "malware": "malware--3a647ddb-3867-4a17-a6ae-1f68f586a726"
         },
         "T1603": {
             "attack-pattern": "attack-pattern--00290ac5-551e-44aa-bbd8-c4b913488a6d"
@@ -18873,15 +19128,6 @@
         },
         "T1508": {
             "attack-pattern": "attack-pattern--fd658820-cbba-4c95-8ac9-0fac6b1099e2"
-        },
-        "C0054": {
-            "campaign": "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3"
-        },
-        "G0097": {
-            "intrusion-set": "intrusion-set--049cef3b-22d5-4be6-b50c-9839c7a34fdd"
-        },
-        "G1029": {
-            "intrusion-set": "intrusion-set--1f322d74-4822-4d60-8f64-414eea8a9258"
         },
         "T1266": {
             "attack-pattern": "attack-pattern--2b9a666e-bd59-4f67-9031-ed41b428e04a"

@@ -77,7 +77,7 @@ The detailed mapping for MISP objects from external STIX 2.0 bundles, with expla
 
 #### Galaxies from External STIX 2.0
 
-SDOs in STIX 2.0 bundles produced by third-party tools are imported as new MISP Galaxy Clusters with galaxy type `stix-2.0-{{object-type}}`.
+SDOs in STIX 2.0 bundles produced by third-party tools are imported as new MISP Galaxy Clusters in the STIX galaxy of their type, `stix-{{object-type}}`, which MISP ships from misp-galaxy.
 
 ##### Summary
 

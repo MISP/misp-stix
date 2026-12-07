@@ -2213,6 +2213,46 @@ _CUSTOM_GALAXY = {
     "x_misp_type": "tea-matrix",
     "x_misp_value": "Milk in tea"
 }
+# ACS marking clusters as the export wrote them before it made marking
+# definitions of them, one per Legacy STIX Galaxy, each with its Cluster Tag
+_LEGACY_ACS_MARKING_GALAXIES = [
+    {
+        "type": "x-misp-galaxy-cluster",
+        "spec_version": "2.1",
+        "id": "x-misp-galaxy-cluster--4c7b2e1d-8f3a-4d6b-9e5c-2a1f0b3c4d5e",
+        "created": "2020-10-25T16:22:00.000Z",
+        "modified": "2020-10-25T16:22:00.000Z",
+        "labels": [
+            'misp:galaxy-name="STIX 2.0 ACS Marking"',
+            'misp:galaxy-type="stix-2.0-acs-marking"',
+            'misp-galaxy:stix-2.0-acs-marking="CISA ACS marking"'
+        ],
+        "x_misp_description": "ACS marking of a STIX 2.0 Marking Definition",
+        "x_misp_meta": {
+            "identifier": "isa:guide.19001.ACS-2.1",
+            "responsible_entity_custodian": "USA.CISA"
+        },
+        "x_misp_name": "STIX 2.0 ACS Marking",
+        "x_misp_type": "stix-2.0-acs-marking",
+        "x_misp_value": "CISA ACS marking"
+    },
+    {
+        "type": "x-misp-galaxy-cluster",
+        "spec_version": "2.1",
+        "id": "x-misp-galaxy-cluster--7e1d3c5b-2a4f-4b8e-a6d9-0c1b2e3f4a5b",
+        "created": "2020-10-25T16:22:00.000Z",
+        "modified": "2020-10-25T16:22:00.000Z",
+        "labels": [
+            'misp:galaxy-name="STIX 2.1 ACS Marking"',
+            'misp:galaxy-type="stix-2.1-acs-marking"',
+            'misp-galaxy:stix-2.1-acs-marking="ACS marking without meta"'
+        ],
+        "x_misp_description": "ACS marking of a STIX 2.1 Marking Definition",
+        "x_misp_name": "STIX 2.1 ACS Marking",
+        "x_misp_type": "stix-2.1-acs-marking",
+        "x_misp_value": "ACS marking without meta"
+    }
+]
 _STIX_MALWARE_GALAXY = {
     "type": "x-misp-galaxy-cluster",
     "spec_version": "2.1",
@@ -16111,6 +16151,10 @@ class TestInternalSTIX21Bundles(TestSTIX2Bundles):
         return (
             _DOMAIN_INDICATOR_ATTRIBUTE, asn_object, galaxy, *relationships
         )
+
+    @classmethod
+    def get_bundle_with_legacy_acs_marking_galaxies(cls):
+        return cls.__assemble_bundle(*_LEGACY_ACS_MARKING_GALAXIES)
 
     @classmethod
     def get_bundle_with_stix_galaxy(cls):

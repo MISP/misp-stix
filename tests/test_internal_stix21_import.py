@@ -4404,6 +4404,7 @@ class TestInternalSTIX21Import(TestInternalSTIX2Import, TestSTIX21, TestSTIX21Im
         galaxy = event.galaxies[0]
         cluster = galaxy.clusters[0]
         self._assert_multiple_equal(galaxy.type, cluster.type, 'stix-2.1-malware')
+        self.assertEqual(galaxy.uuid, '5de9a83d-06f0-532b-bcf6-54eaf4db61c8')
         self.assertEqual(
             cluster.value, self._misp_type_value(stix_galaxy, 'x_misp_value')
         )
@@ -4421,6 +4422,69 @@ class TestInternalSTIX21Import(TestInternalSTIX2Import, TestSTIX21, TestSTIX21Im
             TestInternalSTIX21Bundles.get_extension_syntax_bundle_with_stix_galaxy()
         )
 
+    def test_stix21_bundle_with_legacy_acs_marking_galaxies(self):
+        self._check_bundle_with_legacy_acs_marking_galaxies(
+            TestInternalSTIX21Bundles.get_bundle_with_legacy_acs_marking_galaxies()
+        )
+
+    def test_stix21_stix_galaxies_round_trip(self):
+        from misp_stix_converter import MISPtoSTIX21Parser
+        from .test_events import get_event_with_stix_location_galaxy
+        # Clusters of STIX 2.0 objects, through the STIX 2.1 export, and a
+        # Location, which only STIX 2.1 has
+        self._check_stix_galaxies_round_trip(
+            MISPtoSTIX21Parser, *self._stix_galaxy_events('2.0'),
+            get_event_with_stix_location_galaxy()
+        )
+
+    def test_stix21_legacy_galaxies_round_trip(self):
+        from misp_stix_converter import MISPtoSTIX21Parser
+        self._check_legacy_galaxies_round_trip(MISPtoSTIX21Parser)
+
+    def test_stix21_carried_galaxy_uuid_round_trip(self):
+        from misp_stix_converter import MISPtoSTIX21Parser
+        self._check_carried_galaxy_uuid_round_trip(MISPtoSTIX21Parser)
+
+    def test_stix21_ignored_galaxy_uuid(self):
+        from misp_stix_converter import MISPtoSTIX21Parser
+        self._check_ignored_galaxy_uuid(MISPtoSTIX21Parser)
+
+    def test_stix21_acs_marking_round_trip(self):
+        from misp_stix_converter import (
+            InternalSTIX2toMISPParser, MISPtoSTIX21Parser)
+        from pymisp import MISPEvent
+        from .test_events import (
+            get_event_with_acs_marking_galaxy,
+            get_event_with_stix_acs_marking_galaxy)
+        # A cluster of the Legacy STIX Galaxy goes out as one of the STIX
+        # Galaxy does, so both come back in the STIX Galaxy, with the STIX
+        # version of the marking definition they went out as
+        for content in (get_event_with_acs_marking_galaxy(),
+                        get_event_with_stix_acs_marking_galaxy()):
+            event = MISPEvent()
+            event.from_dict(**content)
+            [cluster] = event.galaxies[0].clusters
+            with self.subTest(cluster.type):
+                export_parser = MISPtoSTIX21Parser()
+                export_parser.parse_misp_event(event)
+                self.assertIn(
+                    f'marking-definition--{cluster.uuid}',
+                    [
+                        stix_object.id
+                        for stix_object in export_parser.bundle.objects
+                    ]
+                )
+                self.parser = InternalSTIX2toMISPParser()
+                self.parser.load_stix_bundle(export_parser.bundle)
+                self.parser.parse_stix_bundle()
+                [galaxy] = self.parser.misp_event.galaxies
+                [imported_cluster] = galaxy.clusters
+                self._check_shipped_galaxy(galaxy, 'stix-acs-marking')
+                self.assertEqual(imported_cluster.uuid, cluster.uuid)
+                self.assertEqual(imported_cluster.type, 'stix-acs-marking')
+                self.assertEqual(imported_cluster.meta['spec_version'], '2.1')
+                self.assertEqual(dict(self.parser.errors), {})
+
     def _check_bundle_with_galaxy_embedded_in_attribute(self, bundle):
         self.parser.load_stix_bundle(bundle)
         self.parser.parse_stix_bundle()
@@ -4432,7 +4496,7 @@ class TestInternalSTIX21Import(TestInternalSTIX2Import, TestSTIX21, TestSTIX21Im
             if galaxy['type'] == 'mitre-attack-pattern':
                 self._check_galaxy_fields_with_external_id(
                     galaxy, attack_pattern, 'mitre-attack-pattern',
-                    'Attack Pattern'
+                    'MITRE ATT&CK Techniques'
                 )
                 self.assertEqual(
                     galaxy.clusters[0].meta['external_id'],
@@ -4441,7 +4505,7 @@ class TestInternalSTIX21Import(TestInternalSTIX2Import, TestSTIX21, TestSTIX21Im
             elif galaxy['type'] == 'mitre-course-of-action':
                 self._check_galaxy_fields(
                     galaxy, course_of_action, 'mitre-course-of-action',
-                    'Course of Action'
+                    'MITRE ATT&CK Mitigations'
                 )
             else:
                 self.fail(f"Wrong MISP Galaxy type: {galaxy['type']}")
@@ -4453,7 +4517,9 @@ class TestInternalSTIX21Import(TestInternalSTIX2Import, TestSTIX21, TestSTIX21Im
             )
         self.assertEqual(len(event.galaxies), 1)
         galaxy = event.galaxies[0]
-        self._check_galaxy_fields(galaxy, malware, 'mitre-malware', 'Malware')
+        self._check_galaxy_fields(
+            galaxy, malware, 'mitre-malware', 'MITRE ATT&CK Malware'
+        )
         cluster = galaxy.clusters[0]
         self.assertEqual(cluster.meta['is_family'], malware.is_family)
         event_tag_names = {tag.name for tag in event.tags}

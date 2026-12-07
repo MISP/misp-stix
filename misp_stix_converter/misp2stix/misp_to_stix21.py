@@ -5,6 +5,7 @@ from .exceptions import InvalidHashValueError, _UnbuildableRecordError
 from .misp_to_stix2 import (
     MISPtoSTIX2Parser, _PatternLocation, _misp_time_fields)
 from .stix21_mapping import MISPtoSTIX21Mapping
+from ..misp_stix_mapping import _ACS_EXTENSION_ID
 from ..tools.misp_object_templates import (
     _MISP_ATTRIBUTE_EXTENSION_ID, _MISP_GALAXY_CLUSTER_EXTENSION_ID,
     _MISP_OBJECT_EXTENSION_ID, _MISP_PROPERTY_EXTENSION_ID,
@@ -1853,12 +1854,12 @@ class MISPtoSTIX21Parser(MISPtoSTIX2Parser):
     ############################################################################
 
     def _create_acs_marking_definition(
-            self, marking_id: str, galaxy_uuid: str, marking_definition: dict,
+            self, marking_id: str, marking_definition: dict,
             extension_definition: dict) -> MarkingDefinition:
         return MarkingDefinition(
             id=marking_id, interoperability=True, **marking_definition,
             extensions={
-                f"extension-definition--{galaxy_uuid}": {
+                _ACS_EXTENSION_ID: {
                     'extension_type': 'property-extension',
                     **extension_definition
                 }
@@ -1866,15 +1867,15 @@ class MISPtoSTIX21Parser(MISPtoSTIX2Parser):
         )
 
     def _create_country_galaxy_args(
-            self, cluster: MISPGalaxyCluster | dict, description: str,
-            name: str, timestamp: datetime | None) -> dict:
+            self, cluster: MISPGalaxyCluster | dict,
+            galaxy: MISPGalaxy | dict, timestamp: datetime | None) -> dict:
         meta = cluster.get('meta', {})
         country_value = meta.get('ISO', cluster['value'])
         location_args = {
             'id': f"location--{cluster['uuid']}", 'type': 'location',
             'country': self._parse_country_value(country_value),
-            'description': f"{description} | {cluster['value']}",
-            'labels': self._create_galaxy_labels(name, cluster),
+            'description': f"{galaxy['description']} | {cluster['value']}",
+            'labels': self._create_galaxy_labels(galaxy, cluster),
             'name': cluster['description'], 'interoperability': True,
         }
         if meta.get('created') is not None:
@@ -1895,14 +1896,16 @@ class MISPtoSTIX21Parser(MISPtoSTIX2Parser):
         return location_args
 
     def _create_region_galaxy_args(
-            self, cluster: MISPGalaxyCluster | dict, description: str,
-            name: str, timestamp: datetime| None) -> dict:
+            self, cluster: MISPGalaxyCluster | dict,
+            galaxy: MISPGalaxy | dict, timestamp: datetime | None) -> dict:
         meta = cluster.get('meta', {})
         region_value = cluster['value'].partition(' - ')[2] or cluster['value']
         location_args = {
             'id': f"location--{cluster['uuid']}", 'type': 'location',
-            'description': f"{description} | {cluster['description']}",
-            'labels': self._create_galaxy_labels(name, cluster),
+            'description': (
+                f"{galaxy['description']} | {cluster['description']}"
+            ),
+            'labels': self._create_galaxy_labels(galaxy, cluster),
             'name': region_value, 'interoperability': True,
             'region': (
                 self._mapping.regions_mapping(region_value)
@@ -1971,7 +1974,7 @@ class MISPtoSTIX21Parser(MISPtoSTIX2Parser):
                 continue
             location_id = f"location--{cluster['uuid']}"
             location_args = self._create_galaxy_args(
-                cluster, galaxy['name'], location_id, timestamp
+                cluster, galaxy, location_id, timestamp
             )
             location = self._create_location(location_args)
             self._append_SDO_without_refs(location)
@@ -1995,9 +1998,7 @@ class MISPtoSTIX21Parser(MISPtoSTIX2Parser):
         for cluster in galaxy['GalaxyCluster']:
             if self._is_galaxy_parsed(object_refs, cluster):
                 continue
-            location_args = getattr(self, to_call)(
-                cluster, galaxy['description'], galaxy['name'], timestamp
-            )
+            location_args = getattr(self, to_call)(cluster, galaxy, timestamp)
             if cluster.get('meta'):
                 location_args.update(
                     self._parse_meta_custom_fields(
