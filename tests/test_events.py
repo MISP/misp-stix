@@ -890,6 +890,24 @@ _TEST_EVENT_WITH_ANALYST_DATA = {
     ]
 }
 
+# The uuids misp-galaxy gives the galaxies the STIX 2 import puts the clusters
+# of its SDOs in, copied from its galaxy files: MISP matches a galaxy by uuid
+# alone, so a cluster sent under any other uuid lands in a galaxy the
+# importing organisation owns.
+_SHIPPED_GALAXY_UUIDS = {
+    'sector': 'e1bb134c-ae4d-11e7-8aa9-f78a37325439',
+    'stix-acs-marking': '33226f2b-ecb1-4ac3-a662-d93b18bdaa52',
+    'stix-attack-pattern': 'd1be94f4-ab3d-4bf7-872f-80b8a5c5758b',
+    'stix-campaign': 'a0769238-f53e-42e8-a758-8c149a1a7301',
+    'stix-course-of-action': '2f92a865-5360-47c3-86fb-4d6f63c5f4a2',
+    'stix-intrusion-set': 'b5ea1bb1-f53f-4c44-849e-a4f5f596ec38',
+    'stix-location': '33ee9adb-8dda-418e-9d8c-e360d32e0d20',
+    'stix-malware': '1597092b-11e8-40ce-8570-18a2b7a49f52',
+    'stix-threat-actor': '83ed0baa-f215-4447-800c-8623ce144c57',
+    'stix-tool': '36a3b415-1f02-47a3-83d5-a6ca374f605b',
+    'stix-vulnerability': '3d4625a2-7942-4c51-9cf0-3a2a6f3df3d6',
+}
+
 _TEST_ACS_MARKING_GALAXY = {
     "uuid": "3a65884d-005a-4290-8335-cb2d778a83ce",
     "name": "ACS Marking",
@@ -5212,6 +5230,79 @@ def get_attributes_collection_with_meta_less_acs_marking():
         'Attribute': [deepcopy(_INDICATOR_ATTRIBUTE)],
         'Galaxy': [deepcopy(_TEST_ACS_MARKING_GALAXY)]
     }
+
+
+def get_event_with_acs_marking_galaxy():
+    event = deepcopy(_BASE_EVENT)
+    event['Event']['Galaxy'] = [deepcopy(_TEST_ACS_MARKING_GALAXY)]
+    return event
+
+
+def _in_stix_galaxy(legacy_event: dict) -> dict:
+    # The clusters of a Legacy STIX Galaxy event in the STIX Galaxy of the
+    # same type, as the STIX 2 import makes them: the galaxy as misp-galaxy
+    # ships it, the STIX version the legacy type names as `spec_version` meta,
+    # and the tag naming each cluster by its uuid
+    event = deepcopy(legacy_event)
+    galaxy = event['Event']['Galaxy'][0]
+    _, spec_version, object_type = galaxy['type'].split('-', 2)
+    galaxy_type = f'stix-{object_type}'
+    galaxy.update(
+        {
+            'type': galaxy_type,
+            'name': galaxy['name'].replace(f'{spec_version} ', ''),
+            'uuid': _SHIPPED_GALAXY_UUIDS[galaxy_type]
+        }
+    )
+    for cluster in galaxy['GalaxyCluster']:
+        cluster['type'] = galaxy_type
+        cluster.setdefault('meta', {})['spec_version'] = spec_version
+        cluster['tag_name'] = f'misp-galaxy:{galaxy_type}="{cluster["uuid"]}"'
+    return event
+
+
+def get_event_with_stix_acs_marking_galaxy():
+    return _in_stix_galaxy(get_event_with_acs_marking_galaxy())
+
+
+def get_event_with_stix_attack_pattern_galaxy(version: str):
+    return _in_stix_galaxy(
+        get_event_with_custom_attack_pattern_galaxy(version)
+    )
+
+
+def get_event_with_stix_campaign_galaxy(version: str):
+    return _in_stix_galaxy(get_event_with_custom_campaign_galaxy(version))
+
+
+def get_event_with_stix_course_of_action_galaxy(version: str):
+    return _in_stix_galaxy(
+        get_event_with_custom_course_of_action_galaxy(version)
+    )
+
+
+def get_event_with_stix_intrusion_set_galaxy(version: str):
+    return _in_stix_galaxy(get_event_with_custom_intrusion_set_galaxy(version))
+
+
+def get_event_with_stix_location_galaxy():
+    return _in_stix_galaxy(get_event_with_custom_location_galaxy())
+
+
+def get_event_with_stix_malware_galaxy(version: str):
+    return _in_stix_galaxy(get_event_with_custom_malware_galaxy(version))
+
+
+def get_event_with_stix_threat_actor_galaxy(version: str):
+    return _in_stix_galaxy(get_event_with_custom_threat_actor_galaxy(version))
+
+
+def get_event_with_stix_tool_galaxy(version: str):
+    return _in_stix_galaxy(get_event_with_custom_tool_galaxy(version))
+
+
+def get_event_with_stix_vulnerability_galaxy(version: str):
+    return _in_stix_galaxy(get_event_with_custom_vulnerability_galaxy(version))
 
 
 def get_event_with_threat_actor_galaxy():

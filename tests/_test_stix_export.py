@@ -1142,6 +1142,7 @@ class TestSTIX2Export(TestSTIX):
             self.assertEqual(stix_object.description, cluster['description'])
         self.assertEqual(stix_object.labels[0], f'misp:galaxy-name="{galaxy["name"]}"')
         self.assertEqual(stix_object.labels[1], f'misp:galaxy-type="{galaxy["type"]}"')
+        self.assertEqual(stix_object.labels[2], f'misp:galaxy-uuid="{galaxy["uuid"]}"')
         if cluster.get('meta'):
             getattr(
                 self, f"_check_{stix_object.type.replace('-', '_')}_meta_fields"
@@ -1756,6 +1757,7 @@ class TestSTIX20Export(TestSTIX2Export):
         )
         self.assertEqual(stix_object.labels[0], f'misp:galaxy-name="{galaxy["name"]}"')
         self.assertEqual(stix_object.labels[1], f'misp:galaxy-type="{galaxy["type"]}"')
+        self.assertEqual(stix_object.labels[2], f'misp:galaxy-uuid="{galaxy["uuid"]}"')
         if 'meta' in cluster:
             # `x_misp_meta` is a dictionary: keys keep case and `-` (STIX §2.3),
             # every other character outside the dictionary charset folds to `_`
@@ -2236,6 +2238,7 @@ class TestSTIX21Export(TestSTIX2Export):
         self.assertEqual(stix_object.description, cluster['description'])
         self.assertEqual(stix_object.labels[0], f'misp:galaxy-name="{galaxy["name"]}"')
         self.assertEqual(stix_object.labels[1], f'misp:galaxy-type="{galaxy["type"]}"')
+        self.assertEqual(stix_object.labels[2], f'misp:galaxy-uuid="{galaxy["uuid"]}"')
         for field in ('source', 'authors', 'version'):
             self.assertNotIn(field, stix_object)
         if 'meta' in cluster:

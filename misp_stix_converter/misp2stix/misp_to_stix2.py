@@ -3986,7 +3986,12 @@ class MISPtoSTIX2Parser(MISPtoSTIXParser, metaclass=ABCMeta):
             if self._is_galaxy_parsed(object_refs, cluster):
                 continue
             marking_id = f"marking-definition--{cluster['uuid']}"
-            meta = cluster.get('meta', {})
+            # The STIX version is no ACS field: the marking goes out in
+            # the version of the export
+            meta = {
+                key: value for key, value in cluster.get('meta', {}).items()
+                if key != 'spec_version'
+            }
             marking_definition = {
                 feature: values[0] if isinstance(values, list) else values
                 for feature in ('created', 'modified')
@@ -4002,7 +4007,7 @@ class MISPtoSTIX2Parser(MISPtoSTIXParser, metaclass=ABCMeta):
                 self._parse_acs_definition_with_single_access_privilege
             )
             marking_definition = self._create_acs_marking_definition(
-                marking_id, galaxy['uuid'], marking_definition, feature(meta)
+                marking_id, marking_definition, feature(meta)
             )
             self._append_SDO_without_refs(marking_definition)
             object_refs.append(marking_id)
@@ -4037,7 +4042,7 @@ class MISPtoSTIX2Parser(MISPtoSTIXParser, metaclass=ABCMeta):
                 continue
             attack_pattern_id = f"attack-pattern--{cluster['uuid']}"
             attack_pattern_args = self._create_galaxy_args(
-                cluster, galaxy['name'], attack_pattern_id, timestamp
+                cluster, galaxy, attack_pattern_id, timestamp
             )
             self._append_SDO_without_refs(
                 self._create_attack_pattern(attack_pattern_args)
@@ -4071,7 +4076,7 @@ class MISPtoSTIX2Parser(MISPtoSTIXParser, metaclass=ABCMeta):
                 continue
             campaign_id = f"campaign--{cluster['uuid']}"
             campaign_args = self._create_galaxy_args(
-                cluster, galaxy['name'], campaign_id, timestamp
+                cluster, galaxy, campaign_id, timestamp
             )
             campaign = self._create_campaign(campaign_args)
             self._append_SDO_without_refs(campaign)
@@ -4107,7 +4112,7 @@ class MISPtoSTIX2Parser(MISPtoSTIXParser, metaclass=ABCMeta):
                 continue
             course_of_action_id = f"course-of-action--{cluster['uuid']}"
             course_of_action_args = self._create_galaxy_args(
-                cluster, galaxy['name'], course_of_action_id, timestamp
+                cluster, galaxy, course_of_action_id, timestamp
             )
             course_of_action = self._create_course_of_action(
                 course_of_action_args
@@ -4176,7 +4181,7 @@ class MISPtoSTIX2Parser(MISPtoSTIXParser, metaclass=ABCMeta):
                 continue
             intrusion_set_id = f"intrusion-set--{cluster['uuid']}"
             intrusion_set_args = self._create_galaxy_args(
-                cluster, galaxy['name'], intrusion_set_id, timestamp
+                cluster, galaxy, intrusion_set_id, timestamp
             )
             intrusion_set = self._create_intrusion_set(intrusion_set_args)
             self._append_SDO_without_refs(intrusion_set)
@@ -4219,7 +4224,7 @@ class MISPtoSTIX2Parser(MISPtoSTIXParser, metaclass=ABCMeta):
                 continue
             malware_id = f"malware--{cluster['uuid']}"
             malware_args = self._create_galaxy_args(
-                cluster, galaxy['name'], malware_id, timestamp
+                cluster, galaxy, malware_id, timestamp
             )
             malware = self._create_malware(malware_args)
             self._append_SDO_without_refs(malware)
@@ -4334,7 +4339,7 @@ class MISPtoSTIX2Parser(MISPtoSTIXParser, metaclass=ABCMeta):
             if self._is_galaxy_parsed(object_refs, cluster):
                 continue
             sector_args = self._create_sector_galaxy_args(
-                cluster, galaxy['description'], galaxy['name'], timestamp
+                cluster, galaxy, timestamp
             )
             sector = self._create_identity(sector_args)
             self._append_SDO_without_refs(sector)
@@ -4370,7 +4375,7 @@ class MISPtoSTIX2Parser(MISPtoSTIXParser, metaclass=ABCMeta):
                 continue
             threat_actor_id = f"threat-actor--{cluster['uuid']}"
             threat_actor_args = self._create_galaxy_args(
-                cluster, galaxy['name'], threat_actor_id, timestamp
+                cluster, galaxy, threat_actor_id, timestamp
             )
             threat_actor = self._create_threat_actor(threat_actor_args)
             self._append_SDO_without_refs(threat_actor)
@@ -4407,7 +4412,7 @@ class MISPtoSTIX2Parser(MISPtoSTIXParser, metaclass=ABCMeta):
                 continue
             tool_id = f"tool--{cluster['uuid']}"
             tool_args = self._create_galaxy_args(
-                cluster, galaxy['name'], tool_id, timestamp
+                cluster, galaxy, tool_id, timestamp
             )
             tool = self._create_tool(tool_args)
             self._append_SDO_without_refs(tool)
@@ -4433,7 +4438,7 @@ class MISPtoSTIX2Parser(MISPtoSTIXParser, metaclass=ABCMeta):
             custom_id = f"{custom_type}--{cluster['uuid']}"
             custom_args = {
                 'id': custom_id,
-                'labels': self._create_galaxy_labels(galaxy['name'], cluster),
+                'labels': self._create_galaxy_labels(galaxy, cluster),
                 **self._create_custom_galaxy_args(
                     cluster, galaxy['name'], galaxy['description']
                 ),
@@ -4477,7 +4482,7 @@ class MISPtoSTIX2Parser(MISPtoSTIXParser, metaclass=ABCMeta):
                 continue
             vulnerability_id = f"vulnerability--{cluster['uuid']}"
             vulnerability_args = self._create_galaxy_args(
-                cluster, galaxy['name'], vulnerability_id, timestamp
+                cluster, galaxy, vulnerability_id, timestamp
             )
             vulnerability = self._create_vulnerability(vulnerability_args)
             self._append_SDO_without_refs(vulnerability)
@@ -4502,7 +4507,7 @@ class MISPtoSTIX2Parser(MISPtoSTIXParser, metaclass=ABCMeta):
         return attachment_args
 
     def _create_galaxy_args(
-            self, cluster: MISPGalaxyCluster | dict, name: str,
+            self, cluster: MISPGalaxyCluster | dict, galaxy: MISPGalaxy | dict,
             object_id: str, timestamp: Optional[datetime] = None) -> dict:
         object_type = object_id.split('--')[0]
         value = cluster['value']
@@ -4510,7 +4515,7 @@ class MISPtoSTIX2Parser(MISPtoSTIXParser, metaclass=ABCMeta):
             value = value.split(' - ')[0].strip()
         galaxy_args = {
             'id': object_id, 'type': object_type, 'name': value,
-            'labels': self._create_galaxy_labels(name, cluster),
+            'labels': self._create_galaxy_labels(galaxy, cluster),
             'interoperability': True
         }
         if cluster.get('description') is not None:
@@ -4541,11 +4546,17 @@ class MISPtoSTIX2Parser(MISPtoSTIXParser, metaclass=ABCMeta):
         return galaxy_args
 
     @staticmethod
-    def _create_galaxy_labels(galaxy_name: str, cluster: dict) -> list:
+    def _create_galaxy_labels(
+            galaxy: MISPGalaxy | dict, cluster: dict) -> list:
         labels = [
-            f'misp:galaxy-name="{galaxy_name}"',
+            f'misp:galaxy-name="{galaxy["name"]}"',
             f'misp:galaxy-type="{cluster["type"]}"'
         ]
+        # Galaxy types are not unique in MISP: the uuid names the galaxy to
+        # an instance that does not hold it. A hand-built galaxy may carry
+        # none.
+        if galaxy.get('uuid'):
+            labels.append(f'misp:galaxy-uuid="{galaxy["uuid"]}"')
         if cluster.get('tag_name'):
             labels.append(cluster['tag_name'])
         return labels
@@ -4572,15 +4583,14 @@ class MISPtoSTIX2Parser(MISPtoSTIXParser, metaclass=ABCMeta):
         ]
 
     def _create_sector_galaxy_args(
-            self, cluster: MISPGalaxyCluster | dict, description: str,
-            name: str, timestamp: datetime | None) -> dict:
-        if cluster.get('description'):
-            description = cluster['description']
+            self, cluster: MISPGalaxyCluster | dict,
+            galaxy: MISPGalaxy | dict, timestamp: datetime | None) -> dict:
         sector_args = {
             'id': f"identity--{cluster['uuid']}", 'type': 'identity',
             'name': cluster['value'], 'identity_class': 'class',
-            'labels': self._create_galaxy_labels(name, cluster),
-            'description': description, 'interoperability': True
+            'labels': self._create_galaxy_labels(galaxy, cluster),
+            'description': cluster.get('description') or galaxy['description'],
+            'interoperability': True
         }
         if timestamp is None:
             if not cluster.get('timestamp'):

@@ -2040,13 +2040,16 @@ class TestExternalSTIX20Import(TestExternalSTIX2Import, TestSTIX20, TestSTIX20Im
         self.assertEqual(len(event.galaxies), 1)
         galaxy = event.galaxies[0]
         self.assertEqual(galaxy.type, 'sector')
+        self._check_shipped_galaxy(galaxy, 'sector')
         self.assertEqual(len(galaxy.clusters), 1)
         cluster = galaxy.clusters[0]
+        self.assertEqual(cluster.type, 'sector')
         self.assertEqual(cluster.value, identity.name)
         self.assertEqual(
             cluster.uuid,
             uuid5(UUIDv4, f"{identity.id.split('--')[1]} - {MISP_org_uuid}")
         )
+        self.assertNotIn('spec_version', cluster.meta)
         self._populate_external_galaxy_documentation(
             galaxy=galaxy, identity=identity
         )

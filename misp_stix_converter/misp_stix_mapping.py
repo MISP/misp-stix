@@ -1,6 +1,9 @@
 from stix2.v21.common import MarkingDefinition
 from typing import Union
 
+# The STIX 2.1 ACS marking extension, whose markings both directions carry
+_ACS_EXTENSION_ID = 'extension-definition--3a65884d-005a-4290-8335-cb2d778a83ce'
+
 
 class Mapping(dict):
     def __setitem__(self, key, value):

@@ -885,21 +885,21 @@ The detailed mapping for MISP objects from external STIX 2.0 bundles, with expla
 
 #### Galaxies from External STIX 2.0
 
-SDOs in STIX 2.0 bundles produced by third-party tools are imported as new MISP Galaxy Clusters with galaxy type `stix-2.0-{object-type}`.
+SDOs in STIX 2.0 bundles produced by third-party tools are imported as new MISP Galaxy Clusters in the STIX galaxy of their type, `stix-{object-type}`, which MISP ships from misp-galaxy.
 
 ##### Summary
 
 | STIX Object type | MISP Galaxy |
 | -- | -- |
-| attack-pattern | STIX 2.0 Attack Pattern (stix-2.0-attack-pattern) |
-| campaign | STIX 2.0 Campaign (stix-2.0-campaign) |
-| course-of-action | STIX 2.0 Course of Action (stix-2.0-course-of-action) |
+| attack-pattern | STIX Attack Pattern (stix-attack-pattern) |
+| campaign | STIX Campaign (stix-campaign) |
+| course-of-action | STIX Course of Action (stix-course-of-action) |
 | identity | Sector (sector) |
-| intrusion-set | STIX 2.0 Intrusion Set (stix-2.0-intrusion-set) |
-| malware | STIX 2.0 Malware (stix-2.0-malware) |
-| threat-actor | STIX 2.0 Threat Actor (stix-2.0-threat-actor) |
-| tool | STIX 2.0 Tool (stix-2.0-tool) |
-| vulnerability | STIX 2.0 Vulnerability (stix-2.0-vulnerability) |
+| intrusion-set | STIX Intrusion Set (stix-intrusion-set) |
+| malware | STIX Malware (stix-malware) |
+| threat-actor | STIX Threat Actor (stix-threat-actor) |
+| tool | STIX Tool (stix-tool) |
+| vulnerability | STIX Vulnerability (stix-vulnerability) |
 
 ##### Detailed mapping
 
@@ -1147,22 +1147,22 @@ The detailed mapping for MISP objects from external STIX 2.1 bundles, with expla
 
 #### Galaxies from External STIX 2.1
 
-SDOs in STIX 2.1 bundles produced by third-party tools are imported as new MISP Galaxy Clusters with galaxy type `stix-2.1-{object-type}`.
+SDOs in STIX 2.1 bundles produced by third-party tools are imported as new MISP Galaxy Clusters in the STIX galaxy of their type, `stix-{object-type}`, which MISP ships from misp-galaxy.
 
 ##### Summary
 
 | STIX Object type | MISP Galaxy |
 | -- | -- |
-| attack-pattern | STIX 2.1 Attack Pattern (stix-2.1-attack-pattern) |
-| campaign | STIX 2.1 Campaign (stix-2.1-campaign) |
-| course-of-action | STIX 2.1 Course of Action (stix-2.1-course-of-action) |
+| attack-pattern | STIX Attack Pattern (stix-attack-pattern) |
+| campaign | STIX Campaign (stix-campaign) |
+| course-of-action | STIX Course of Action (stix-course-of-action) |
 | identity | Sector (sector) |
-| intrusion-set | STIX 2.1 Intrusion Set (stix-2.1-intrusion-set) |
-| location | STIX 2.1 Location (stix-2.1-location) |
-| malware | STIX 2.1 Malware (stix-2.1-malware) |
-| threat-actor | STIX 2.1 Threat Actor (stix-2.1-threat-actor) |
-| tool | STIX 2.1 Tool (stix-2.1-tool) |
-| vulnerability | STIX 2.1 Vulnerability (stix-2.1-vulnerability) |
+| intrusion-set | STIX Intrusion Set (stix-intrusion-set) |
+| location | STIX Location (stix-location) |
+| malware | STIX Malware (stix-malware) |
+| threat-actor | STIX Threat Actor (stix-threat-actor) |
+| tool | STIX Tool (stix-tool) |
+| vulnerability | STIX Vulnerability (stix-vulnerability) |
 
 ##### Detailed mapping
 
