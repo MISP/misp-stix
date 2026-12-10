@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
+import re
 from ...misp_stix_mapping import Mapping
-from typing import Union
+from ._galaxy_definitions import GALAXY_DEFINITIONS
+from typing import Tuple, Union
 
 
 class STIX2Mapping:
@@ -1119,41 +1121,6 @@ class InternalSTIX2Mapping(STIX2Mapping):
         'x_misp_targeted_sector',
         'x_misp_threat_actor_classification'
     )
-    # Legacy only, frozen: the galaxies the External import made, one per
-    # STIX version and object type, before it put its clusters in the
-    # galaxies MISP ships. An instance holds them under the v5 uuid of their
-    # name, which the bundle does not carry. STIX 2.0 has no Location.
-    __legacy_galaxy_names = Mapping(
-        **{
-            'stix-2.0-attack-pattern': 'STIX 2.0 Attack Pattern',
-            'stix-2.0-campaign': 'STIX 2.0 Campaign',
-            'stix-2.0-course-of-action': 'STIX 2.0 Course of Action',
-            'stix-2.0-intrusion-set': 'STIX 2.0 Intrusion Set',
-            'stix-2.0-malware': 'STIX 2.0 Malware',
-            'stix-2.0-threat-actor': 'STIX 2.0 Threat Actor',
-            'stix-2.0-tool': 'STIX 2.0 Tool',
-            'stix-2.0-vulnerability': 'STIX 2.0 Vulnerability',
-            'stix-2.1-attack-pattern': 'STIX 2.1 Attack Pattern',
-            'stix-2.1-campaign': 'STIX 2.1 Campaign',
-            'stix-2.1-course-of-action': 'STIX 2.1 Course of Action',
-            'stix-2.1-intrusion-set': 'STIX 2.1 Intrusion Set',
-            'stix-2.1-location': 'STIX 2.1 Location',
-            'stix-2.1-malware': 'STIX 2.1 Malware',
-            'stix-2.1-threat-actor': 'STIX 2.1 Threat Actor',
-            'stix-2.1-tool': 'STIX 2.1 Tool',
-            'stix-2.1-vulnerability': 'STIX 2.1 Vulnerability'
-        }
-    )
-    # Legacy only, frozen: the Legacy STIX Galaxies the import made of ACS
-    # marking definitions, one per STIX version, and the version each names.
-    # The export wrote their clusters as custom galaxy clusters until it made
-    # marking definitions of them.
-    __legacy_acs_marking_versions = Mapping(
-        **{
-            'stix-2.0-acs-marking': '2.0',
-            'stix-2.1-acs-marking': '2.1'
-        }
-    )
 
     # OBJECT ATTRIBUTES
     __account_id_attribute = {'type': 'text', 'object_relation': 'account-id'}
@@ -1866,13 +1833,39 @@ class InternalSTIX2Mapping(STIX2Mapping):
     def last_seen_attribute(cls) -> dict:
         return cls.__last_seen_attribute
 
-    @classmethod
-    def legacy_acs_marking_versions(cls, field: str) -> Union[str, None]:
-        return cls.__legacy_acs_marking_versions.get(field)
+    @staticmethod
+    def __legacy_stix_galaxy(
+            field: Union[str, None]) -> Union[Tuple[str, str], None]:
+        # Legacy only: the galaxies the import made, one per STIX version and
+        # object type, before it put its clusters in the STIX Galaxies, are
+        # typed stix-<version>-<type>; each goes in the STIX Galaxy of its
+        # type and keeps the version it names. A type with no STIX Galaxy is
+        # no legacy one.
+        legacy_galaxy = re.fullmatch(r'stix-(2\.0|2\.1)-(.+)', field or '')
+        if legacy_galaxy is None:
+            return None
+        version, object_type = legacy_galaxy.groups()
+        galaxy_type = f'stix-{object_type}'
+        if galaxy_type not in GALAXY_DEFINITIONS:
+            return None
+        return galaxy_type, version
 
     @classmethod
-    def legacy_galaxy_names(cls, field: str) -> Union[str, None]:
-        return cls.__legacy_galaxy_names.get(field)
+    def legacy_acs_marking_versions(cls, field: str) -> Union[str, None]:
+        # The export wrote ACS marking clusters as custom galaxy clusters
+        # until it made marking definitions of them
+        legacy_galaxy = cls.__legacy_stix_galaxy(field)
+        if legacy_galaxy is None or legacy_galaxy[0] != 'stix-acs-marking':
+            return None
+        return legacy_galaxy[1]
+
+    @classmethod
+    def legacy_galaxy_types(
+            cls, field: str) -> Union[Tuple[str, str], None]:
+        legacy_galaxy = cls.__legacy_stix_galaxy(field)
+        if legacy_galaxy is None or legacy_galaxy[0] == 'stix-acs-marking':
+            return None
+        return legacy_galaxy
 
     @classmethod
     def lnk_object_mapping(cls) -> dict:

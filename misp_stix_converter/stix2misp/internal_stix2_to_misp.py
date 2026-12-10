@@ -13,6 +13,7 @@ from .converters import (
     InternalSTIX2ThreatActorConverter, InternalSTIX2ToolConverter,
     InternalSTIX2VulnerabilityConverter, STIX2CustomObjectConverter)
 from .converters.stix2converter import _as_custom_syntax
+from .converters.stix2mapping import InternalSTIX2Mapping
 from .stix2_to_misp import (
     STIX2toMISPParser, _BUNDLE_TYPING, _NOTE_TYPING, _OBSERVABLE_TYPING,
     _OPINION_TYPING, _SDO_TYPING)
@@ -236,7 +237,7 @@ class InternalSTIX2toMISPParser(STIX2toMISPParser):
         for label in stix_object.get("labels", []):
             if label.startswith("misp:"):
                 continue
-            yield label
+            yield self._tag_from_label(label)
 
     def _parse_custom_opinion(
             self, custom_opinion: _CUSTOM_TYPING) -> Optional[MISPSighting]:
@@ -388,6 +389,20 @@ class InternalSTIX2toMISPParser(STIX2toMISPParser):
         # MISP writes the event's tag of the cluster as a Report or Grouping
         # label when one of the event's records holds the cluster too
         return self._galaxy_cluster_tag(cluster) in self._event_labels
+
+    def _tag_from_label(self, label: str) -> str:
+        # A label naming a cluster of a Legacy STIX Galaxy is a Cluster Tag:
+        # it names the cluster under the STIX Galaxy it goes in, as the tag
+        # the cluster's own object carried does
+        field, separator, value = label.partition('=')
+        namespace, _, predicate = field.partition(':')
+        legacy_galaxy = InternalSTIX2Mapping.legacy_galaxy_types(predicate)
+        if not separator or namespace != 'misp-galaxy' or legacy_galaxy is None:
+            return label
+        tag_name = self._build_tag(
+            'misp-galaxy', legacy_galaxy[0], value.strip('"')
+        )
+        return label if tag_name is None else tag_name
 
     def _galaxy_cluster_tag(self, cluster) -> Optional[str]:
         # The tag the cluster's object carried, kept on the cluster as it was

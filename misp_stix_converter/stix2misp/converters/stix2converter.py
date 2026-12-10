@@ -849,16 +849,8 @@ class InternalSTIX2Converter(STIX2Converter, metaclass=ABCMeta):
                 galaxy_args['description'] = galaxy_description
             # MISP refuses a galaxy with no uuid, and drops its cluster. The
             # cluster names its galaxy by the uuid it carries, since galaxy
-            # types are not unique in MISP. A Legacy STIX Galaxy carrying
-            # none goes with the uuid the instance holds it by, so the
-            # cluster lands back in it.
+            # types are not unique in MISP.
             galaxy_uuid = self._carried_galaxy_uuid(stix_object, galaxy_type)
-            if galaxy_uuid is None:
-                legacy_name = self._mapping.legacy_galaxy_names(galaxy_type)
-                if legacy_name is not None:
-                    galaxy_uuid = str(
-                        self.main_parser._create_v5_uuid(legacy_name)
-                    )
             if galaxy_uuid is not None:
                 galaxy_args['uuid'] = galaxy_uuid
         self.main_parser._galaxies[galaxy_type] = galaxy_args
@@ -913,14 +905,21 @@ class InternalSTIX2Converter(STIX2Converter, metaclass=ABCMeta):
 
     def _handle_meta_fields(self, stix_object: _GALAXY_OBJECTS_TYPING) -> dict:
         mapping = f"{stix_object['type'].replace('-', '_')}_meta_mapping"
+        meta = {}
         if hasattr(self._mapping, mapping):
-            meta = {}
             for feature, field in getattr(self._mapping, mapping)().items():
                 if feature in stix_object:
                     meta[field] = stix_object[feature]
-            meta.update(dict(self._extract_custom_fields(stix_object)))
-            return meta
-        return dict(self._extract_custom_fields(stix_object))
+        meta.update(dict(self._extract_custom_fields(stix_object)))
+        # The STIX Galaxy a cluster of a Legacy STIX Galaxy goes in holds the
+        # clusters of every STIX version: the cluster keeps the version its
+        # legacy type names, whatever the bundle's
+        legacy_galaxy = self._mapping.legacy_galaxy_types(
+            self._parse_labels(stix_object).get('misp:galaxy-type')
+        )
+        if legacy_galaxy is not None:
+            meta['spec_version'] = legacy_galaxy[1]
+        return meta
 
     def _parse_galaxy(self, stix_object: _GALAXY_OBJECTS_TYPING):
         clusters = self.main_parser._clusters
@@ -979,6 +978,12 @@ class InternalSTIX2Converter(STIX2Converter, metaclass=ABCMeta):
             return relation.replace('_', '-')
         return relation
 
+    def _cluster_galaxy_type(self, carried_type: str) -> str:
+        # A cluster of a Legacy STIX Galaxy goes in the STIX Galaxy of its
+        # type, any other in the galaxy its object carried
+        legacy_galaxy = self._mapping.legacy_galaxy_types(carried_type)
+        return carried_type if legacy_galaxy is None else legacy_galaxy[0]
+
     def _carried_cluster_value(
             self, stix_object: Mapping, galaxy_type: str) -> Optional[str]:
         """Read the value slot of the Cluster Tag the export carried.
@@ -986,11 +991,11 @@ class InternalSTIX2Converter(STIX2Converter, metaclass=ABCMeta):
         The export writes the tag MISP stored for the cluster among the labels
         of the cluster's own object, which names the cluster an instance made
         by its uuid: nothing else in the object says so. Only the label of the
-        cluster's own galaxy type is that tag, and one with an empty value
-        slot carries none.
+        galaxy type the object carried for the cluster is that tag, and one
+        with an empty value slot carries none.
 
         :param stix_object: the object the cluster is read from
-        :param galaxy_type: the galaxy the cluster belongs to
+        :param galaxy_type: the galaxy type the object carried for the cluster
         :return: the value the tag names the cluster by, or None when the
             object carried no tag
         """
@@ -1009,32 +1014,36 @@ class InternalSTIX2Converter(STIX2Converter, metaclass=ABCMeta):
 
     def _keep_carried_cluster_tag(
             self, cluster: MISPGalaxyCluster,
-            stix_object: Mapping, galaxy_type: str):
+            stix_object: Mapping, carried_type: str):
         """Give the cluster the Cluster Tag its object carried.
 
         The tag is built from the carried value, not copied whole, so a value
         a tag cannot carry names the cluster by its uuid, as a value-built tag
-        does. A cluster whose object carried no tag gets none: the next export
-        would pass a tag guessed from the value off as the one MISP stored.
+        does. It is built under the cluster's type, so a cluster of a Legacy
+        STIX Galaxy keeps it under the STIX Galaxy it goes in. A cluster whose
+        object carried no tag gets none: the next export would pass a tag
+        guessed from the value off as the one MISP stored.
 
         :param cluster: the Galaxy Cluster built from the object
         :param stix_object: the object the cluster is read from
-        :param galaxy_type: the galaxy the cluster belongs to
+        :param carried_type: the galaxy type the object carried for the
+            cluster
         """
-        value = self._carried_cluster_value(stix_object, galaxy_type)
+        value = self._carried_cluster_value(stix_object, carried_type)
         if value is None:
             return
         tag_name = self.main_parser._build_cluster_tag(
-            galaxy_type, value, cluster.uuid
+            cluster.type, value, cluster.uuid
         )
         if tag_name is not None:
             cluster.tag_name = tag_name
 
     def _parse_galaxy_as_container(
             self, stix_object: _GALAXY_OBJECTS_TYPING) -> dict:
-        galaxy_type, galaxy_name = self._extract_galaxy_labels(stix_object)
+        carried_type, galaxy_name = self._extract_galaxy_labels(stix_object)
+        galaxy_type = self._cluster_galaxy_type(carried_type)
         cluster = self._parse_galaxy_cluster(stix_object, galaxy_type)
-        self._keep_carried_cluster_tag(cluster, stix_object, galaxy_type)
+        self._keep_carried_cluster_tag(cluster, stix_object, carried_type)
         if galaxy_name is None:
             self.main_parser._add_warning(
                 'Missing MISP galaxy name label on the object with id '
@@ -1050,10 +1059,10 @@ class InternalSTIX2Converter(STIX2Converter, metaclass=ABCMeta):
 
     def _parse_galaxy_as_tag_names(
             self, stix_object: _GALAXY_OBJECTS_TYPING) -> dict:
-        galaxy_type, _ = self._extract_galaxy_labels(stix_object)
+        carried_type, _ = self._extract_galaxy_labels(stix_object)
         tag_name = self.main_parser._build_tag(
-            'misp-galaxy', galaxy_type,
-            self._carried_cluster_value(stix_object, galaxy_type)
+            'misp-galaxy', self._cluster_galaxy_type(carried_type),
+            self._carried_cluster_value(stix_object, carried_type)
             or stix_object.get('name', stix_object['id'])
         )
         return {

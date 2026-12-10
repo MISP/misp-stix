@@ -203,7 +203,7 @@ class STIX2CustomObjectConverter(InternalSTIX2Converter):
         # Cluster are built, so nothing else of the object is read. The tag
         # its object carried names it, else its value does.
         tag_name = self.main_parser._build_tag(
-            'misp-galaxy', galaxy_type,
+            'misp-galaxy', self._cluster_galaxy_type(galaxy_type),
             self._carried_cluster_value(custom_galaxy, galaxy_type) or value
         )
         self.main_parser._clusters[custom_galaxy['id']] = {
@@ -215,21 +215,28 @@ class STIX2CustomObjectConverter(InternalSTIX2Converter):
             self, custom_galaxy: _CUSTOM_OBJECT_TYPING | _MISP_OBJECT_TYPING,
             cluster_args: dict, galaxy_name: str,
             galaxy_description: Optional[str] = None):
-        # An ACS marking cluster of a Legacy STIX Galaxy goes in the STIX
-        # Galaxy, which holds the ACS markings of every STIX version, as a
-        # marking definition's does, and keeps the version its legacy type
-        # names. Only a Cluster Tag of the cluster's own type is kept, so the
-        # one it carried, naming the legacy type, is not: MISP names the
-        # cluster by its uuid.
-        spec_version = self._mapping.legacy_acs_marking_versions(
-            cluster_args['type']
+        # A cluster of a Legacy STIX Galaxy goes in the STIX Galaxy of its
+        # type, which holds the clusters of every STIX version, as one read
+        # from a STIX object does, and keeps the version its legacy type
+        # names. It keeps the Cluster Tag it carried, under the STIX Galaxy
+        # type. An ACS marking cluster goes in the STIX Galaxy too, as a
+        # marking definition's does, but keeps none: MISP names it by its
+        # uuid.
+        carried_type = cluster_args['type']
+        acs_version = self._mapping.legacy_acs_marking_versions(carried_type)
+        stix_galaxy = (
+            self._mapping.legacy_galaxy_types(carried_type)
+            if acs_version is None else ('stix-acs-marking', acs_version)
         )
-        if spec_version is not None:
-            cluster_args['type'] = 'stix-acs-marking'
+        if stix_galaxy is not None:
+            cluster_args['type'], spec_version = stix_galaxy
             cluster_args.setdefault('meta', {})['spec_version'] = spec_version
         galaxy_type = cluster_args['type']
         cluster = self.main_parser._create_misp_galaxy_cluster(**cluster_args)
-        self._keep_carried_cluster_tag(cluster, custom_galaxy, galaxy_type)
+        if acs_version is None:
+            self._keep_carried_cluster_tag(
+                cluster, custom_galaxy, carried_type
+            )
         self.main_parser._clusters[custom_galaxy['id']] = {
             'used': {self.event_uuid: False}, 'cluster': cluster
         }
