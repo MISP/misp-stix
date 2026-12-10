@@ -823,6 +823,12 @@ class STIX2toMISPParser(STIXtoMISPParser, metaclass=ABCMeta):
         """
         return False
 
+    def _tag_from_label(self, label: str) -> str:
+        """The tag a label gives the record it is read on: the label as
+        written, unless the parser knows the tag it stands for under another
+        name."""
+        return label
+
     def _parse_galaxies_as_tag_names(self):
         for tags in self._clusters.values():
             if self.misp_event.uuid not in tags['used']:
@@ -1464,8 +1470,8 @@ class STIX2toMISPParser(STIXtoMISPParser, metaclass=ABCMeta):
                 misp_event, self._handle_creator(stix_object['created_by_ref'])
             )
         self._event_tags = set()
-        # The labels apart from the event's tags, which also hold its
-        # producer and its markings
+        # The tags the labels give the event, apart from its other tags,
+        # which also hold its producer and its markings
         self._event_labels = set()
         self._add_markings_to_misp_event(misp_event, stix_object)
         if 'labels' in stix_object:
@@ -1474,8 +1480,9 @@ class STIX2toMISPParser(STIXtoMISPParser, metaclass=ABCMeta):
                 if label.lower() != 'threat-report'
             )
             for label in labels:
-                misp_event.add_tag(label)
-                self._event_labels.add(label)
+                tag_name = self._tag_from_label(label)
+                misp_event.add_tag(tag_name)
+                self._event_labels.add(tag_name)
         return misp_event
 
     @staticmethod

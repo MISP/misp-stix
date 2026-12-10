@@ -2842,6 +2842,16 @@ class TestInternalSTIX20Import(TestInternalSTIX2Import, TestSTIX20, TestSTIX20Im
             bundle, 'misp-galaxy:threat-actor="Charming Kitten"', tag_name
         )
 
+    def test_stix20_bundle_with_legacy_event_label_naming_no_cluster(self):
+        tag_name = 'misp-galaxy:threat-actor="11e17436-6ede-4733-8547-4ce0254ea19e"'
+        bundle = TestInternalSTIX20Bundles.get_bundle_with_threat_actor_galaxy_on_attribute_and_object(
+            tag_name
+        )
+        self._check_event_label_naming_no_cluster(
+            bundle, 'misp-galaxy:stix-2.0-tool="Bar"', tag_name,
+            event_tag='misp-galaxy:stix-tool="Bar"'
+        )
+
     def test_stix20_cluster_tag_round_trip(self):
         from misp_stix_converter import MISPtoSTIX20Parser
         self._check_cluster_tag_round_trip(MISPtoSTIX20Parser)
@@ -2849,6 +2859,16 @@ class TestInternalSTIX20Import(TestInternalSTIX2Import, TestSTIX20, TestSTIX20Im
     def test_stix20_cluster_tag_round_trip_as_tags(self):
         from misp_stix_converter import MISPtoSTIX20Parser
         self._check_cluster_tag_round_trip_as_tags(MISPtoSTIX20Parser)
+
+    def test_stix20_legacy_cluster_tag_round_trip(self):
+        from misp_stix_converter import MISPtoSTIX20Parser
+        self._check_legacy_cluster_tag_round_trip(MISPtoSTIX20Parser)
+
+    def test_stix20_legacy_cluster_tag_round_trip_as_tags(self):
+        from misp_stix_converter import MISPtoSTIX20Parser
+        self._check_legacy_cluster_tag_round_trip(
+            MISPtoSTIX20Parser, galaxies_as_tags=True
+        )
 
     def test_stix20_record_cluster_tagged_as_the_producer(self):
         # The event's producer tag is no Report or Grouping label: a
@@ -2936,12 +2956,14 @@ class TestInternalSTIX20Import(TestInternalSTIX2Import, TestSTIX20, TestSTIX20Im
         self._check_misp_event_features(event, report)
         galaxy = event.galaxies[0]
         cluster = galaxy.clusters[0]
-        self._assert_multiple_equal(galaxy.type, cluster.type, 'stix-2.0-malware')
-        self.assertEqual(galaxy.uuid, '17676fb9-d799-5a6e-9acb-e7c27b00c2a4')
+        self._check_shipped_galaxy(galaxy, 'stix-malware')
+        self.assertEqual(cluster.type, 'stix-malware')
+        self.assertEqual(cluster.uuid, stix_galaxy.id.split('--')[1])
+        self.assertEqual(cluster.meta['spec_version'], '2.0')
         self.assertEqual(cluster.value, stix_galaxy.x_misp_value)
         tag_names = {tag.name for tag in event.tags}
-        self.assertIn(f'misp-galaxy:{cluster.type}="{cluster.uuid}"', tag_names)
-        self.assertNotIn(f'misp-galaxy:{cluster.type}="{cluster.value}"', tag_names)
+        self.assertIn(f'misp-galaxy:stix-malware="{cluster.uuid}"', tag_names)
+        self.assertNotIn(f'misp-galaxy:stix-malware="{cluster.value}"', tag_names)
 
     def test_stix20_bundle_with_legacy_acs_marking_galaxies(self):
         self._check_bundle_with_legacy_acs_marking_galaxies(
@@ -2958,6 +2980,10 @@ class TestInternalSTIX20Import(TestInternalSTIX2Import, TestSTIX20, TestSTIX20Im
     def test_stix20_legacy_galaxies_round_trip(self):
         from misp_stix_converter import MISPtoSTIX20Parser
         self._check_legacy_galaxies_round_trip(MISPtoSTIX20Parser)
+
+    def test_stix20_legacy_galaxies_round_trip_as_tags(self):
+        from misp_stix_converter import MISPtoSTIX20Parser
+        self._check_legacy_galaxies_round_trip_as_tags(MISPtoSTIX20Parser)
 
     def test_stix20_carried_galaxy_uuid_round_trip(self):
         from misp_stix_converter import MISPtoSTIX20Parser

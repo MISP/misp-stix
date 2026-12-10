@@ -4819,6 +4819,15 @@ def get_event_with_unmapped_cluster_tag_names_by_uuid():
     )
 
 
+def get_event_with_legacy_cluster_tag_names_by_uuid():
+    # The same cluster tag, on the event and the records, for a cluster of a
+    # Legacy STIX Galaxy
+    legacy_event = get_event_with_custom_malware_galaxy('2.1')
+    return _event_with_cluster_tag_names_by_uuid(
+        legacy_event['Event']['Galaxy'][0], True, True
+    )
+
+
 def get_events_sharing_a_cluster_tag_name_by_uuid():
     # Two events whose attributes hold the same cluster, which the first
     # event holds itself as well
