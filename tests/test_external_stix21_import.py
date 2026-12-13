@@ -12,12 +12,44 @@ from ._test_stix_import import (
     UUIDv4, MISP_org_uuid)
 from copy import deepcopy
 from datetime import datetime, timezone
+from stix2.v21 import Bundle, DomainName, Grouping, ObservedData, Software
 from uuid import uuid5
 
 _ACS_EXTENSION_ID = 'extension-definition--3a65884d-005a-4290-8335-cb2d778a83ce'
 
 
 class TestExternalSTIX21Import(TestExternalSTIX2Import, TestSTIX21, TestSTIX21Import):
+
+    def test_shared_domain_attribute_timeline(self):
+        self._check_shared_observable_timeline(DomainName(value='example.test'), 'attributes')
+
+    def test_shared_software_object_timeline(self):
+        self._check_shared_observable_timeline(Software(name='Example Editor'), 'objects')
+
+    def _check_shared_observable_timeline(self, observable, collection):
+        def date(day):
+            return datetime(2026, 1, day, tzinfo=timezone.utc)
+
+        # The first observation's dates equal its modification timestamp,
+        # so it produces no explicit first_seen/last_seen on its own.
+        observations = [ObservedData(
+            created=date(modified), modified=date(modified),
+            first_observed=date(first), last_observed=date(last),
+            number_observed=1 if first == last else 2, object_refs=[observable.id]
+        ) for first, last, modified in ((4, 4, 4), (2, 6, 7), (3, 5, 8))]
+        grouping = Grouping(
+            name='Shared observable', context='unspecified',
+            object_refs=[item.id for item in observations] + [observable.id]
+        )
+        self.parser.load_stix_bundle(Bundle(grouping, *observations, observable))
+        self.parser.parse_stix_bundle()
+        self.assertFalse(self.parser.errors, self.parser.errors)
+        item, = getattr(self.parser.misp_event, collection)
+        self.assertEqual(item.first_seen, date(2))
+        self.assertEqual(item.last_seen, date(6))
+        self.assertEqual(item.timestamp, date(8))
+        for observation in observations:
+            self.assertIn(observation.id, item.comment)
 
     ############################################################################
     #                         MISP EVENT IMPORT TESTS.                         #
