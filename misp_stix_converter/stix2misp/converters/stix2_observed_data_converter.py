@@ -15,7 +15,6 @@ from .stix2converter import (
 from abc import ABCMeta
 from collections import defaultdict, deque
 from collections.abc import Generator
-from datetime import datetime
 from pymisp import MISPAttribute, MISPObject
 from stix2.v20.observables import (
     ArchiveExt, DomainName, EmailMIMEComponent, File as File_v20,
@@ -2675,14 +2674,14 @@ class ExternalSTIX2ObservedDataConverter(
             return
         time_fields = self._parse_timeline(observed_data)
         for field in ('timestamp', 'last_seen'):
-            if time_fields.get(field) is None:
-                continue
-            if time_fields[field] > misp_object.get(field, datetime.max):
-                setattr(misp_object, field, time_fields[field])
-        if time_fields.get('first_seen') is not None:
-            field = 'first_seen'
-            if time_fields[field] < misp_object.get(field, datetime.min):
-                misp_object.first_seen = time_fields[field]
+            incoming = time_fields.get(field)
+            current = misp_object.get(field)
+            if incoming is not None and (current is None or incoming > current):
+                setattr(misp_object, field, incoming)
+        first_seen = time_fields.get('first_seen')
+        current = misp_object.get('first_seen')
+        if first_seen is not None and (current is None or first_seen < current):
+            misp_object.first_seen = first_seen
         comment = f'Observed Data ID: {observed_data.id}'
         if misp_object.get('comment') is None:
             misp_object.comment = comment
