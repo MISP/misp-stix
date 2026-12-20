@@ -170,3 +170,55 @@ def test_withheld_target():
     ] == ['supersedes']
     assert uid('citation') in str(writer.warnings)
     assert uid('event-link') in str(writer.warnings)
+
+
+@pytest.mark.parametrize('kind', ['Attribute', 'Object', 'EventReport'])
+def test_flat_link_on_record_with_location_target(kind):
+    from .test_events import get_event_with_geolocation_object
+
+    event = example(False)
+    location = get_event_with_geolocation_object()['Event']['Object'][0]
+    event['Object'] = [location]
+    event['EventReport'] = [
+        dict(
+            uuid=uid('report'),
+            name='Review',
+            content='Where was the bulletin seen?',
+            timestamp=event['timestamp'],
+        )
+    ]
+    parent = event[kind][0]
+    parent['Note'] = [
+        dict(
+            uuid=uid('review'),
+            object_type=kind,
+            object_uuid=parent['uuid'],
+            note='Location under review',
+            distribution='0',
+        )
+    ]
+    parent['Relationship'] = [
+        dict(
+            **metadata('review-link', 'Note', 'review'),
+            relationship_type='cites',
+            related_object_type='Object',
+            related_object_uuid=location['uuid'],
+        )
+    ]
+    writer = MISPtoSTIX21Parser()
+    writer.parse_misp_event({'Event': event})
+    bundle = writer.bundle
+    links = {
+        obj.id: obj for obj in bundle.objects if obj.type == 'relationship'
+    }
+    link = links['relationship--' + uid('review-link')]
+    assert link.source_ref == 'note--' + uid('review')
+    assert link.target_ref == 'location--' + location['uuid']
+
+    reader = InternalSTIX2toMISPParser()
+    reader.load_stix_bundle(bundle)
+    reader.parse_stix_bundle()
+    restored = reader.misp_event[kind][0]
+    (record,) = restored.relationships
+    assert (record.object_type, record.object_uuid) == ('Note', uid('review'))
+    assert record.related_object_uuid == location['uuid']

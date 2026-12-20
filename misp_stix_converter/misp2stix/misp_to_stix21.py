@@ -251,18 +251,32 @@ class MISPtoSTIX21Parser(MISPtoSTIX2Parser):
         if marking_ids:
             object_args['object_marking_refs'] = marking_ids
 
+    @staticmethod
+    def _analyst_layers(event):
+        yield 'Event', event
+        for kind in ('Attribute', 'Object', 'EventReport'):
+            for row in event.get(kind) or ():
+                if not hasattr(row, 'get'):
+                    continue
+                yield kind, row
+                if kind == 'Object':
+                    for attribute in row.get('Attribute') or ():
+                        if hasattr(attribute, 'get'):
+                            yield 'Attribute', attribute
+
     def _parse_misp_event(self, misp_event):
         # PyMISP 3.0.0 replaces the explicit source of a flat Relationship
-        # with its container on load. Keep the original pair for that layout.
+        # with its container on load. Save the original pair on every layer.
         self._link_sources = {}
         if isinstance(misp_event, dict):
             event = misp_event.get('Event', misp_event)
-            for link in event.get('Relationship') or ():
-                if (isinstance(link, dict) and link.get('uuid')
-                        and link.get('object_type')):
-                    self._link_sources[link['uuid']] = (
-                        link['object_type'], link.get('object_uuid')
-                    )
+            for _, layer in self._analyst_layers(event):
+                for link in layer.get('Relationship') or ():
+                    if (isinstance(link, dict) and link.get('uuid')
+                            and link.get('object_type') and link.get('object_uuid')):
+                        self._link_sources[link['uuid']] = (
+                            link['object_type'], link['object_uuid']
+                        )
         super()._parse_misp_event(misp_event)
 
     @staticmethod
@@ -279,11 +293,7 @@ class MISPtoSTIX21Parser(MISPtoSTIX2Parser):
         # All event layers have now been emitted, including forward targets.
         report = stix_objects[0]
         event = self._misp_event
-        layers = [('Event', event)]
-        for kind in ('Attribute', 'Object', 'EventReport'):
-            layers.extend((kind, row) for row in event.get(kind, []))
-        for obj in event.get('Object', []):
-            layers.extend(('Attribute', row) for row in obj['Attribute'])
+        layers = list(self._analyst_layers(event))
         for _, layer in tuple(layers):
             for kind in ('Note', 'Opinion'):
                 layers.extend((kind, row) for row in layer.get(kind, []))
@@ -293,7 +303,7 @@ class MISPtoSTIX21Parser(MISPtoSTIX2Parser):
         refs = {}
         for ref in self.object_refs:
             kind, uuid = ref.split('--', 1)
-            if kind in (*_NOTE_REFERENCE_TYPES, 'opinion', 'note'):
+            if kind in (*_NOTE_REFERENCE_TYPES, 'location', 'opinion', 'note'):
                 refs.setdefault(uuid, ref)
         endpoints = {(kind, row['uuid']): refs[row['uuid']]
                      for kind, row in layers if row.get('uuid') in refs}
