@@ -14,10 +14,12 @@ from base64 import b64encode
 from collections import defaultdict
 from datetime import datetime
 from math import isfinite
+from re import fullmatch
 from pycountry import countries
 from pymisp import (
     MISPAttribute, MISPEventReport, MISPGalaxy, MISPGalaxyCluster, MISPNote,
     MISPObject, MISPOpinion)
+from stix2.exceptions import STIXError
 from stix2.properties import (
     BinaryProperty, BooleanProperty, DictionaryProperty, IDProperty,
     ListProperty, ReferenceProperty, StringProperty, TimestampProperty)
@@ -249,12 +251,106 @@ class MISPtoSTIX21Parser(MISPtoSTIX2Parser):
         if marking_ids:
             object_args['object_marking_refs'] = marking_ids
 
+    def _parse_misp_event(self, misp_event):
+        # PyMISP 3.0.0 replaces the explicit source of a flat Relationship
+        # with its container on load. Keep the original pair for that layout.
+        self._link_sources = {}
+        if isinstance(misp_event, dict):
+            event = misp_event.get('Event', misp_event)
+            for link in event.get('Relationship') or ():
+                if (isinstance(link, dict) and link.get('uuid')
+                        and link.get('object_type')):
+                    self._link_sources[link['uuid']] = (
+                        link['object_type'], link.get('object_uuid')
+                    )
+        super()._parse_misp_event(misp_event)
+
+    @staticmethod
+    def _analyst_refs(record, stix_objects):
+        parent = record.get('object_type')
+        if parent in ('Note', 'Opinion') and record.get('object_uuid'):
+            return [f"{parent.lower()}--{record['object_uuid']}"]
+        return [obj['id'] for obj in stix_objects]
+
+    def _handle_analyst_data(self, *stix_objects, data_layer=None):
+        super()._handle_analyst_data(*stix_objects, data_layer=data_layer)
+        if data_layer is not None:
+            return
+        # All event layers have now been emitted, including forward targets.
+        report = stix_objects[0]
+        event = self._misp_event
+        layers = [('Event', event)]
+        for kind in ('Attribute', 'Object', 'EventReport'):
+            layers.extend((kind, row) for row in event.get(kind, []))
+        for obj in event.get('Object', []):
+            layers.extend(('Attribute', row) for row in obj['Attribute'])
+        for _, layer in tuple(layers):
+            for kind in ('Note', 'Opinion'):
+                layers.extend((kind, row) for row in layer.get(kind, []))
+        if not any(layer.get('Relationship') for _, layer in layers):
+            return
+        # Never substitute a raw SCO for the Observed Data carrying it.
+        refs = {}
+        for ref in self.object_refs:
+            kind, uuid = ref.split('--', 1)
+            if kind in (*_NOTE_REFERENCE_TYPES, 'opinion', 'note'):
+                refs.setdefault(uuid, ref)
+        endpoints = {(kind, row['uuid']): refs[row['uuid']]
+                     for kind, row in layers if row.get('uuid') in refs}
+        endpoints['Event', event['uuid']] = report['id']
+        seen = set()
+        for kind, layer in layers:
+            for link in layer.get('Relationship', []):
+                uuid = link.get('uuid')
+                if uuid and uuid in seen:
+                    continue
+                seen.add(uuid)
+                source = self._link_sources.get(uuid, (
+                    link.get('object_type', kind),
+                    link.get('object_uuid', layer['uuid'])
+                ))
+                target = (link.get('related_object_type'),
+                          link.get('related_object_uuid'))
+                verb = link.get('relationship_type', '')
+                if (not uuid or source not in endpoints or target not in endpoints
+                        or not isinstance(verb, str)
+                        or not fullmatch('[a-z][a-z0-9-]*', verb)):
+                    self._add_warning(
+                        f'Skipping Analyst Relationship {uuid}: missing UUID, '
+                        'unresolved endpoint or unsupported STIX verb'
+                    )
+                    continue
+                if str(link.get('distribution', 0)) != '0':
+                    self._add_warning(
+                        'Analyst Relationship distribution cannot be transferred '
+                        'in STIX. Review the audience before sharing.'
+                    )
+                args = {
+                    'id': f'relationship--{uuid}', 'relationship_type': verb,
+                    'labels': ['misp:context-layer="Analyst Relationship"'],
+                    'source_ref': endpoints[source],
+                    'target_ref': endpoints[target], 'allow_custom': True,
+                }
+                self._set_fixed_value(args, 'source_type', source[0])
+                self._set_fixed_value(args, 'target_type', target[0])
+                if link.get('authors'):
+                    self._set_fixed_value(args, 'authors', link['authors'])
+                try:
+                    args.update(self._handle_analyst_time_fields(report, link))
+                    relationship = self._create_relationship(args)
+                except (TypeError, ValueError, STIXError) as error:
+                    self._add_warning(
+                        f'Skipping Analyst Relationship {uuid}: {error}'
+                    )
+                    continue
+                getattr(self, self._results_handling_method)(relationship)
+
     def _handle_note_data(self, note: MISPNote | dict,
                           *stix_objects: tuple[_STIX_OBJECT_TYPING]):
         note_args = {
             'content': note['note'], 'id': f"note--{note['uuid']}",
             'labels': ['misp:context-layer="Analyst Note"'],
-            'object_refs': [obj['id'] for obj in stix_objects],
+            'object_refs': self._analyst_refs(note, stix_objects),
             **dict(self._handle_analyst_time_fields(stix_objects[0], note))
         }
         if note.get('authors'):
@@ -274,7 +370,7 @@ class MISPtoSTIX21Parser(MISPtoSTIX2Parser):
             'id': f"opinion--{opinion['uuid']}",
             'labels': ['misp:context-layer="Analyst Opinion"'],
             'opinion': self._parse_opinion_level(opinion_value),
-            'object_refs': [obj['id'] for obj in stix_objects],
+            'object_refs': self._analyst_refs(opinion, stix_objects),
             **dict(self._handle_analyst_time_fields(stix_objects[0], opinion))
         }
         self._set_fixed_value(opinion_args, 'opinion', opinion_value)

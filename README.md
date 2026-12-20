@@ -11,6 +11,27 @@ MISP-STIX-converter is a Python library (>=3.11) to handle all the conversions b
 
 The package is available as [misp-stix](https://pypi.org/project/misp-stix/) in PyPI.
 
+## Analyst Data in STIX 2.1 event exchange
+
+Notes and Opinions addressing a Note or Opinion use that record's STIX ID in
+`object_refs`. For example, a disagreement about a correction stays on the
+correction. Its numeric score describes agreement with that statement.
+
+A MISP Analyst Relationship is a STIX Relationship labelled
+`misp:context-layer="Analyst Relationship"`. Its ID, source, target, verb and
+timestamps use the standard fields. The MISP property extension carries
+`source_type`, `target_type` and optional `authors`. Internal import uses this
+label to keep these records separate from Object References. Use an event
+dictionary if an older PyMISP release would replace explicit sources on load.
+
+Use this for links within one event where each endpoint has its own STIX
+representation and retains its UUID. Review warnings for omitted links,
+including withheld or cross-event targets and verbs outside the STIX vocabulary
+syntax. A partner must retain the label and extension for reconstruction.
+Filter the input for the recipient before conversion. STIX does not enforce
+MISP distribution or sharing groups. Imported Analyst Relationships default to
+organisation only. Check both endpoints, authors and distribution before reuse.
+
 ## Features
 
 - **Bidirectional conversion** — Full support for MISP to STIX 1.x (1.1.1 and 1.2), STIX 2.x (2.0 and 2.1), and back to MISP standard format.

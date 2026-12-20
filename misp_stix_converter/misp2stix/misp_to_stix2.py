@@ -1552,7 +1552,7 @@ class MISPtoSTIX2Parser(MISPtoSTIXParser, metaclass=ABCMeta):
             self._handle_markings(vulnerability_args, markings)
         vulnerability = self._create_vulnerability(vulnerability_args)
         getattr(self, self._results_handling_method)(vulnerability)
-        self._handle_analyst_data(vulnerability, attribute)
+        self._handle_analyst_data(vulnerability, data_layer=attribute)
         if attribute.get('Sighting'):
             self._handle_sightings(attribute['Sighting'], vulnerability_id)
 
