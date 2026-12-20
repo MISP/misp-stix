@@ -19,7 +19,8 @@ from .stix2_to_misp import (
     _OPINION_TYPING, _SDO_TYPING)
 from collections import defaultdict
 from pymisp import (
-    MISPAttribute, MISPEvent, MISPEventReport, MISPGalaxy, MISPObject, MISPSighting)
+    MISPAttribute, MISPEvent, MISPEventReport, MISPGalaxy, MISPObject,
+    MISPRelationship, MISPSighting)
 from stix2.v20.sdo import CustomObject as CustomObject_v20
 from stix2.v20.sro import Sighting as Sighting_v20
 from stix2.v21.sdo import CustomObject as CustomObject_v21
@@ -178,6 +179,81 @@ class InternalSTIX2toMISPParser(STIX2toMISPParser):
                 self._sighting = defaultdict(lambda: defaultdict(list))
                 self._sighting['opinion'][object_ref].append(opinion)
 
+    def _reset_bundle_state(self):
+        super()._reset_bundle_state()
+        self._analyst_links = {}
+        self._event_refs = set()
+
+    def _load_relationship(self, relationship):
+        labels = relationship.get('labels', [])
+        if 'misp:context-layer="Analyst Relationship"' not in labels:
+            return super()._load_relationship(relationship)
+        self._analyst_links[relationship['id']] = _as_custom_syntax(
+            relationship, self
+        )
+
+    def _add_analyst_data(self, data_layer, reference):
+        super()._add_analyst_data(data_layer, reference)
+        # PyMISP carries replies on the outer layer with an explicit parent.
+        pending = [reference]
+        seen = {reference}
+        while pending:
+            parent = pending.pop()
+            for ref in self._analyst_data.get(parent, ()):
+                if ref in seen:
+                    continue
+                seen.add(ref)
+                kind = ref.split('--')[0]
+                if kind not in ('note', 'opinion'):
+                    continue
+                record = getattr(self, f'_{kind}')[ref]
+                getattr(data_layer, f'add_{kind}')(
+                    **record, object_type=parent.split('--')[0].title(),
+                    object_uuid=self._sanitise_uuid(parent)
+                )
+                pending.append(ref)
+
+    def _handle_unparsed_content(self):
+        super()._handle_unparsed_content()
+        refs, self._event_refs = self._event_refs, set()
+        if not self._analyst_links:
+            return
+        event = self.misp_event
+        layers = [('Event', event)]
+        for kind in ('Attribute', 'Object', 'EventReport'):
+            layers.extend((kind, row) for row in event.get(kind, []))
+        endpoints = {}
+        for kind, layer in layers:
+            endpoints[kind, layer.uuid] = layer
+            for child in ('Note', 'Opinion'):
+                for row in layer.get(child, []):
+                    endpoints[child, row.uuid] = layer
+        for ref, link in self._analyst_links.items():
+            if refs and ref not in refs:
+                continue
+            source = (link.get('x_misp_source_type'),
+                      self._sanitise_uuid(link['source_ref']))
+            target = (link.get('x_misp_target_type'),
+                      self._sanitise_uuid(link['target_ref']))
+            if (not isinstance(source[0], str) or not isinstance(target[0], str)
+                    or source not in endpoints or target not in endpoints):
+                self._add_warning(f'Skipping {ref}: unresolved Analyst endpoint')
+                continue
+            layer = endpoints[source]
+            # Older PyMISP add_relationship always infers the container as
+            # source. Load explicitly so a Note retains its own links.
+            record = MISPRelationship()
+            record.from_dict(
+                uuid=self._sanitise_uuid(ref), parent=layer, contained=True,
+                object_type=source[0], object_uuid=source[1],
+                related_object_type=target[0], related_object_uuid=target[1],
+                relationship_type=link['relationship_type'],
+                created=self._stix_date(link['created']),
+                modified=self._stix_date(link['modified']),
+                authors=link.get('x_misp_authors', ''), distribution=0
+            )
+            layer.relationships.append(record)
+
     def _load_sighting(self, sighting: _SIGHTING_TYPING):
         sighting_of_ref = self._sanitise_uuid(sighting['sighting_of_ref'])
         try:
@@ -198,6 +274,7 @@ class InternalSTIX2toMISPParser(STIX2toMISPParser):
             attribute.add_sighting(misp_sighting)
 
     def _handle_object_refs(self, object_refs: list):
+        self._event_refs.update(object_refs)
         for object_ref in object_refs:
             object_type = object_ref.split('--')[0]
             if object_type in self._mapping.observable_object_types():
