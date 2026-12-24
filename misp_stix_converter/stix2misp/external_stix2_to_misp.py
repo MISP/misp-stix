@@ -159,8 +159,14 @@ class ExternalSTIX2toMISPParser(STIX2toMISPParser, ExternalSTIXtoMISPParser):
     def _partition_stix_objects(self, stix_objects: list) -> tuple[list]:
         partitioned = []
         object_refs = set()
+        # Match the carrier stores' last-occurrence rule even when the
+        # replacement has no extensions or uses different definitions.
+        carriers = {}
         for stix_object in stix_objects:
-            self._collect_property_extensions(stix_object)
+            if stix_object.get('extensions'):
+                carriers[stix_object['id']] = stix_object
+            else:
+                carriers.pop(stix_object['id'], None)
             if stix_object['type'] in ('grouping', 'report'):
                 self._load_stix_object(stix_object)
                 object_refs.update(stix_object['object_refs'])
@@ -170,6 +176,8 @@ class ExternalSTIX2toMISPParser(STIX2toMISPParser, ExternalSTIXtoMISPParser):
             partitioned.append(stix_object)
             if stix_object['type'] not in ('relationship', 'sighting'):
                 object_refs.update(self._extract_object_refs(stix_object))
+        for carrier in carriers.values():
+            self._collect_property_extensions(carrier)
         return partitioned, object_refs
 
     ############################################################################

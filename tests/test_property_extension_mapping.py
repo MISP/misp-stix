@@ -80,6 +80,40 @@ class TestPropertyExtensionMapping(unittest.TestCase):
                 self.assertFalse(self.parser.misp_event.objects)
                 self.assertIn('Unmapped STIX properties', self.parser.warnings[bundle.id][-1])
 
+    def test_replacement_carrier_removes_old_extension_and_warnings(self):
+        old = _tool(product='Removed', extra='Also removed')
+        replacement = v21.Tool(
+            id=old.id, name='Replacement', created=old.created,
+            modified='2099-01-01T00:00:00.000Z'
+        )
+        bundle = v21.Bundle(old, replacement)
+        self.parser.load_stix_bundle(bundle)
+        self.parser.parse_stix_bundle()
+        event = self.parser.misp_event
+        self.assertEqual(event.galaxies[0].clusters[0].value, 'Replacement')
+        self.assertFalse(event.objects)
+        warnings = self.parser.warnings[bundle.id]
+        self.assertTrue(any('Duplicate STIX object id' in w for w in warnings))
+        self.assertFalse(any(_EXTENSION in w for w in warnings))
+
+    def test_replacement_can_change_extension_definition(self):
+        old = _tool(product='Removed')
+        other = 'extension-definition--24a6fc90-afe5-4ba2-88d2-c31ada1c11fb'
+        replacement = v21.Tool(
+            id=old.id, name='Replacement', created=old.created,
+            modified='2099-01-01T00:00:00.000Z',
+            extensions={other: {
+                'extension_type': 'property-extension', 'product': 'Current'
+            }}
+        )
+        parser = ExternalSTIX2toMISPParser(
+            extension_mappings={_EXTENSION: _RULE, other: _RULE}
+        )
+        parser.load_stix_bundle(v21.Bundle(old, replacement))
+        parser.parse_stix_bundle()
+        software, = parser.misp_event.objects
+        self.assertEqual(software.attributes[0].value, 'Current')
+
     def test_invalid_configuration_is_rejected(self):
         for spec in (dict(_RULE, template='bad/name'),
                      dict(_RULE, fields={'product': 'unknown'}),
