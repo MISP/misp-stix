@@ -74,6 +74,7 @@ class ExternalSTIX2toMISPParser(STIX2toMISPParser, ExternalSTIXtoMISPParser):
 
     def _reset_bundle_state(self):
         super()._reset_bundle_state()
+        self._cluster_edges = defaultdict(list)
         try:
             del self.__standalone_object_refs
         except AttributeError:
@@ -146,6 +147,12 @@ class ExternalSTIX2toMISPParser(STIX2toMISPParser, ExternalSTIXtoMISPParser):
         except AttributeError:
             self._observable = {observable['id']: to_load}
 
+    def _load_relationship(self, relationship):
+        super()._load_relationship(relationship)
+        # Keep full STIX IDs until we know which endpoints became clusters.
+        # The attribute/object index drops the type and uses the source UUID.
+        self._cluster_edges[relationship['source_ref']].append(relationship)
+
     def _load_sighting(self, sighting: _SIGHTING_TYPING):
         sighting_of_ref = self._sanitise_uuid(sighting['sighting_of_ref'])
         try:
@@ -171,6 +178,9 @@ class ExternalSTIX2toMISPParser(STIX2toMISPParser, ExternalSTIXtoMISPParser):
     def _handle_object_refs(self, object_refs: list):
         for object_ref in object_refs:
             object_type = object_ref.split('--')[0]
+            if object_type == 'relationship':
+                self._parsed_object_refs.add(object_ref)
+                continue
             if object_type in self._mapping.object_type_refs_to_skip():
                 continue
             if object_type in self._mapping.observable_object_types():
@@ -266,6 +276,47 @@ class ExternalSTIX2toMISPParser(STIX2toMISPParser, ExternalSTIXtoMISPParser):
                         f'{object_id}: {_traceback}'
                     )
         super()._handle_unparsed_content()
+
+    def _parse_galaxy_relationships(self):
+        # External clusters have organisation-specific UUIDs. Resolve both
+        # endpoints through the clusters selected for this event, then attach
+        # the relation to the copies PyMISP made when assembling galaxies.
+        clusters = {
+            ref: entry['cluster'] for ref, entry in self._clusters.items()
+            if self.misp_event.uuid in entry['used']
+            and not isinstance(entry['cluster'], list)
+        }
+        standalone = set(getattr(self, 'standalone_object_refs', ()))
+        edges = defaultdict(dict)
+        for ref, source in clusters.items():
+            for relation in self._cluster_edges.get(ref, ()):
+                if (not self.single_event
+                        and relation['id'] not in self._parsed_object_refs
+                        and relation['id'] not in standalone):
+                    continue
+                target = clusters.get(relation['target_ref'])
+                if target is not None:
+                    key = (source.type, source.uuid)
+                    edges[key][target.uuid, relation['relationship_type']] = None
+        if not edges:
+            return
+        seen = set()
+        for galaxy in self._event_and_attribute_galaxies():
+            # The attributes of a MISP object can share a galaxy instance.
+            if id(galaxy) in seen:
+                continue
+            seen.add(id(galaxy))
+            for cluster in galaxy.clusters:
+                for target, kind in edges.get((cluster.type, cluster.uuid), ()):
+                    cluster.add_cluster_relation(target, kind)
+
+    def _event_and_attribute_galaxies(self):
+        yield from self.misp_event.galaxies
+        for attribute in self.misp_event.attributes:
+            yield from attribute.galaxies
+        for obj in self.misp_event.objects:
+            for attribute in obj.attributes:
+                yield from attribute.galaxies
 
     def _parse_loaded_features(self):
         if hasattr(self, '_observable'):
