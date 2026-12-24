@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
+import json
+
 from .exceptions import UnknownParsingFunctionError, UnknownStixObjectTypeError
 from .external_stix2_mapping import ExternalSTIX2toMISPMapping
 from .converters import (
@@ -52,8 +54,10 @@ class ExternalSTIX2toMISPParser(STIX2toMISPParser, ExternalSTIXtoMISPParser):
     def parse_stix_bundle(
             self, cluster_distribution: Optional[int] = 0,
             cluster_sharing_group_id: Optional[int] = None,
-            organisation_uuid: Optional[str] = None, **kwargs):
+            organisation_uuid: Optional[str] = None,
+            galaxy_relationship_notes: bool = False, **kwargs):
         self._set_parameters(**kwargs)
+        self._galaxy_relationship_notes = galaxy_relationship_notes
         self._set_cluster_distribution(
             cluster_distribution, cluster_sharing_group_id
         )
@@ -288,6 +292,7 @@ class ExternalSTIX2toMISPParser(STIX2toMISPParser, ExternalSTIXtoMISPParser):
         }
         standalone = set(getattr(self, 'standalone_object_refs', ()))
         edges = defaultdict(dict)
+        records = {}
         for ref, source in clusters.items():
             for relation in self._cluster_edges.get(ref, ()):
                 if (not self.single_event
@@ -298,6 +303,12 @@ class ExternalSTIX2toMISPParser(STIX2toMISPParser, ExternalSTIXtoMISPParser):
                 if target is not None:
                     key = (source.type, source.uuid)
                     edges[key][target.uuid, relation['relationship_type']] = None
+                    if self._galaxy_relationship_notes:
+                        # Keep distinct actions even when the galaxy can
+                        # express them with just one directed relation.
+                        records[relation['id']] = (relation, source, target)
+        for relation, source, target in records.values():
+            self._add_relationship_note(relation, source, target)
         if not edges:
             return
         seen = set()
@@ -309,6 +320,34 @@ class ExternalSTIX2toMISPParser(STIX2toMISPParser, ExternalSTIXtoMISPParser):
             for cluster in galaxy.clusters:
                 for target, kind in edges.get((cluster.type, cluster.uuid), ()):
                     cluster.add_cluster_relation(target, kind)
+
+    def _add_relationship_note(self, relation, source, target):
+        if relation.get('object_marking_refs') or relation.get('granular_markings'):
+            self._add_warning(
+                f"Skipped note for marked STIX relationship {relation['id']}"
+            )
+            return
+        record = {
+            field: relation[field]
+            for field in ('id', 'source_ref', 'relationship_type', 'target_ref',
+                          'description', 'confidence', 'created_by_ref')
+            if field in relation
+        }
+        record.update(
+            galaxy_cluster_uuid=str(source.uuid),
+            referenced_galaxy_cluster_uuid=str(target.uuid)
+        )
+        # Scope the note to this event. Several reports may cite the same
+        # STIX relationship, but a MISP note has exactly one parent.
+        self.misp_event.add_note(
+            note=json.dumps(record, sort_keys=True),
+            uuid=self._create_v5_uuid(
+                f"{self.misp_event.uuid} - relationship note - {relation['id']}"
+            ),
+            created=self._stix_date(relation['created']),
+            modified=self._stix_date(relation['modified']),
+            distribution=0
+        )
 
     def _event_and_attribute_galaxies(self):
         yield from self.misp_event.galaxies

@@ -293,6 +293,29 @@ from misp_stix_converter.tools import stix1_framing, stix1_attributes_framing
 from misp_stix_converter.tools import stix20_framing, stix21_framing
 ```
 
+#### Keeping individual STIX relationships between galaxy clusters
+
+When distinct STIX relationships describe the same action type between
+two clusters, a galaxy can represent them with one directed link. To keep
+their individual IDs and descriptions as well, enable event notes on the
+external parser.
+
+```python
+from misp_stix_converter import ExternalSTIX2toMISPParser
+
+parser = ExternalSTIX2toMISPParser()
+parser.load_stix_bundle(bundle)
+parser.parse_stix_bundle(galaxy_relationship_notes=True)
+```
+
+Each resolved relationship gets an organisation-only MISP Note with a JSON
+body containing the STIX identifiers, predicate, both MISP cluster UUIDs
+and any description, confidence and creator reference. The note UUID is
+stable per event and relationship ID. Notes are off by default and require
+galaxies in container mode. The parser skips marked relationships with a
+warning because the note cannot express their markings. The notes preserve
+context for readers. Export does not reconstruct STIX relationships from them.
+
 Given a MISP Event (with its metadata fields, attributes, objects, galaxies and tags), declared in an `event` variable in Python dict format, you can get the result of a conversion into one of the supported STIX versions:
 
 - Convert a MISP Event in STIX1:
