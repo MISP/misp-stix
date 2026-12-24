@@ -89,13 +89,55 @@ class ExternalSTIX2toMISPParser(STIX2toMISPParser, ExternalSTIXtoMISPParser):
             if object_id not in object_refs:
                 standalone_objects[object_id] = None
             self._load_stix_object(stix_object)
+        self._report_relationship_losses(stix_objects)
         if standalone_objects:
             self.__standalone_object_refs = tuple(standalone_objects)
+
+    def _report_relationship_losses(self, stix_objects):
+        # Wait until every endpoint has had a chance to load. A relationship
+        # can precede both endpoints, and the sender may omit one entirely.
+        edges = {}
+        for obj in stix_objects:
+            if obj['type'] != 'relationship':
+                continue
+            source, target = obj['source_ref'], obj['target_ref']
+            missing = [ref for ref in (source, target)
+                       if ref not in self._loaded_object_ids]
+            if missing:
+                self._add_warning(
+                    f"STIX relationship {obj['id']} has unloaded endpoints: "
+                    f"{', '.join(missing)}"
+                )
+                continue
+            key = (source, obj['relationship_type'], target)
+            previous = edges.setdefault(key, obj['id'])
+            if previous != obj['id']:
+                self._add_warning(
+                    f"STIX relationships {previous} and {obj['id']} share "
+                    "one reference in the relationship index"
+                )
+
+    def _report_property_extensions(self, obj):
+        # Marking Definitions have their own extension handlers (TLP, ACS).
+        # A definition alone says nothing about whether it was used.
+        if obj['type'] == 'marking-definition':
+            return
+        for identifier, body in obj.get('extensions', {}).items():
+            if (not identifier.startswith('extension-definition--')
+                    or body.get('extension_type') != 'property-extension'):
+                continue
+            fields = sorted(set(body) - {'extension_type'})
+            if fields:
+                self._add_warning(
+                    f"Unmapped STIX properties on {obj['id']} in "
+                    f"{identifier}: {', '.join(fields)}"
+                )
 
     def _partition_stix_objects(self, stix_objects: list) -> tuple[list]:
         partitioned = []
         object_refs = set()
         for stix_object in stix_objects:
+            self._report_property_extensions(stix_object)
             if stix_object['type'] in ('grouping', 'report'):
                 self._load_stix_object(stix_object)
                 object_refs.update(stix_object['object_refs'])

@@ -961,19 +961,24 @@ class TestExternalSTIX21Import(TestExternalSTIX2Import, TestSTIX21, TestSTIX21Im
             TestExternalSTIX21Bundles.get_bundle_with_extension_definitions().serialize()
         )
 
-        def convert(content):
+        def convert(content, expected_warnings):
             parser = ExternalSTIX2toMISPParser()
             parser.load_stix_bundle(dict_to_stix2(content, allow_custom=True))
             parser.parse_stix_bundle()
             self.assertEqual(dict(parser.errors), {})
-            self.assertEqual(dict(parser.warnings), {})
+            self.assertEqual(parser.warnings, expected_warnings)
             return json.loads(parser.misp_event.to_json())
 
         without_extension = deepcopy(content)
         for stix_object in without_extension['objects']:
             stix_object.pop('extensions', None)
-        event = convert(content)
-        self.assertEqual(event, convert(without_extension))
+        carrier = next(o for o in content['objects'] if 'extensions' in o)
+        extension_id, = carrier['extensions']
+        event = convert(content, {content['id']: [
+            f"Unmapped STIX properties on {carrier['id']} in "
+            f"{extension_id}: original_names, text"
+        ]})
+        self.assertEqual(event, convert(without_extension, {}))
         self.assertIn(
             '8.8.8.8', [attribute['value'] for attribute in event['Attribute']]
         )
