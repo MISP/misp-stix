@@ -430,6 +430,38 @@ On external STIX 2 import, warnings identify unmapped property extension fields 
 
 A STIX 1 conversion that yields an event with no attribute, object or galaxy is not a success either: the parser raises `MissingSTIXContentError` - naming the number of errors recorded on the way, when the content was there but could not be read - and the conversion functions report it in `errors` instead of writing an empty event.
 
+### Mapping STIX 2.1 property extensions to local templates
+
+An external parser can create an additional MISP object for a property
+extension. Supply a local mapping keyed by extension definition ID. The
+example uses an illustrative ID and the installed `software` template.
+
+```python
+from misp_stix_converter import ExternalSTIX2toMISPParser
+
+parser = ExternalSTIX2toMISPParser(extension_mappings={
+    'extension-definition--762cf791-3a4b-46f6-9567-1ac06ef870e5': {
+        'object_type': 'tool',
+        'template': 'software',
+        'fields': {'product': 'name', 'provider': 'vendor'}
+    }
+})
+parser.load_stix_bundle(bundle)
+parser.parse_stix_bundle()
+```
+
+Only the configured carrier type and named fields are eligible. The parser
+reads no remote schemas. It accepts strings and lists of strings for text
+relations and checks required fields and multiplicity before adding an
+object. A generated object is organisation-only, with correlation and IDS
+export disabled for its attributes. Its comment identifies the carrier and
+extension. The standard carrier conversion still runs.
+
+Mappings are off by default. Marked carriers and unsupported values remain
+unmapped and appear in diagnostics. When splitting a bundle into multiple
+events, the parser only maps carriers listed directly by each report or
+grouping. A mapping does not define an inverse STIX export.
+
 ### Samples and examples
 
 Various examples are provided and used by the different tests scripts in the [tests](tests/) directory.

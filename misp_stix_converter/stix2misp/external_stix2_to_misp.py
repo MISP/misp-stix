@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 
 from .exceptions import UnknownParsingFunctionError, UnknownStixObjectTypeError
+from .extension_mapping import PropertyExtensionMapping
 from .external_stix2_mapping import ExternalSTIX2toMISPMapping
 from .converters import (
     ExternalSTIX2AttackPatternConverter, ExternalSTIX2CampaignConverter,
@@ -45,8 +46,12 @@ class ExternalSTIX2toMISPParser(STIX2toMISPParser, ExternalSTIXtoMISPParser):
         'vulnerability': ExternalSTIX2VulnerabilityConverter,
     }
 
-    def __init__(self):
+    def __init__(self, *, extension_mappings: Optional[dict] = None):
         super().__init__()
+        self._extension_mappings = {
+            key: PropertyExtensionMapping(**spec)
+            for key, spec in (extension_mappings or {}).items()
+        }
         self._mapping = ExternalSTIX2toMISPMapping
 
     def parse_stix_bundle(
@@ -59,6 +64,12 @@ class ExternalSTIX2toMISPParser(STIX2toMISPParser, ExternalSTIXtoMISPParser):
         )
         self._set_organisation_uuid(organisation_uuid)
         self._parse_stix_bundle()
+        for (ref, identifier), (_, fields) in self._property_extensions.items():
+            if fields:
+                self._add_warning(
+                    f"Unmapped STIX properties on {ref} in "
+                    f"{identifier}: {', '.join(sorted(fields))}"
+                )
 
     def _extract_object_refs(self, stix_object) -> Iterator[str]:
         for field, value in stix_object.items():
@@ -80,6 +91,8 @@ class ExternalSTIX2toMISPParser(STIX2toMISPParser, ExternalSTIXtoMISPParser):
             pass
 
     def _load_stix_bundle(self, bundle: _BUNDLE_TYPING):
+        self._property_extensions = {}
+        self._extension_refs = set()
         stix_objects, object_refs = self._partition_stix_objects(
             getattr(bundle, 'objects', [])
         )
@@ -117,7 +130,7 @@ class ExternalSTIX2toMISPParser(STIX2toMISPParser, ExternalSTIXtoMISPParser):
                     "one reference in the relationship index"
                 )
 
-    def _report_property_extensions(self, obj):
+    def _collect_property_extensions(self, obj):
         # Marking Definitions have their own extension handlers (TLP, ACS).
         # A definition alone says nothing about whether it was used.
         if obj['type'] == 'marking-definition':
@@ -126,18 +139,28 @@ class ExternalSTIX2toMISPParser(STIX2toMISPParser, ExternalSTIXtoMISPParser):
             if (not identifier.startswith('extension-definition--')
                     or body.get('extension_type') != 'property-extension'):
                 continue
-            fields = sorted(set(body) - {'extension_type'})
+            fields = set(body) - {'extension_type'}
             if fields:
-                self._add_warning(
-                    f"Unmapped STIX properties on {obj['id']} in "
-                    f"{identifier}: {', '.join(fields)}"
-                )
+                self._property_extensions[obj['id'], identifier] = obj, fields
+
+    def _map_property_extensions(self):
+        for (ref, identifier), (obj, fields) in self._property_extensions.items():
+            mapping = self._extension_mappings.get(identifier)
+            if mapping is None or ref not in self._loaded_object_ids:
+                continue
+            # A carrier shared by reports gets an independent object in each.
+            # Do not copy unassigned extensions into every event in a split.
+            if not self.single_event and ref not in self._extension_refs:
+                continue
+            body = obj['extensions'][identifier]
+            fields.difference_update(mapping.convert(self, obj, identifier, body))
+        self._extension_refs.clear()
 
     def _partition_stix_objects(self, stix_objects: list) -> tuple[list]:
         partitioned = []
         object_refs = set()
         for stix_object in stix_objects:
-            self._report_property_extensions(stix_object)
+            self._collect_property_extensions(stix_object)
             if stix_object['type'] in ('grouping', 'report'):
                 self._load_stix_object(stix_object)
                 object_refs.update(stix_object['object_refs'])
@@ -211,6 +234,8 @@ class ExternalSTIX2toMISPParser(STIX2toMISPParser, ExternalSTIXtoMISPParser):
                     attribute.add_sighting(misp_sighting)
 
     def _handle_object_refs(self, object_refs: list):
+        if self._extension_mappings:
+            self._extension_refs.update(object_refs)
         for object_ref in object_refs:
             object_type = object_ref.split('--')[0]
             if object_type in self._mapping.object_type_refs_to_skip():
@@ -244,6 +269,8 @@ class ExternalSTIX2toMISPParser(STIX2toMISPParser, ExternalSTIXtoMISPParser):
                         attribute.add_sighting(misp_sighting)
 
     def _handle_unparsed_content(self):
+        if self._extension_mappings:
+            self._map_property_extensions()
         if hasattr(self, 'standalone_object_refs'):
             for object_ref in self.standalone_object_refs:
                 if object_ref in self._parsed_object_refs:
