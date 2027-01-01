@@ -1,4 +1,5 @@
 import ast
+import re
 import stix2patterns.v20.object_validator as validator_v20
 import stix2patterns.v21.object_validator as validator_v21
 from antlr4 import CommonTokenStream, InputStream, ParseTreeWalker
@@ -12,6 +13,12 @@ from stix2patterns.v21.grammars.STIXPatternLexer import STIXPatternLexer as lexe
 from stix2patterns.v21.grammars.STIXPatternParser import STIXPatternParser as parser_v21
 from stix2patterns.v21.inspector import InspectionListener as inspector_v21
 from typing import Union
+
+_SET_LITERAL_TOKEN_RE = re.compile(
+    r"'(?:\\.|[^'\\])*'"
+    r'|"(?:\\.|[^"\\])*"'
+    r"|([\(,]\s*)[th](?='(?:\\.|[^'\\])*')"
+)
 
 
 class STIX2PatternParser:
@@ -118,8 +125,34 @@ class STIX2PatternParser:
         return '21'
 
     @staticmethod
-    def __validate_value(value: str) -> Union[int, str, tuple]:
+    def __eval_stix_set_literal(value: str) -> Union[str, tuple]:
+        normalized = _SET_LITERAL_TOKEN_RE.sub(
+            lambda match: match.group(1) or match.group(0), value
+        )
+        if normalized != value:
+            try:
+                return ast.literal_eval(normalized)
+            except (ValueError, SyntaxError):
+                pass
+        return value
+
+    @classmethod
+    def __validate_value(cls, value: str) -> Union[int, str, tuple]:
+        if (
+            len(value) >= 3
+            and value[0] in ('t', 'h')
+            and value[1] == "'"
+            and value[-1] == "'"
+        ):
+            try:
+                parsed = ast.literal_eval(value[1:])
+                if isinstance(parsed, str):
+                    return parsed
+            except (ValueError, SyntaxError):
+                return value
         try:
             return ast.literal_eval(value)
-        except ValueError:
+        except (ValueError, SyntaxError):
+            if value.startswith('(') and value.endswith(')'):
+                return cls.__eval_stix_set_literal(value)
             return value

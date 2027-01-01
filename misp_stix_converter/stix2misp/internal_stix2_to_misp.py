@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-from .exceptions import UnknownParsingFunctionError, UnknownStixObjectTypeError
+from .exceptions import (
+    InvalidSTIXPatternError, UnknownParsingFunctionError,
+    UnknownStixObjectTypeError)
 from .internal_stix2_mapping import InternalSTIX2toMISPMapping
 from .converters import (
     InternalSTIX2AttackPatternConverter, InternalSTIX2CampaignConverter,
@@ -447,9 +449,16 @@ class InternalSTIX2toMISPParser(STIX2toMISPParser):
         # rendering the same MISP record share that uuid and nothing else, so
         # it is what makes each of the 2 findable from the other. Only
         # Indicators feed the map, so no other type can collide with them here
-        self._indicator_references = {
-            self._extract_uuid(indicator_id): tuple(val[-1] for val in pattern)
-            for indicator_id, indicator in self._indicator.items()
-            if indicator.get('pattern_type', 'stix') == 'stix'
-            for pattern in pattern_parser(indicator).comparisons.values()
-        }
+        self._indicator_references = {}
+        for indicator_id, indicator in self._indicator.items():
+            if indicator.get('pattern_type', 'stix') != 'stix':
+                continue
+            try:
+                comparisons = pattern_parser(indicator).comparisons
+            except InvalidSTIXPatternError:
+                continue
+            indicator_uuid = self._extract_uuid(indicator_id)
+            for pattern in comparisons.values():
+                self._indicator_references[indicator_uuid] = tuple(
+                    val[-1] for val in pattern
+                )

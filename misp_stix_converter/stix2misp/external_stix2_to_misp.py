@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-from .exceptions import UnknownParsingFunctionError, UnknownStixObjectTypeError
+from .exceptions import (
+    InvalidSTIXPatternError, UnknownParsingFunctionError,
+    UnknownStixObjectTypeError)
 from .external_stix2_mapping import ExternalSTIX2toMISPMapping
 from .converters import (
     ExternalSTIX2AttackPatternConverter, ExternalSTIX2CampaignConverter,
@@ -322,12 +324,18 @@ class ExternalSTIX2toMISPParser(STIX2toMISPParser, ExternalSTIXtoMISPParser):
         if score in (0, 1, 2, 4, 6):
             return
         pattern_parser = self._get_converter('indicator')._compile_stix_pattern
-        self._indicator_references = {
-            indicator_id: {obs_type: tuple(val[-1] for val in pattern)}
-            for indicator_id, indicator in self._indicator.items()
-            if indicator.get('pattern_type', 'stix') == 'stix'
-            for obs_type, pattern in pattern_parser(indicator).comparisons.items()
-        }
+        self._indicator_references = {}
+        for indicator_id, indicator in self._indicator.items():
+            if indicator.get('pattern_type', 'stix') != 'stix':
+                continue
+            try:
+                comparisons = pattern_parser(indicator).comparisons
+            except InvalidSTIXPatternError:
+                continue
+            for obs_type, pattern in comparisons.items():
+                self._indicator_references[indicator_id] = {
+                    obs_type: tuple(val[-1] for val in pattern)
+                }
         if score in (3, 7):
             for observable_id, observable in self._observable.items():
                 indicator_references = set(
